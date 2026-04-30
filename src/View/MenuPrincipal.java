@@ -1,0 +1,57 @@
+package View;
+
+import Controller.Mouse;
+import Global.State;
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class MenuPrincipal {
+    private List<MyButton> buttons;
+    private Game gameMenuPrincipal;
+    private int lastCaseSize = -1;
+
+    public MenuPrincipal(Game game) {
+        this.gameMenuPrincipal = game;
+        this.buttons = new ArrayList<>();
+        new Mouse(buttons, game);
+    }
+
+    private void updateButtonsIfNeeded() {
+        int currentCaseSize = gameMenuPrincipal.getcaseSize();
+        if (currentCaseSize != lastCaseSize) {
+            lastCaseSize = currentCaseSize;
+            buttons.clear(); // delete old button
+
+            // redraw all the button
+            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 3, currentCaseSize * 6, currentCaseSize * 2, "New Game",
+                () -> gameMenuPrincipal.setState(State.PLAYER_SELECTION)
+            ));
+            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 6, currentCaseSize * 6, currentCaseSize * 2, "Load",
+                () -> gameMenuPrincipal.setState(State.LOADING)
+            ));
+            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 9, currentCaseSize * 6, currentCaseSize * 2, "Option",
+                () -> gameMenuPrincipal.setState(State.GAME_OPTIONS)
+            ));
+            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 12, currentCaseSize * 6, currentCaseSize * 2, "Credit",
+                () -> gameMenuPrincipal.setState(State.CREDITS)
+            ));
+            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 15, currentCaseSize * 6, currentCaseSize * 2, "Quit",
+                () -> gameMenuPrincipal.setState(State.QUIT)
+            ));
+        }
+    }
+
+    public void drawMainMenu(Graphics2D g2d) {
+        updateButtonsIfNeeded();
+
+        g2d.setColor(Color.WHITE);
+        g2d.setFont(new Font("Arial", Font.BOLD, gameMenuPrincipal.getcaseSize() * 2));
+        int titleWidth = g2d.getFontMetrics().stringWidth("Quoridor");
+        g2d.drawString("Quoridor", (gameMenuPrincipal.getWidth() - titleWidth) / 2, gameMenuPrincipal.getcaseSize() * 2);
+
+        for (MyButton button : buttons) {
+            button.draw(g2d);
+        }
+    }
+}
