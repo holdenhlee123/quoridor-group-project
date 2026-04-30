@@ -11,6 +11,7 @@ public class Game extends JComponent {
     private JFrame parentFrame; 
 
     private MenuPrincipal menuPrincipal;
+    private Credits_State credit;
 
     public Game(JFrame parentFrame) {
         this.parentFrame = parentFrame;
@@ -21,8 +22,8 @@ public class Game extends JComponent {
         timerRepaint = new Timer(16, ev -> repaint());
         timerRepaint.start();
 
-        // Initialise MenuPrincipal avec this
         menuPrincipal = new MenuPrincipal(this);
+        credit = new Credits_State(this);
     }
 
     @Override
@@ -52,7 +53,7 @@ public class Game extends JComponent {
                 drawGameOptions(g2d); // TODO add music and skin BUT AFTER EVERYTHING ELSE 
                 break;
             case CREDITS:
-                drawCredits(g2d); // TODO add posibility to go backward
+                credit.drawCredits(g2d); // TODO add posibility to go backward
                 break;
             case HELP:
                 drawHelp(g2d);
@@ -83,12 +84,6 @@ public class Game extends JComponent {
         g2d.drawString("Options en Jeu", 250, 100);
     }
 
-    private void drawCredits(Graphics2D g2d) {
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("Arial", Font.BOLD, 30));
-        g2d.drawString("Crédits", 250, 100);
-        g2d.drawString("Esmeralda Magnin", 150, 200);
-    }
 
     private void drawHelp(Graphics2D g2d) {
         g2d.setColor(Color.WHITE);
