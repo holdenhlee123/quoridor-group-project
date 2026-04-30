@@ -4,7 +4,7 @@ import Global.State;
 import java.awt.*;
 import javax.swing.*;
 
-public class Game extends JComponent {
+public class Game extends JPanel {
     private State currentState = State.MAIN_MENU;
     private Timer timerRepaint;
     private int caseSize, height, width;
@@ -12,18 +12,21 @@ public class Game extends JComponent {
 
     private MenuPrincipal menuPrincipal;
     private Credits_State credit;
+    private ChoisePlayer_State choiceMenu;
 
     public Game(JFrame parentFrame) {
         this.parentFrame = parentFrame;
 
         setFocusable(true);
         requestFocusInWindow();
+        setLayout(null);
 
         timerRepaint = new Timer(16, ev -> repaint());
         timerRepaint.start();
 
         menuPrincipal = new MenuPrincipal(this);
         credit = new Credits_State(this);
+        choiceMenu = new ChoisePlayer_State(this);
     }
 
     @Override
@@ -32,28 +35,30 @@ public class Game extends JComponent {
         Graphics2D g2d = (Graphics2D) g;
         initBasicValue();
 
-        // Fond noir
+        // setting a color for the 
         g2d.setColor(Color.BLACK);
         g2d.fillRect(0, 0, getWidth(), getHeight());
 
         switch (currentState) {
             case MAIN_MENU:
-                menuPrincipal.drawMainMenu(g2d); // Appel sur l'instance
+                choiceMenu.setVisible(false);
+                menuPrincipal.drawMainMenu(g2d);
                 break;
             case PLAYER_SELECTION:
-                drawPlayerSelection(g2d); // TODO add posibility to go backward and choose name for player and the type of player (same as the ugly waffle)
+                choiceMenu.drawPlayerSelection(g2d);
                 break;
             case LOADING:
                 // handle in the setState
                 break;
             case GAME:
+                choiceMenu.setVisible(false);
                 drawGame(g2d);
                 break;
             case GAME_OPTIONS:
                 drawGameOptions(g2d); // TODO add music and skin BUT AFTER EVERYTHING ELSE 
                 break;
             case CREDITS:
-                credit.drawCredits(g2d); // TODO add posibility to go backward
+                credit.drawCredits(g2d);
                 break;
             case HELP:
                 drawHelp(g2d);
@@ -64,12 +69,6 @@ public class Game extends JComponent {
             default:
                 break;
         }
-    }
-
-    private void drawPlayerSelection(Graphics2D g2d) {
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("Arial", Font.BOLD, 30));
-        g2d.drawString("Choix du Joueur", 250, 100);
     }
 
     private void drawGame(Graphics2D g2d) {
@@ -130,5 +129,9 @@ public class Game extends JComponent {
 
     public int getHeightGame() {
         return height;
+    }
+
+    public JFrame getJFrame(){
+        return parentFrame;
     }
 }

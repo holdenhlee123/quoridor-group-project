@@ -18,19 +18,18 @@ public class Main implements Runnable {
         JFrame frame = new JFrame("Quoridor");
         frame.setLayout(new BorderLayout());
 
-        try {
-            start(frame);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-
         frame.setVisible(true);
         frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         frame.setResizable(true);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setMinimumSize(new Dimension(720,720));
-        frame.setLocationRelativeTo(null); // Centre la fenêtre
-        frame.setVisible(true);
+        frame.setLocationRelativeTo(null);
+        
+        try {
+            start(frame);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void start(JFrame frame) {
