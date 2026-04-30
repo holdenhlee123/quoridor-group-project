@@ -1,0 +1,48 @@
+package AI;
+
+import Structures.*;
+import Modele.*;
+import java.util.Arrays;
+import java.util.PriorityQueue;
+
+public class Estimator{
+
+	protected static int Dijkstra(QuoridorModele modele) {
+		int dim = modele.getDimension();
+		int Dijkstra[][] = new int[dim][dim];
+		int move[][] = {{0,1},{0,-1},{1,0},{-1,0}};
+		PriorityQueue<Position> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.distance, b.distance));
+		Arrays.fill(Dijkstra, Integer.MAX_VALUE);
+		for (int i = 0; i < dim; i++) {
+			Dijkstra[0][i] = 0;
+		}
+		for (int i = 0; i < dim; i++) {
+			pq.add(new Position(0, i, 0));
+		}
+		while (!pq.isEmpty()) {
+			Position current = pq.poll();
+			if (current.distance > Dijkstra[current.x][current.y]) {
+				continue;
+			}
+			for (int[] m : move) {
+				int newX = current.x + m[0];
+				int newY = current.y + m[1];
+				int newDist = current.distance + 1;
+				if(m.haspath(current.x, current.y, newX, newY)) {
+					//todo
+						continue;
+				}
+				if (newDist < Dijkstra[newX][newY]) {
+					Dijkstra[newX][newY] = newDist;
+					pq.add(new Position(newX, newY, newDist));
+				}
+			}
+		}
+		int player = modele.getActivePlayer();
+		if(player == 0) {
+			return Dijkstra[modele.getLineP1()][modele.getColumnP1()];
+		}else{
+			return Dijkstra[modele.getLineP2()][modele.getColumnP2()];
+		}
+	}
+}
