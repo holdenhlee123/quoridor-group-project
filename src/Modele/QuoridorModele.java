@@ -44,6 +44,10 @@ public class QuoridorModele {
     this.joueurCode[joueurNum] = joueurCode;
   }
 
+  public boolean validTurnHypothetical(int ligneDes, int colonneDes, int ligneDep, int colonneDep, int joueurNum) {
+    return false;
+  }
+
   public boolean validTurn(int ligne, int colonne) {
     // target must be in bounds and not occupied
     if (ligne < 0 || ligne >= dim || colonne < 0 || colonne >= dim)
@@ -93,14 +97,32 @@ public class QuoridorModele {
       this.lJ2 = ligne;
       this.cJ2 = colonne;
     }
+    this.isJoueur1 = !this.isJoueur1;
   }
 
   public boolean canPlaceWall(int ligne, int colonne) {
-    return (tableMur[ligne][colonne] == 0);
+    if (ligne % 2 == 0) {
+
+      return (ligne + 1 < this.dim && tableMur[ligne][colonne] == 0 && tableMur[ligne + 1][colonne] == 0);
+    } else {
+      return (colonne + 1 < this.dim && tableMur[ligne][colonne] == 0 && tableMur[ligne][colonne + 1] == 0);
+    }
+
   }
 
   public void placeWall(int ligne, int colonne) {
-    this.tableMur[ligne][colonne] = isJoueur1 ? 1 : 2;
+    if (ligne % 2 == 0) {
+      this.tableMur[ligne][colonne] = isJoueur1 ? 1 : 2;
+
+      this.tableMur[ligne + 1][colonne] = isJoueur1 ? 1 : 2;
+    } else {
+
+      this.tableMur[ligne][colonne] = isJoueur1 ? 1 : 2;
+
+      this.tableMur[ligne][colonne + 1] = isJoueur1 ? 1 : 2;
+    }
+
+    this.isJoueur1 = !this.isJoueur1;
   }
 
   public int getWinningPlayer() {
