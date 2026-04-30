@@ -13,7 +13,7 @@ public class QuoridorModele {
   private int[][] dirsPion = { { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 } };// pour checker les coups
 
   public QuoridorModele() {
-    tableMur = new int[17][17];
+    tableMur = new int[17][9];
     nbMursJ1 = 10;
     nbMursJ2 = 10;
     joueurCode = new int[2];
@@ -26,7 +26,7 @@ public class QuoridorModele {
 
   public QuoridorModele(int dim, int nbMurs) {
     this.dim = dim;
-    tableMur = new int[dim * 2 - 1][dim * 2 - 1];
+    tableMur = new int[dim * 2 - 1][dim];
     nbMursJ1 = nbMurs;
     nbMursJ2 = nbMurs;
     joueurCode = new int[2];
@@ -44,48 +44,15 @@ public class QuoridorModele {
     this.joueurCode[joueurNum] = joueurCode;
   }
 
-  public boolean validTurnHypothetical(int ligneDes, int colonneDes, int ligneDep, int colonneDep, int joueurNum) {
+  // take in a pair of coordinates, see if that displacement in that turn for that
+  // player is possible
+  public boolean validTurn(int ligne, int colonne) {
     return false;
   }
 
-  public boolean validTurn(int ligne, int colonne) {
-    // target must be in bounds and not occupied
-    if (ligne < 0 || ligne >= dim || colonne < 0 || colonne >= dim)
-      return false;
-    if ((ligne == lJ1 && colonne == cJ1) || (ligne == lJ2 && colonne == cJ2))
-      return false;
-
-    int curL = isJoueur1 ? lJ1 : lJ2;
-    int curC = isJoueur1 ? cJ1 : cJ2;
-    int othL = isJoueur1 ? lJ2 : lJ1;
-    int othC = isJoueur1 ? cJ2 : cJ1;
-
-    for (int[] d : dirsPion) {
-      int nL = curL + d[0];
-      int nC = curC + d[1];
-
-      // wall between current player and neighbor
-      int wL = 2 * curL + d[0];
-      int wC = 2 * curC + d[1];
-      if (tableMur[wL][wC] > 0)
-        continue; // blocked by wall
-
-      // simple move: neighbor is the target and it's empty
-      if (nL == ligne && nC == colonne)
-        return true;
-
-      // jump: neighbor is the other player, try to land behind them
-      if (nL == othL && nC == othC) {
-        int jL = nL + d[0];
-        int jC = nC + d[1];
-        int jwL = 2 * nL + d[0];
-        int jwC = 2 * nC + d[1];
-        if (jL >= 0 && jL < dim && jC >= 0 && jC < dim
-            && (tableMur[jwL][jwC] == 0)
-            && jL == ligne && jC == colonne)
-          return true;
-      }
-    }
+  // suppose a player of code joueurNum is at (ligneDep, colonneDep), see if that
+  // player can go to ligneDes, colonneDes;
+  public boolean validTurnHypothetical(int ligneDes, int colonneDes, int ligneDep, int colonneDep, int joueurNum) {
     return false;
   }
 
@@ -101,28 +68,37 @@ public class QuoridorModele {
   }
 
   public boolean canPlaceWall(int ligne, int colonne) {
+    if ((isJoueur1 && nbMursJ1 == 0) || (!isJoueur1 && nbMursJ2 == 0) || ligne < 0 || colonne < 0)
+      return false;
     if (ligne % 2 == 0) {
-
-      return (ligne + 1 < this.dim && tableMur[ligne][colonne] == 0 && tableMur[ligne + 1][colonne] == 0);
-    } else {
-      return (colonne + 1 < this.dim && tableMur[ligne][colonne] == 0 && tableMur[ligne][colonne + 1] == 0);
+      return (ligne + 2 < dim * 2 - 1 && colonne < dim && tableMur[ligne][colonne] == 0
+          && tableMur[ligne + 2][colonne] == 0 && !(tableMur[ligne + 1][colonne] != 0
+              && !(colonne + 1 < dim && tableMur[ligne + 1][colonne + 1] != 0)));
+    } else if (ligne % 2 == 1) {
+      return (colonne + 1 < dim && tableMur[ligne][colonne] == 0 && tableMur[ligne][colonne + 1] == 0
+          && !((ligne - 1 >= 0 && tableMur[ligne - 1][colonne] != 0)
+              && (ligne + 1 < dim * 2 - 1 && tableMur[ligne + 1][colonne] != 0)));
     }
-
+    return false;
   }
 
   public void placeWall(int ligne, int colonne) {
     if (ligne % 2 == 0) {
       this.tableMur[ligne][colonne] = isJoueur1 ? 1 : 2;
 
-      this.tableMur[ligne + 1][colonne] = isJoueur1 ? 1 : 2;
+      this.tableMur[ligne + 2][colonne] = isJoueur1 ? 1 : 2;
     } else {
 
       this.tableMur[ligne][colonne] = isJoueur1 ? 1 : 2;
 
       this.tableMur[ligne][colonne + 1] = isJoueur1 ? 1 : 2;
     }
-
     this.isJoueur1 = !this.isJoueur1;
+    if (isJoueur1) {
+      nbMursJ1--;
+    } else
+      nbMursJ2--;
+
   }
 
   public int getWinningPlayer() {
