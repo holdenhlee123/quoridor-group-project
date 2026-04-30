@@ -26,13 +26,10 @@ public class MyButton {
         this.isHovered = false;
     }
 
-    // Dessine le bouton
     public void draw(Graphics2D g2d) {
-        // Dessine le rectangle du bouton
         g2d.setColor(isHovered ? hoverColor : defaultColor);
         g2d.fillRect(x, y, width, height);
 
-        // Dessine le texte
         g2d.setColor(textColor);
         g2d.setFont(font);
         FontMetrics fm = g2d.getFontMetrics();
@@ -41,17 +38,14 @@ public class MyButton {
         g2d.drawString(text, textX, textY);
     }
 
-    // Vérifie si la souris est sur le bouton
     public boolean contains(Point point) {
         return new Rectangle(x, y, width, height).contains(point);
     }
 
-    // Met à jour l'état de survol
     public void setHovered(boolean hovered) {
         isHovered = hovered;
     }
 
-    // Appelle l'action au clic
     public void click() {
         if (onClickAction != null) {
             onClickAction.run();
