@@ -1,5 +1,5 @@
 import java.util.Scanner;
-
+import Structures.*;
 import Modele.*;
 
 public class MainTerminal {
@@ -61,25 +61,25 @@ public class MainTerminal {
       if (action.equals("move")) {
         int lig = s.nextInt();
         int col = s.nextInt();
-        if (modele.validTurn(lig, col)) {
-
-          modele.playTurn(lig, col);
-          System.out.println("moved to " + lig + ", " + col);
-        } else
-          System.out.println("Unable to move to " + lig + ", " + col);
-
+        Move m = new Move(lig, col);
+        if (!modele.validTurn(m)) {
+          System.out.println("invalid move");
+        } else {
+          modele.playTurn(m);
+          System.out.println("played move");
+        }
       } else if (action.equals("wall")) {
         int lig = s.nextInt();
         int col = s.nextInt();
-        if (modele.canPlaceWall(lig, col)) {
-          modele.placeWall(lig, col);
-          System.out.println("PLaced a wall at " + lig + ", " + col);
-        } else
-          System.out.println("Couldnt place a wall at " + lig + " , " + col);
-        murs = modele.getWalls();
-      } else
-        System.out.println("cmd not implemented");
-    }
+        WallPlacement m = new WallPlacement(lig, col);
+        if (!modele.validTurn(m)) {
+          System.out.println("invalid move");
+        } else {
+          modele.playTurn(m);
+          System.out.println("played move");
+        }
+      }
 
+    }
   }
 }

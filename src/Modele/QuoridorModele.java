@@ -2,6 +2,7 @@ package Modele;
 
 import java.util.*;
 import java.lang.Math;
+import Structures.*;
 
 public class QuoridorModele {
   private int tableMur[][];
@@ -46,72 +47,15 @@ public class QuoridorModele {
 
   // take in a pair of coordinates, see if that displacement in that turn for that
   // player is possible
-  // proposed name by Holden: validMove
-  public boolean validTurn(int ligne, int colonne) {
+
+  public boolean validMove(int ligne, int colonne) {
     int currLigne = isJoueur1 ? lJ1 : lJ2;
     int currCol = isJoueur1 ? cJ1 : cJ2;
-    int oppLigne = isJoueur1 ? lJ2 : lJ1;
-    int oppCol = isJoueur1 ? cJ2 : cJ1;
-
-    // Bounds check
-    if (ligne < 0 || colonne < 0 || ligne >= dim || colonne >= dim)
-      return false;
-
-    // Cannot land on opponent
-    if (ligne == oppLigne && colonne == oppCol)
-      return false;
-
-    int dL = ligne - currLigne;
-    int dC = colonne - currCol;
-
-    // check if the opponent is adjacent in each direction
-    boolean oppRight = (oppLigne == currLigne && oppCol == currCol + 1);
-    boolean oppLeft = (oppLigne == currLigne && oppCol == currCol - 1);
-    boolean oppDown = (oppLigne == currLigne + 1 && oppCol == currCol);
-    boolean oppUp = (oppLigne == currLigne - 1 && oppCol == currCol);
-
-    // --- Normal 1-step moves ---
-
-    // RIGHT
-    if (dL == 0 && dC == 1)
-      return tableMur[2 * currLigne][currCol] == 0;
-
-    // LEFT
-    if (dL == 0 && dC == -1)
-      return tableMur[2 * currLigne][currCol - 1] == 0;
-
-    // DOWN
-    if (dL == 1 && dC == 0)
-      return tableMur[2 * currLigne + 1][currCol] == 0;
-
-    // UP
-    if (dL == -1 && dC == 0)
-      return tableMur[2 * currLigne - 1][currCol] == 0;
-
-    // --- Jump moves ---
-
-    // JUMP RIGHT
-    if (dL == 0 && dC == 2 && oppRight && tableMur[2 * currLigne][currCol] == 0)
-      return tableMur[2 * currLigne][currCol + 1] == 0;
-
-    // JUMP LEFT
-    if (dL == 0 && dC == -2 && oppLeft && tableMur[2 * currLigne][currCol - 1] == 0)
-      return tableMur[2 * currLigne][currCol - 2] == 0;
-
-    // JUMP DOWN
-    if (dL == 2 && dC == 0 && oppDown && tableMur[2 * currLigne + 1][currCol] == 0)
-      return tableMur[2 * currLigne + 3][currCol] == 0;
-
-    // JUMP UP
-    if (dL == -2 && dC == 0 && oppUp && tableMur[2 * currLigne - 1][currCol] == 0)
-      return tableMur[2 * currLigne - 3][currCol] == 0;
-
-    return false;
+    int joueurNum = isJoueur1 ? 1 : 2;
+    return validMoveHypothetical(ligne, colonne, currLigne, currCol, joueurNum);
   }
 
-  // suppose a player of code joueurNum is at (ligneDep, colonneDep), see if that
-  // player can go to ligneDes, colonneDes;
-  public boolean validTurnHypothetical(int ligneDes, int colonneDes, int ligneDep, int colonneDep, int joueurNum) {
+  public boolean validMoveHypothetical(int ligneDes, int colonneDes, int ligneDep, int colonneDep, int joueurNum) {
     // Get opponent's current position
     int oppLigne, oppCol;
     if (joueurNum == 1) {
@@ -178,7 +122,7 @@ public class QuoridorModele {
     return false;
   }
 
-  public void playTurn(int ligne, int colonne) {
+  public void playMove(int ligne, int colonne) {
     if (isJoueur1) {
       this.lJ1 = ligne;
       this.cJ1 = colonne;
@@ -221,6 +165,23 @@ public class QuoridorModele {
     } else
       nbMursJ2--;
 
+  }
+
+  public boolean validTurn(Turn t) {
+    if (t.isMove()) {
+      return validMove(t.getLine(), t.getColumn());
+    } else if (t.isWallPlacement()) {
+      return canPlaceWall(t.getLine(), t.getColumn());
+    }
+    return false;
+  };
+
+  public void playTurn(Turn t) {
+    if (t.isMove()) {
+      playMove(t.getLine(), t.getColumn());
+    } else if (t.isWallPlacement()) {
+      placeWall(t.getLine(), t.getColumn());
+    }
   }
 
   public int getWinningPlayer() {
