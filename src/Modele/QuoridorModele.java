@@ -21,7 +21,7 @@ public class QuoridorModele {
     lJ1 = 8;
     cJ1 = 4;
     lJ2 = 0;
-    cJ2 = 4; 
+    cJ2 = 4;
   }
 
   public QuoridorModele(int dim, int nbMurs) {
@@ -70,7 +70,6 @@ public class QuoridorModele {
     boolean oppDown = (oppLigne == currLigne + 1 && oppCol == currCol);
     boolean oppUp = (oppLigne == currLigne - 1 && oppCol == currCol);
 
-
     // --- Normal 1-step moves ---
 
     // RIGHT
@@ -106,7 +105,6 @@ public class QuoridorModele {
     // JUMP UP
     if (dL == -2 && dC == 0 && oppUp && tableMur[2 * currLigne - 1][currCol] == 0)
       return tableMur[2 * currLigne - 3][currCol] == 0;
-
 
     return false;
   }
@@ -176,7 +174,6 @@ public class QuoridorModele {
     // JUMP UP
     if (dL == -2 && dC == 0 && oppUp && tableMur[2 * ligneDep - 1][colonneDep] == 0)
       return tableMur[2 * ligneDep - 3][colonneDep] == 0;
-
 
     return false;
   }
