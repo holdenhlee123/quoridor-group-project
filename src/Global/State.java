@@ -5,10 +5,10 @@ public enum State {
     CREDITS,
     LOADING,
     PLAYER_SELECTION,
-    NEWGAME, 
+    BOARDGAME,
     GAME,
     HELP,
     GAME_OPTIONS,
     GAMEOVER,
-    QUIT
+    QUIT,
 }

@@ -5,13 +5,14 @@ import java.awt.*;
 import javax.swing.*;
 
 public class Game extends JComponent {
-    private State currentState = State.MAIN_MENU;
+    private State currentState = State.BOARDGAME;
     private Timer timerRepaint;
     private int caseSize, height, width;
     private JFrame parentFrame; 
 
     private MenuPrincipal menuPrincipal;
     private Credits_State credit;
+    private GameBoard_State gameBoard;
 
     public Game(JFrame parentFrame) {
         this.parentFrame = parentFrame;
@@ -24,6 +25,8 @@ public class Game extends JComponent {
 
         menuPrincipal = new MenuPrincipal(this);
         credit = new Credits_State(this);
+
+        gameBoard = new GameBoard_State(this);
     }
 
     @Override
@@ -46,9 +49,6 @@ public class Game extends JComponent {
             case LOADING:
                 // handle in the setState
                 break;
-            case GAME:
-                drawGame(g2d);
-                break;
             case GAME_OPTIONS:
                 drawGameOptions(g2d); // TODO add music and skin BUT AFTER EVERYTHING ELSE 
                 break;
@@ -57,6 +57,9 @@ public class Game extends JComponent {
                 break;
             case HELP:
                 drawHelp(g2d);
+                break;
+            case BOARDGAME:
+                gameBoard.drawGameBoard(g2d);
                 break;
             case QUIT:
                 System.exit(1);
@@ -72,11 +75,6 @@ public class Game extends JComponent {
         g2d.drawString("Choix du Joueur", 250, 100);
     }
 
-    private void drawGame(Graphics2D g2d) {
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("Arial", Font.BOLD, 30));
-        g2d.drawString("Écran de Jeu", 250, 100);
-    }
 
     private void drawGameOptions(Graphics2D g2d) {
         g2d.setColor(Color.WHITE);

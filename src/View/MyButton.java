@@ -38,6 +38,18 @@ public class MyButton {
         g2d.drawString(text, textX, textY);
     }
 
+    public void draw_circle(Graphics2D g2d){
+        g2d.setColor(isHovered ? hoverColor : defaultColor);
+        g2d.fillOval(x, y, width, height);
+
+        g2d.setColor(textColor);
+        g2d.setFont(font);
+        FontMetrics fm = g2d.getFontMetrics();
+        int textX = x + (width - fm.stringWidth(text)) / 2;
+        int textY = y + (height - fm.getHeight()) / 2 + fm.getAscent();
+        g2d.drawString(text, textX, textY);
+    }
+
     public boolean contains(Point point) {
         return new Rectangle(x, y, width, height).contains(point);
     }
