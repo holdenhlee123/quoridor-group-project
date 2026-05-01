@@ -184,6 +184,21 @@ public class QuoridorModele {
     }
   }
 
+  public List<Turn> getValidTurns() {
+    List<Turn> validTurns = new ArrayList<>();
+    for (int i = 0; i < dim * 2 - 1; i++) {
+      for (int j = 0; j < dim; j++) {
+        Move m = new Move(i, j);
+        WallPlacement w = new WallPlacement(i, j);
+        if (validTurn(m))
+          validTurns.add(m);
+        if (validTurn(w))
+          validTurns.add(w);
+      }
+    }
+    return validTurns;
+  }
+
   public int getWinningPlayer() {
     if (lJ1 == 0)
       return 1;
