@@ -1,8 +1,9 @@
 package Structures;
 
 public abstract class Turn {
-	//I think Move and PlaceWall should be subclasses of a class Turn. to be discussed.
-	int line, column;
+	protected int line, column;
+	protected int type;
+	//0 = move, 1 = wall placement
 	
 	public Turn(int l, int c) {
 		this.line = l;
@@ -13,5 +14,13 @@ public abstract class Turn {
 	}
 	public int getColumn() {
 		return this.column;
+	}
+	
+	public boolean isMove() {
+		return type == 0;
+	}
+	
+	public boolean isWallPlacement() {
+		return type == 1;
 	}
 }
