@@ -33,19 +33,17 @@ public class Credits_State {
     public void drawCredits(Graphics2D g2d) {
         updateButtonsIfNeeded();
 
-        int currentCaseSize = gameMenuPrincipal.getcaseSize();
         g2d.setColor(Color.WHITE);
         drawName(g2d, "Credit", 4, 4);
 
         drawName(g2d, "Tutor : Kouds HALITIM", 1, 6);
         drawName(g2d, "Esmeralda MAGNIN", 1, 8);
         drawName(g2d, "Davin ROLAND", 1, 10);
-        drawName(g2d, "Minh LE DUY", 1, 12);
+        drawName(g2d, "Duy Minh LE", 1, 12);
         drawName(g2d, "Holden LEE", 1, 14);
         drawName(g2d, "Mengxin YUAN", 1, 16);
         drawName(g2d, "Ayham DLIKAN", 1, 18);
-
-        drawName(g2d, "Game made by  Mirko MARCHESI", 1, 20);
+        drawName(g2d, "Game made by Mirko MARCHESI", 1, 20);
         for (MyButton button : buttons) {
             button.draw(g2d);
         }

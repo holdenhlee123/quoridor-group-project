@@ -5,7 +5,7 @@ import java.awt.*;
 import javax.swing.*;
 
 public class Game extends JComponent {
-    private State currentState = State.BOARDGAME;
+    private State currentState = State.MAIN_MENU;
     private Timer timerRepaint;
     private int caseSize, height, width;
     private JFrame parentFrame; 
@@ -13,12 +13,14 @@ public class Game extends JComponent {
     private MenuPrincipal menuPrincipal;
     private Credits_State credit;
     private GameBoard_State gameBoard;
+    private ChoosePlayer_State choiceMenu;
 
     public Game(JFrame parentFrame) {
         this.parentFrame = parentFrame;
 
         setFocusable(true);
         requestFocusInWindow();
+        setLayout(null);
 
         timerRepaint = new Timer(16, ev -> repaint());
         timerRepaint.start();
@@ -27,6 +29,7 @@ public class Game extends JComponent {
         credit = new Credits_State(this);
 
         gameBoard = new GameBoard_State(this);
+        choiceMenu = new ChoosePlayer_State(this);
     }
 
     @Override
