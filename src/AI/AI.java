@@ -1,18 +1,19 @@
 package AI;
 
+import Modele.QuoridorModele;
 import Structures.*;
 
 public abstract class AI {
-	State state;
-	//Un objet capable de stocker toute l'information d'un état du jeu
-		//(Idealement d'un façon efficace d'acceder et petit en memoire)
+	QuoridorModele currentState;
+	// exprime l'état actuel du jeu
+	int playerNum;
 	
-	public void loadState(State s) {
-		this.state = s;
+	public void loadState(QuoridorModele s) {
+		this.currentState = s;
 	}
 	
-	public Move nextMove() {
-		System.err.println("nextMove() non implémenté");
+	public Turn getTurn() {
+		System.err.println("getTurn() non implémenté");
 		return null;
 	}
 }

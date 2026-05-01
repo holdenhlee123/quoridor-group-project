@@ -45,4 +45,9 @@ public class Estimator{
 			return Dijkstra[modele.getLineP2()][modele.getColumnP2()];
 		}
 	}
+
+	public static int estimate(QuoridorModele state, int player) {
+		if(player == 1) return Dijkstra(state);
+		else return -Dijkstra(state);
+	}
 }
