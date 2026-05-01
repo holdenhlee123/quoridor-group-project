@@ -17,7 +17,7 @@ public class OurConfiguration {
     public static OurConfiguration instance() {
         if (is_instance == null){
             try{
-                is_instance = new OurConfiguration("default.cfg");
+                is_instance = new OurConfiguration("./default.cfg");
             } catch (IOException e) {
                 System.out.println("pas de fichier trouvé");
             }
