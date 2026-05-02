@@ -12,7 +12,7 @@ public class MyButton {
     private Font font;
     private Runnable onClickAction;
 
-    public MyButton(int x, int y, int width, int height, String text, Runnable onClickAction) {
+    public MyButton(int x, int y, int width, int height, String text, int fontSize, Runnable onClickAction) {
         this.x = x;
         this.y = y;
         this.width = width;
@@ -22,7 +22,7 @@ public class MyButton {
         this.defaultColor = new Color(150, 150, 150); // Gris clair
         this.hoverColor = new Color(100, 100, 100);   // Gris foncé
         this.textColor = Color.WHITE;
-        this.font = new Font("Arial", Font.BOLD, 20);
+        this.font = new Font("Arial", Font.BOLD, fontSize);
         this.isHovered = false;
     }
 
