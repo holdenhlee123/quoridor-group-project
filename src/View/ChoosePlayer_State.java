@@ -1,7 +1,7 @@
 package View;
 
 import Controller.Mouse;
-import Global.State;
+import Global.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -92,9 +92,16 @@ public class ChoosePlayer_State {
                 }
                 if (player2.getText().isEmpty()) {
                     player2.setText("Joueur 2");
+                }if(!(player1.getText().isEmpty())){
+                    gameMenuPrincipal.player_config.setPlayer1Name(player1.getText());
+                }if(!(player1.getText().isEmpty())){
+                    gameMenuPrincipal.player_config.setPlayer2Name(player2.getText());
                 }
-                System.out.println("Le Joueur 1 de nom : " + player1.getText() + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
-                System.out.println("Le Joueur 2 de nom : " + player2.getText() + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
+                gameMenuPrincipal.player_config.setPlayer1Type(choicePlayer1.getSelectedIndex());
+                gameMenuPrincipal.player_config.setPlayer2Type(choicePlayer2.getSelectedIndex());
+
+                System.out.println("Le Joueur 1 de nom : " + gameMenuPrincipal.player_config.getPlayer1Name() + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
+                System.out.println("Le Joueur 2 de nom : " + gameMenuPrincipal.player_config.getPlayer2Name() + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
 
                 mainPanel.setVisible(false);
                 gameMenuPrincipal.setState(State.BOARDGAME);

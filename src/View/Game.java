@@ -1,10 +1,12 @@
 package View;
 
-import Global.State;
+import Global.*;
 import java.awt.*;
 import javax.swing.*;
 
 public class Game extends JComponent {
+    public PlayerConfig player_config;
+
     private State currentState = State.MAIN_MENU;
     private Timer timerRepaint;
     private int caseSize, height, width;
@@ -30,6 +32,8 @@ public class Game extends JComponent {
 
         gameBoard = new GameBoard_State(this);
         choiceMenu = new ChoosePlayer_State(this);
+        
+        player_config = new PlayerConfig();
     }
 
     @Override
@@ -126,5 +130,9 @@ public class Game extends JComponent {
 
     public int getHeightGame() {
         return height;
+    }
+
+    public PlayerConfig getPlayerConfig() {
+        return player_config;
     }
 }
