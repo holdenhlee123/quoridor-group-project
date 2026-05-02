@@ -44,10 +44,11 @@ public class Game extends JComponent {
 
         switch (currentState) {
             case MAIN_MENU:
+                choiceMenu.setVisible(false);
                 menuPrincipal.drawMainMenu(g2d); // Appel sur l'instance
                 break;
             case PLAYER_SELECTION:
-                drawPlayerSelection(g2d); // TODO add posibility to go backward and choose name for player and the type of player (same as the ugly waffle)
+                choiceMenu.drawPlayerSelection(g2d);
                 break;
             case LOADING:
                 // handle in the setState
@@ -70,12 +71,6 @@ public class Game extends JComponent {
             default:
                 break;
         }
-    }
-
-    private void drawPlayerSelection(Graphics2D g2d) {
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("Arial", Font.BOLD, 30));
-        g2d.drawString("Choix du Joueur", 250, 100);
     }
 
 

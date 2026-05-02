@@ -19,24 +19,25 @@ public class MenuPrincipal {
 
     private void updateButtonsIfNeeded() {
         int currentCaseSize = gameMenuPrincipal.getcaseSize();
+        int fontsize = 20;
         if (currentCaseSize != lastCaseSize) {
             lastCaseSize = currentCaseSize;
             buttons.clear(); // delete old button
 
             // redraw all the button
-            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 3, currentCaseSize * 6, currentCaseSize * 2, "New Game",
+            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 3, currentCaseSize * 6, currentCaseSize * 2, "New Game", fontsize,
                 () -> gameMenuPrincipal.setState(State.PLAYER_SELECTION)
             ));
-            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 6, currentCaseSize * 6, currentCaseSize * 2, "Load",
+            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 6, currentCaseSize * 6, currentCaseSize * 2, "Load", fontsize,
                 () -> gameMenuPrincipal.setState(State.LOADING)
             ));
-            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 9, currentCaseSize * 6, currentCaseSize * 2, "Option",
+            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 9, currentCaseSize * 6, currentCaseSize * 2, "Option", fontsize,
                 () -> gameMenuPrincipal.setState(State.GAME_OPTIONS)
             ));
-            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 12, currentCaseSize * 6, currentCaseSize * 2, "Credit",
+            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 12, currentCaseSize * 6, currentCaseSize * 2, "Credit", fontsize,
                 () -> gameMenuPrincipal.setState(State.CREDITS)
             ));
-            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 15, currentCaseSize * 6, currentCaseSize * 2, "Quit",
+            buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 15, currentCaseSize * 6, currentCaseSize * 2, "Quit", fontsize,
                 () -> gameMenuPrincipal.setState(State.QUIT)
             ));
         }

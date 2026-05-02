@@ -39,7 +39,8 @@ public class ChoosePlayer_State {
             lastCaseSize = currentCaseSize;
             buttons.clear();
 
-            buttons.add(new MyButton(0, 0, currentCaseSize * 6, currentCaseSize * 2, "Return to menu", () -> gameMenuPrincipal.setState(State.MAIN_MENU) ));
+            buttons.add(new MyButton(0, 0, currentCaseSize * 6, currentCaseSize * 2, "Return to menu", 
+                            20, () -> gameMenuPrincipal.setState(State.MAIN_MENU) ));
             updatePanelBounds();
         }
     }
@@ -92,11 +93,11 @@ public class ChoosePlayer_State {
                 if (player2.getText().isEmpty()) {
                     player2.setText("Joueur 2");
                 }
-                System.out.println("Le Joueur 1 de nom : " + player1.getText() + " et Joueur 2 de nom : " + player2.getText());
-                System.out.println("Le Joueur 1 est de type : " + choicePlayer1.getSelectedItem().toString() + " et le Joueur 2 est de type : " + choicePlayer2.getSelectedItem().toString());
+                System.out.println("Le Joueur 1 de nom : " + player1.getText() + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
+                System.out.println("Le Joueur 2 de nom : " + player2.getText() + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
 
                 mainPanel.setVisible(false);
-                gameMenuPrincipal.setState(State.GAME);
+                gameMenuPrincipal.setState(State.BOARDGAME);
             }
         });
 
