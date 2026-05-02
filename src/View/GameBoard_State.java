@@ -3,6 +3,8 @@ package View;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import Global.PlayerConfig;
 import Global.State;
 
 import Controller.Mouse;
@@ -53,31 +55,179 @@ public class GameBoard_State {
 
     public void drawGameBoard(Graphics2D g2d){
         updateButtonsIfNeeded();
-        int currentCaseSize = gameBoard.getcaseSize();
-        int square_side = currentCaseSize * 16;
 
+        int currentCaseSize = gameBoard.getcaseSize();
+        int posX, posY, rectWidth, rectHeight;
+        
         // outline of the board
-        g2d.setColor(Color.GREEN);
-        g2d.drawRect((gameBoard.getWidth() / 2) - (square_side /2), currentCaseSize * 3, square_side, square_side);
+        rectWidth = currentCaseSize * 18;
+        rectHeight = rectWidth;
+        posX = (gameBoard.getWidth() / 2) - (rectWidth / 2);
+        posY = currentCaseSize * 2 + currentCaseSize / 5;
+
+        drawBoard(g2d, posX+(currentCaseSize/4), posY+(currentCaseSize/4), rectWidth, rectHeight);
+        
+        g2d.setColor(Color.YELLOW);
+        g2d.drawRect(posX, posY, rectWidth, rectHeight);
+        g2d.setColor(new Color(255, 255, 100, 128));
+        g2d.fillRect(posX, posY, rectWidth, rectHeight);
+
+
         
         // place for player 1 and player 2's names
         Stroke original = g2d.getStroke();
         g2d.setStroke(new BasicStroke(5f));
-        square_side = currentCaseSize*10;
+        
+        rectWidth = currentCaseSize * 10;
+        rectHeight = currentCaseSize * 2;
+        posX = (gameBoard.getWidth()/2) - (rectWidth / 2);
+        posY = 0;
+        draw_remaining_walls_V2(g2d, 10, posX + (rectWidth + currentCaseSize / 2), posY + (rectHeight / 4), rectWidth, rectHeight);
 
+        g2d.setColor(new Color(255, 0, 0, 60));
+        g2d.fillRect(posX, posY, rectWidth, rectHeight);
         g2d.setColor(Color.RED);
-        g2d.drawRect((gameBoard.getWidth()/2) - (square_side / 2), 0, square_side, currentCaseSize * 2);
+        g2d.drawRect(posX, posY, rectWidth, rectHeight);
 
+        posY = (gameBoard.getHeight()-(currentCaseSize * 2));
+        g2d.setColor(new Color(0, 0, 255, 60));
+        g2d.fillRect(posX, posY, rectWidth, rectHeight);
         g2d.setColor(Color.BLUE);
-        g2d.drawRect((gameBoard.getWidth()/2) - (square_side / 2), (gameBoard.getHeight()-(currentCaseSize * 2)),
-                    square_side, currentCaseSize * 2);
+        g2d.drawRect(posX, posY, rectWidth, rectWidth);
+        draw_remaining_walls_V2(g2d, 10, posX + (rectWidth + currentCaseSize / 2), posY + (rectHeight / 4), rectWidth, rectHeight);
+
+        
+        g2d.setStroke(original);
+
+        // blue stock
+        rectWidth = currentCaseSize * 7;
+        rectHeight = currentCaseSize * 10;
+        posY = (gameBoard.getHeight() / 2) - (rectHeight / 2) - currentCaseSize / 2;
+        posX = currentCaseSize / 2;
+
+
+        
+        // draw_remaining_walls(g2d, new Color(30, 80, 180, 128),10, posX, posY, rectWidth, rectHeight);
+
+        // red stock
+        posX = (gameBoard.getWidth()) - rectWidth - (currentCaseSize / 2); 
+
+        // draw_remaining_walls(g2d, new Color(230, 40, 40, 128), 10, posX, posY, rectWidth, rectHeight);
 
         g2d.setStroke(original);
+        
+        // draw players names
+        drawPlayerNames(g2d);
 
         for (MyButton button : buttons) {
             button.draw_circle(g2d);
         }
     }
 
+
+    private void drawPlayerNames(Graphics2D g2d) {
+        PlayerConfig config = gameBoard.getPlayerConfig();
+        int currentCaseSize = gameBoard.getcaseSize();
+
+        g2d.setFont(new Font("Arial", Font.BOLD, currentCaseSize));
+        FontMetrics fm = g2d.getFontMetrics();
+        g2d.setColor(Color.WHITE);
+
+        String name1 = config.getPlayer1Name();
+        int x1 = (gameBoard.getWidth() / 2) - (fm.stringWidth(name1) / 2);
+        g2d.drawString(name1, x1, gameBoard.getHeight() - currentCaseSize / 2);
+
+        String name2 = config.getPlayer2Name();
+        int x2 = (gameBoard.getWidth() / 2) - (fm.stringWidth(name2) / 2);
+        g2d.drawString(name2, x2, currentCaseSize * 1 + (currentCaseSize / 3));
+
+    }
+
+    private void draw_remaining_walls(Graphics2D g2d, Color color, int remaining_walls, int posX, int posY, int rectWidth, int rectHeight) {
+        int currentCaseSize = gameBoard.getcaseSize();
+        int wall_width = rectWidth / 12;
+        int wall_height = rectHeight / 5;
+        int margin_x = (rectWidth / 4) + (currentCaseSize / 9);
+        int margin_y = rectHeight / 25;
+        int baseX  = posX + (currentCaseSize / 2) + (currentCaseSize / 4);
+        int baseY  = posY + (currentCaseSize / 2) + (currentCaseSize / 4);
+        int offsetX = (margin_x + wall_width) / 2;
+
+        g2d.setColor(color);
+        g2d.fillRect(posX, posY, rectWidth, rectHeight);
+
+        Stroke original = g2d.getStroke();
+        g2d.setStroke(new BasicStroke(4f));
+        g2d.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 255));
+        g2d.drawRect(posX, posY, rectWidth, rectHeight);
+        g2d.setStroke(original);
+
+        int[] counts  = {3, 2, 3, 2};
+        int[] offsetsX = {0, offsetX, 0, offsetX};
+
+        int walls_drawn=0;
+        g2d.setColor(Color.YELLOW);
+        for (int row = 0; row < counts.length; row++) {
+            int rowX = baseX + offsetsX[row];
+            int rowY = baseY + row * (wall_height + margin_y);
+            for (int col = 0; col < counts[row]; col++) {
+                if(walls_drawn >= remaining_walls){break;}
+                g2d.fillRect(rowX + col * (margin_x + wall_width), rowY, wall_width, wall_height);
+                walls_drawn++;
+            }
+        }
+
+        g2d.setColor(Color.GRAY);
+        for (int row = 0; row < counts.length; row++) {
+            int rowX = baseX + offsetsX[row];
+            int rowY = baseY + row * (wall_height + margin_y);
+            for (int col = 0; col < counts[row]; col++) {
+                g2d.drawRect(rowX + col * (margin_x + wall_width), rowY, wall_width, wall_height);
+            }
+        }
+    }
+
+    private void draw_remaining_walls_V2(Graphics2D g2d, int remaining_walls, int posX, int posY, int rectWidth, int rectHeight) {
+        int currentCaseSize = gameBoard.getcaseSize();
+        int wallW = currentCaseSize / 3;
+        int wallH = currentCaseSize + (currentCaseSize/4);
+        int fontSize = currentCaseSize;
+
+        g2d.setColor(new Color(220, 200, 0, 180)); // yellow
+        g2d.fillRect(posX, posY, wallW, wallH);
+        g2d.setColor(Color.BLACK);
+        g2d.setStroke(new BasicStroke(2f));
+        g2d.drawRect(posX, posY, wallW, wallH);
+
+        g2d.setColor(Color.WHITE);
+        g2d.setFont(new Font("Arial", Font.BOLD, fontSize));
+        FontMetrics fm = g2d.getFontMetrics();
+        String text = "x" + remaining_walls;
+        int textX = posX + wallW + (currentCaseSize / 4);
+        int textY = posY + (wallH / 2) + (fm.getAscent() / 2);
+        g2d.drawString(text, textX, textY);
+
+    }
+
+    private void drawBoard(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight){
+        int currentCaseSize = gameBoard.getcaseSize();
+
+        int tile_size_width = (rectWidth / 12) + (currentCaseSize / 30);
+        int tile_size_height = rectWidth / 12 + (currentCaseSize / 30);
+        
+        int margin_tile_width = tile_size_width / 3;
+        int margin_tile_height = tile_size_height / 3;
+
+        Color origin = g2d.getColor();
+        g2d.setColor(Color.WHITE);
+        for(int line=0 ; line<9 ; line++){
+            for(int column=0 ; column<9 ; column++){
+                g2d.fillRect((posX + (column * (tile_size_width + margin_tile_width))), 
+                            (posY + (line * (tile_size_height + margin_tile_height))),
+                            tile_size_width, tile_size_height);
+            }
+        }
+        g2d.setColor(origin);
+    }
 
 }
