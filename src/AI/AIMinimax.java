@@ -67,7 +67,7 @@ public class AIMinimax extends AI{
 		
 		//TODO add a massive try/catch for cloning to this whole situation
 		
-		for(Turn t : state.getValidTurns()) {
+		for(Turn t : state.getValidTurns(player)) {
 			QuoridorModele newState = (QuoridorModele) state.clone();
 			newState.playTurn(t);
 			int value = -maxScoreAvg(newState, otherPlayer, depth - 1);
@@ -115,7 +115,7 @@ public class AIMinimax extends AI{
 			}
 		} else {
 			LinkedList<Integer> values = new LinkedList<>();
-			for(Turn t : state.getValidTurns()) {
+			for(Turn t : state.getValidTurns(player)) {
 				QuoridorModele newState = (QuoridorModele) state.clone();
 				newState.playTurn(t);
 				int value = -maxScoreAvg(newState, otherPlayer, depth - 1);
