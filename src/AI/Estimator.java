@@ -1,7 +1,7 @@
 package AI;
 
-import Structures.*;
 import Modele.*;
+import Structures.*;
 import java.util.Arrays;
 import java.util.PriorityQueue;
 
@@ -11,10 +11,13 @@ public class Estimator{
 		int dim = modele.getDimension();
 		int Dijkstra[][] = new int[dim][dim];
 		int move[][] = {{0,1},{0,-1},{1,0},{-1,0}};
+		int player = modele.getActivePlayer();
+		int temp;
 		PriorityQueue<Position> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.distance, b.distance));
 		Arrays.fill(Dijkstra, Integer.MAX_VALUE);
+		temp=(player == 1 ? 0 : dim-1);
 		for (int i = 0; i < dim; i++) {
-			Dijkstra[0][i] = 0;
+			Dijkstra[temp][i] = 0;
 		}
 		for (int i = 0; i < dim; i++) {
 			pq.add(new Position(0, i, 0));
@@ -28,7 +31,7 @@ public class Estimator{
 				int newX = current.x + m[0];
 				int newY = current.y + m[1];
 				int newDist = current.distance + 1;
-				if(m.haspath(current.x, current.y, newX, newY)) {
+				if(modele.validMoveHypothetical(newX, newY,current.x, current.y, player)) {
 					//todo
 						continue;
 				}
@@ -38,8 +41,7 @@ public class Estimator{
 				}
 			}
 		}
-		int player = modele.getActivePlayer();
-		if(player == 0) {
+		if(player == 1) {
 			return Dijkstra[modele.getLineP1()][modele.getColumnP1()];
 		}else{
 			return Dijkstra[modele.getLineP2()][modele.getColumnP2()];
