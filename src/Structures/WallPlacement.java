@@ -5,4 +5,9 @@ public class WallPlacement extends Turn{
 		super(l, c);
 		this.type = 1;
 	}
+	
+	@Override
+	public String toString() {
+		return "Wall placement: (" + line + ", " + column + ")";
+	}
 }

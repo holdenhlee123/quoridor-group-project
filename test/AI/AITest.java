@@ -20,7 +20,17 @@ public class AITest {
 	@Test
 	public void testRandomValidity() {
 		AI ai = new AIRandom();
+		ai.loadState(modele);
 		Turn t = ai.getTurn();
+		assertTrue(modele.validTurn(t));
+	}
+	
+	@Test
+	public void testMinimaxFirstTurn() {
+		AI ai = new AIMinimax();
+		ai.loadState(modele);
+		Turn t = ai.getTurn();
+		System.out.println(t);
 		assertTrue(modele.validTurn(t));
 	}
 

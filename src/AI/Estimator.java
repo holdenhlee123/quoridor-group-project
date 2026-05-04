@@ -14,7 +14,9 @@ public class Estimator{
 		int player = modele.getActivePlayer();
 		int temp;
 		PriorityQueue<Position> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.distance, b.distance));
-		Arrays.fill(Dijkstra, Integer.MAX_VALUE);
+		for(int l = 0; l < dim; l++){
+			Arrays.fill(Dijkstra[l], Integer.MAX_VALUE);
+		}
 		temp=(player == 1 ? 0 : dim-1);
 		for (int i = 0; i < dim; i++) {
 			Dijkstra[temp][i] = 0;
@@ -32,12 +34,10 @@ public class Estimator{
 				int newY = current.y + m[1];
 				int newDist = current.distance + 1;
 				if(modele.validMoveHypothetical(newX, newY,current.x, current.y, player)) {
-					//todo
-						continue;
-				}
-				if (newDist < Dijkstra[newX][newY]) {
-					Dijkstra[newX][newY] = newDist;
-					pq.add(new Position(newX, newY, newDist));
+					if (newDist < Dijkstra[newX][newY]) {
+						Dijkstra[newX][newY] = newDist;
+						pq.add(new Position(newX, newY, newDist));
+					}
 				}
 			}
 		}
@@ -49,7 +49,8 @@ public class Estimator{
 	}
 
 	public static int estimate(QuoridorModele state, int player) {
-		if(player == 1) return Dijkstra(state);
-		else return -Dijkstra(state);
+		// Un haut estimation indique que l'état 'state' est mieux pour le joueur 'player'
+		if(player == 1) return -Dijkstra(state);
+		else return Dijkstra(state);
 	}
 }

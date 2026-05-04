@@ -5,4 +5,9 @@ public class Move extends Turn{
 		super(l, c);
 		this.type = 0;
 	}
+	
+	@Override
+	public String toString() {
+		return "Move: (" + line + ", " + column + ")";
+	}
 }
