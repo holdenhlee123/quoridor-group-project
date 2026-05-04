@@ -38,6 +38,11 @@ public class Estimator{
 						Dijkstra[newX][newY] = newDist;
 						pq.add(new Position(newX, newY, newDist));
 					}
+						continue;
+				}
+				if (newDist < Dijkstra[newX][newY]) {
+					Dijkstra[newX][newY] = newDist;
+					pq.add(new Position(newX, newY, newDist));
 				}
 			}
 		}
