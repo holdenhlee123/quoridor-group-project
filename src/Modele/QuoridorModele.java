@@ -253,6 +253,15 @@ public class QuoridorModele implements Cloneable {
     }
   }
 
+  // Play a turn without recording it into the undo/redo history
+  public void playTurnWithoutHistory(Turn t) {
+    if (t.isMove()) {
+      playMove(t.getLine(), t.getColumn());
+    } else if (t.isWallPlacement()) {
+      placeWall(t.getLine(), t.getColumn());
+    }
+  }
+
   public List<Turn> getValidTurns() {
     List<Turn> validTurns = new ArrayList<>();
     for (int i = 0; i < dim * 2 - 1; i++) {
