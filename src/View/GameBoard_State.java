@@ -108,13 +108,13 @@ public class GameBoard_State {
         draw_player_names(g2d);
 
         if (wallPreview != null) {
-            currentCaseSize = gameBoard.getcaseSize();
             rectWidth = currentCaseSize * 18;
             drawWallPreview(g2d, wallPreview, boardX, boardY, currentCaseSize * 2);
         }
 
         draw_player(g2d, boardX, boardY, 0, 4, Color.RED);
         draw_player(g2d, boardX, boardY, 8, 4, Color.BLUE);
+        
 
         for (MyButton button : buttons) {
             button.draw_circle(g2d);
@@ -263,7 +263,6 @@ public class GameBoard_State {
         g2d.setColor(new Color(178, 102, 255));
         Stroke original = g2d.getStroke();
         g2d.setStroke(new BasicStroke((currentCaseSize / 4)));
-
         g2d.drawRect(posX, posY, rectWidth, rectHeight);
 
         g2d.setStroke(original);
@@ -290,27 +289,34 @@ public class GameBoard_State {
         if (!preview.isVisible())
             return;
 
+        int currentCaseSize = gameBoard.getcaseSize();
+
         int line = preview.getLine();
         int col = preview.getCol();
         int thick = cellSize / 4;
 
-        // boardX +=
-
+        int rectWidth = currentCaseSize * 18;
+        int rectHeight = currentCaseSize * 18;
+        int margin_tile_width = rectWidth / 37;
+        int margin_tile_height = rectHeight / 37;
+        int tile_size_width = margin_tile_width * 3;
+        int tile_size_height = margin_tile_height * 3;
+        
         int px, py, wallWidth, wallHeight;
 
         if (preview.getOrientation() == WallPreview.Orientation.HORIZONTAL) {
-            int wallRow = (line + 1) / 2;
-            px = boardX + col * cellSize + thick / 2;
-            py = boardY + wallRow * cellSize - thick / 2;
-            wallWidth = cellSize * 2 - cellSize / 4;
-            wallHeight = thick;
+            int wallRow = (line+1) / 2;
+            px = boardX + ((col+1)*rectWidth) / 37 + (col * (3*rectWidth))/37;
+            py = boardY + ((wallRow)*rectHeight) / 37 + (wallRow * (3* rectWidth))/37;
+            wallWidth = (tile_size_width * 2) + margin_tile_width;
+            wallHeight = margin_tile_height;
 
         } else {
             int wallRow = line / 2;
-            px = boardX + col * cellSize - thick / 2;
-            py = boardY + wallRow * cellSize + thick / 2;
-            wallWidth = thick;
-            wallHeight = cellSize * 2 - cellSize / 4;
+            px = boardX + ((col)*rectWidth) / 37 + (col * (3*rectWidth))/37;
+            py = boardY + ((wallRow+1)*rectHeight) / 37 + (wallRow * (3* rectWidth))/37;
+            wallWidth = margin_tile_height;
+            wallHeight = (tile_size_width * 2) + margin_tile_width;
         }
 
         g2d.setColor(new Color(220, 180, 0, 150)); // yellow
@@ -329,16 +335,16 @@ public class GameBoard_State {
         }
         int currentCaseSize = gameBoard.getcaseSize();
         int rectWidth = currentCaseSize * 18;
-
-        int tile_size_width = (rectWidth / 12) + (currentCaseSize / 30);
-        int tile_size_height = rectWidth / 12 + (currentCaseSize / 30);
-        int margin_tile_width = tile_size_width / 3;
-        int margin_tile_height = tile_size_height / 3;
+        int rectHeight = currentCaseSize * 18;
+        int margin_tile_width = rectWidth / 37;
+        int margin_tile_height = rectHeight / 37;
+        int tile_size_width = margin_tile_width * 3;
+        int tile_size_height = margin_tile_height * 3;
 
         Color original = g2d.getColor();
 
-        int posX = boardX + col * (tile_size_width + margin_tile_width);
-        int posY = boardY + line * (tile_size_height + margin_tile_height);
+        int posX = boardX + ((col+1)*rectWidth) / 37 + (col * (3*rectWidth))/37;
+        int posY = boardY + ((line+1)*rectHeight) / 37 + (line * (3* rectWidth))/37;
 
         g2d.setColor(color);
         g2d.fillOval(posX, posY, tile_size_width, tile_size_height);
