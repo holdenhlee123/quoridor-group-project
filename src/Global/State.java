@@ -1,7 +1,7 @@
 package Global;
 
 public enum State {
-    MAIN_MENU, // menu principale
+    MAIN_MENU,
     CREDITS,
     LOADING,
     PLAYER_SELECTION,

@@ -63,4 +63,8 @@ public class MyButton {
             onClickAction.run();
         }
     }
+
+    public String getString(){
+        return text;
+    }
 }

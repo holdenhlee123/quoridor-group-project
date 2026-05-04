@@ -1,6 +1,5 @@
 package View;
 
-import Controller.Mouse;
 import Global.State;
 import java.awt.*;
 import java.util.ArrayList;
@@ -14,7 +13,6 @@ public class Credits_State {
     public Credits_State(Game game) {
         this.gameMenuPrincipal = game;
         this.buttons = new ArrayList<>();
-        new Mouse(buttons, game);
     }
 
     private void updateButtonsIfNeeded() {
@@ -33,7 +31,7 @@ public class Credits_State {
     public void drawCredits(Graphics2D g2d) {
         updateButtonsIfNeeded();
 
-        g2d.setColor(Color.WHITE);
+        g2d.setColor(Color.BLACK);
         drawName(g2d, "Credit", 4, 4);
 
         drawName(g2d, "Tutor : Kouds HALITIM", 1, 6);
@@ -55,5 +53,9 @@ public class Credits_State {
         g2d.setFont(new Font("Arial", Font.BOLD, currentCaseSize*sizeFont));
         int nameWidth = g2d.getFontMetrics().stringWidth(name);
         g2d.drawString(name, (gameMenuPrincipal.getWidthGame() - nameWidth) / 2, gameMenuPrincipal.getcaseSize()*positionY);
+    }
+
+    public List<MyButton> getButtons(){
+        return buttons;
     }
 }

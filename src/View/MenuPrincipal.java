@@ -1,6 +1,5 @@
 package View;
 
-import Controller.Mouse;
 import Global.State;
 import java.awt.*;
 import java.util.ArrayList;
@@ -14,7 +13,6 @@ public class MenuPrincipal {
     public MenuPrincipal(Game game) {
         this.gameMenuPrincipal = game;
         this.buttons = new ArrayList<>();
-        new Mouse(buttons, game);
     }
 
     private void updateButtonsIfNeeded() {
@@ -44,9 +42,10 @@ public class MenuPrincipal {
     }
 
     public void drawMainMenu(Graphics2D g2d) {
+        // TODO Update the image of the background
         updateButtonsIfNeeded();
 
-        g2d.setColor(Color.WHITE);
+        g2d.setColor(Color.BLACK);
         g2d.setFont(new Font("Arial", Font.BOLD, gameMenuPrincipal.getcaseSize() * 4));
         int titleWidth = g2d.getFontMetrics().stringWidth("Quoridor");
         g2d.drawString("Quoridor", (gameMenuPrincipal.getWidth() - titleWidth) / 2, gameMenuPrincipal.getcaseSize() * 4);
@@ -54,5 +53,9 @@ public class MenuPrincipal {
         for (MyButton button : buttons) {
             button.draw(g2d);
         }
+    }
+
+    public List<MyButton> getButtons(){
+        return buttons;
     }
 }
