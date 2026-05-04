@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.*;
 import Structures.*;
 import Modele.*;
 
@@ -49,14 +49,6 @@ public class MainTerminal {
         }
       }
 
-      for (int i = 0; i < modele.getDimension() * 2 - 1; i++) {
-        System.out.print("[");
-        for (int j = 0; j < modele.getDimension(); j++) {
-          System.out.print(murs[i][j]);
-        }
-        System.out.println("]");
-      }
-
       String action = s.next();
       if (action.equals("move")) {
         int lig = s.nextInt();
@@ -77,6 +69,27 @@ public class MainTerminal {
         } else {
           modele.playTurn(m);
           System.out.println("played move");
+        }
+      } else if (action.equals("validTurns")) {
+        List<Turn> validturns = modele.getValidTurns();
+        for (Turn t : validturns) {
+          if (t.isMove()) {
+            System.out.println("Move " + t.getLine() + ", " + t.getColumn());
+          }
+        }
+        for (Turn t : validturns) {
+          if (t.isWallPlacement()) {
+            System.out.println("wall placement " + t.getLine() + ", " + t.getColumn());
+          }
+        }
+      } else if (action.equals("Table")) {
+
+        for (int i = 0; i < modele.getDimension() * 2 - 1; i++) {
+          System.out.print("[");
+          for (int j = 0; j < modele.getDimension(); j++) {
+            System.out.print(murs[i][j]);
+          }
+          System.out.println("]");
         }
       }
 
