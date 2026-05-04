@@ -53,6 +53,7 @@ public class ChoosePlayer_State {
     }
 
     public void drawPlayerSelection(Graphics2D g2d) {
+
         updateButtonsIfNeeded(); 
         //TODO draw boardgame !
         mainPanel.setVisible(true);

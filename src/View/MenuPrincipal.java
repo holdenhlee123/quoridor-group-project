@@ -42,9 +42,10 @@ public class MenuPrincipal {
     }
 
     public void drawMainMenu(Graphics2D g2d) {
+        // TODO Update the image of the background
         updateButtonsIfNeeded();
 
-        g2d.setColor(Color.WHITE);
+        g2d.setColor(Color.BLACK);
         g2d.setFont(new Font("Arial", Font.BOLD, gameMenuPrincipal.getcaseSize() * 4));
         int titleWidth = g2d.getFontMetrics().stringWidth("Quoridor");
         g2d.drawString("Quoridor", (gameMenuPrincipal.getWidth() - titleWidth) / 2, gameMenuPrincipal.getcaseSize() * 4);

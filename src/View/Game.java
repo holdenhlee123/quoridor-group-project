@@ -13,7 +13,7 @@ public class Game extends JComponent {
     public WallMouseController wallController;
     public QuoridorModele quoridorModele;
     
-    private State currentState = State.MAIN_MENU;
+    private State currentState = State.HELP;
     private Timer timerRepaint;
     private int caseSize, height, width;
     private JFrame parentFrame; 
@@ -23,6 +23,7 @@ public class Game extends JComponent {
     private GameBoard_State gameBoard;
     private ChoosePlayer_State choiceMenu;
     private GameOptions gameOptions;
+    private HelpState gameHelp;
 
     private Mouse mouseListener;
 
@@ -56,6 +57,8 @@ public class Game extends JComponent {
         wallController = new WallMouseController(this, quoridorModele, wallpreview);
         
         gameOptions = new GameOptions(this);
+
+        gameHelp = new HelpState(this);
     }
 
     @Override
@@ -63,10 +66,6 @@ public class Game extends JComponent {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
         initBasicValue();
-
-        // Fond noir
-        g2d.setColor(Color.BLACK);
-        g2d.fillRect(0, 0, getWidth(), getHeight());
 
         switch (currentState) {
             case MAIN_MENU:
@@ -90,9 +89,11 @@ public class Game extends JComponent {
                 credit.drawCredits(g2d);
                 break;
             case HELP:
-                drawHelp(g2d);
+                mouseListener.setButtons(gameHelp.getButtons());
+                gameHelp.drawHelp(g2d);
                 break;
             case BOARDGAME:
+                gameHelp.setVisible(false);
                 //mouseListener.setButtons(gameBoard.getButtons());
                 //gameBoard.drawGameBoard(g2d);
                 break;
@@ -104,23 +105,23 @@ public class Game extends JComponent {
         }
     }
 
-
-    private void drawHelp(Graphics2D g2d) {
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("Arial", Font.BOLD, 30));
-        g2d.drawString("Aide", 250, 100);
-        g2d.drawString("Utilisez la souris pour naviguer", 100, 200);
-    }
-
     private void handleLoadingState() {
         SwingUtilities.invokeLater(() -> {
             String selectedFile = LoadingState.getFile(parentFrame);
             if (selectedFile != null) {
                 System.out.println("Fichier sélectionné : " + selectedFile);
                 // TODO modify after integration of the model
-                setState(State.MAIN_MENU); 
+                if(currentState == State.MAIN_MENU){
+                    setState(State.MAIN_MENU); 
+                } else {
+                    setState(State.GAME_OPTIONS);
+                }
             } else {
-                setState(State.MAIN_MENU); 
+                if(currentState == State.MAIN_MENU){
+                    setState(State.MAIN_MENU); 
+                } else {
+                    setState(State.GAME_OPTIONS);
+                }
             }
         });
     }

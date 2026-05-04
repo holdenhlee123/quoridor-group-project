@@ -31,7 +31,7 @@ public class Credits_State {
     public void drawCredits(Graphics2D g2d) {
         updateButtonsIfNeeded();
 
-        g2d.setColor(Color.WHITE);
+        g2d.setColor(Color.BLACK);
         drawName(g2d, "Credit", 4, 4);
 
         drawName(g2d, "Tutor : Kouds HALITIM", 1, 6);
