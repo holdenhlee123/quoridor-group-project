@@ -1,0 +1,141 @@
+package Controller;
+
+import Modele.QuoridorModele;
+import Structures.WallPlacement;
+import View.Game;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+import Global.State;
+
+public class WallMouseController extends MouseAdapter {
+
+    private Game game;
+    private QuoridorModele modele;
+    private WallPreview wallPreview;
+
+    private int boardX, boardY, cellSize;
+
+    public WallMouseController(Game game, QuoridorModele modele, WallPreview wallPreview) {
+        this.game = game;
+        this.modele = modele;
+        this.wallPreview = wallPreview;
+        game.addMouseMotionListener(this);
+        game.addMouseListener(this);
+    }
+
+    @Override
+    public void mouseMoved(MouseEvent e) {
+        if(game.getCurrentState() != State.BOARDGAME){
+            wallPreview.hide();
+            return;
+        }
+        updateGeometry();
+
+        int mouseX = e.getX() - boardX; //pos relativ with the board
+        int mouseY = e.getY() - boardY;
+
+        int dim = modele.getDimension();
+        int boardPixel = dim * cellSize;
+
+        if (mouseX < 0 || mouseY < 0 || mouseX > boardPixel || mouseY > boardPixel) {
+            wallPreview.hide();
+            game.repaint();
+            return;
+        }
+
+        // which cell and relative position inside it
+        int col = mouseX / cellSize;
+        int row = mouseY / cellSize;
+        double relX = (double)(mouseX % cellSize) / cellSize;
+        double relY = (double)(mouseY % cellSize) / cellSize;
+
+        col = Math.min(col, dim - 1);
+        row = Math.min(row, dim - 1);
+
+        boolean nearVertical = relX < 0.25 || relX > 0.75;
+        boolean nearHorizontal = relY < 0.25 || relY > 0.75;
+
+        if (nearHorizontal && !nearVertical) {
+            // horizontal wall -> odd ligne in tableMur
+            int wallRow = (relY < 0.5) ? row : row + 1;
+            int ligne = 2 * wallRow - 1;
+
+            int wallCol = Math.max(0, Math.min(col, dim - 2));
+
+            if (ligne >= 1 && ligne < dim * 2 - 1
+                    && modele.canPlaceWall(ligne, wallCol)) {
+                wallPreview.update(ligne, wallCol, WallPreview.Orientation.HORIZONTAL);
+            } else {
+                wallPreview.hide();
+            }
+
+        } else if (nearVertical && !nearHorizontal) {
+            // vertical wall -> even ligne in tableMur
+            int wallCol = (relX < 0.5) ? col : col + 1;
+            int ligne = 2 * row;
+
+            wallCol = Math.max(0, Math.min(wallCol, dim - 1));
+
+            if(wallCol==0){
+                wallPreview.hide();
+            }else if (ligne >= 0 && ligne < dim * 2 - 2
+                    && modele.canPlaceWall(ligne, wallCol)){
+                wallPreview.update(ligne, wallCol, WallPreview.Orientation.VERTICAL);
+            } else {
+                wallPreview.hide();
+            }
+
+        } else {
+            wallPreview.hide();
+        }
+
+        game.repaint();
+    }
+
+    private void updateGeometry() {
+        int case_size = game.getcaseSize();
+        int board_width = case_size * 18;
+        int tileWidth = (board_width / 12) + (case_size / 30);
+        int marginWidth = tileWidth / 3;
+
+        this.cellSize = tileWidth + marginWidth;
+        this.boardX = (game.getWidth()  / 2) - (board_width / 2) + (case_size / 4);
+        this.boardY = case_size * 2 + case_size / 5 + (case_size / 4);
+    }
+
+    public void updateGeometry(int boardX, int boardY, int cellSize) {
+        this.boardX = boardX;
+        this.boardY = boardY;
+        int tileWidth = cellSize + cellSize / 30;
+        int marginWidth = tileWidth / 3;
+        this.cellSize = tileWidth + marginWidth;
+    }
+
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+        wallPreview.hide();
+        game.repaint();
+    }
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        if (!wallPreview.isVisible()) return;
+        
+        System.out.println("Trying to place wall: ligne=" + wallPreview.getLine() 
+            + " col=" + wallPreview.getCol());
+        if (modele.canPlaceWall(wallPreview.getLine(), wallPreview.getCol())) {
+            System.out.println("Wall placed OK");
+        } else {
+            System.out.println("NOT HERE !");
+        }
+
+        WallPlacement wall = new WallPlacement(wallPreview.getLine(), wallPreview.getCol());
+        if (modele.canPlaceWall(wall.getLine(), wall.getColumn())) {
+            modele.placeWall(wall.getLine(), wall.getColumn());
+            wallPreview.hide();
+            game.repaint();
+        }
+    }
+}

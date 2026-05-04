@@ -1,12 +1,18 @@
 package View;
 
+import Controller.*;
 import Global.*;
+import Modele.QuoridorModele;
+
 import java.awt.*;
 import javax.swing.*;
 
 public class Game extends JComponent {
     public PlayerConfig player_config;
-
+    public WallPreview wallpreview;
+    public WallMouseController wallController;
+    public QuoridorModele quoridorModele;
+    
     private State currentState = State.MAIN_MENU;
     private Timer timerRepaint;
     private int caseSize, height, width;
@@ -30,10 +36,18 @@ public class Game extends JComponent {
         menuPrincipal = new MenuPrincipal(this);
         credit = new Credits_State(this);
 
-        gameBoard = new GameBoard_State(this);
         choiceMenu = new ChoosePlayer_State(this);
         
         player_config = new PlayerConfig();
+        
+        quoridorModele = new QuoridorModele();
+
+        wallpreview = new WallPreview();
+        
+        gameBoard = new GameBoard_State(this, wallpreview);
+        
+        wallController = new WallMouseController(this, quoridorModele, wallpreview);
+        
     }
 
     @Override
@@ -110,8 +124,19 @@ public class Game extends JComponent {
             handleLoadingState();
         } else {
             this.currentState = newState;
+            if (newState == State.BOARDGAME && wallController != null) {
+                updateWallControllerGeometry();
+            }
         }
-        repaint();
+    repaint();
+    }
+    
+    private void updateWallControllerGeometry() {
+        initBasicValue();
+        int rectWidth = caseSize * 18;
+        int boardX = (getWidth() / 2) - (rectWidth / 2) + (caseSize / 4);
+        int boardY = caseSize * 2 + caseSize / 5 + (caseSize / 4);
+        wallController.updateGeometry(boardX, boardY, caseSize);
     }
 
     private void initBasicValue() {
@@ -134,5 +159,9 @@ public class Game extends JComponent {
 
     public PlayerConfig getPlayerConfig() {
         return player_config;
+    }
+
+    public State getCurrentState(){
+        return currentState;
     }
 }
