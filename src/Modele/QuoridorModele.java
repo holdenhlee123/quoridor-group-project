@@ -4,7 +4,7 @@ import java.util.*;
 import java.lang.Math;
 import Structures.*;
 
-public class QuoridorModele {
+public class QuoridorModele implements Cloneable{
   private int tableMur[][];
   private int nbMursJ1, nbMursJ2;
   int lJ1, cJ1, lJ2, cJ2;
@@ -118,7 +118,6 @@ public class QuoridorModele {
     // JUMP UP
     if (dL == -2 && dC == 0 && oppUp && tableMur[2 * ligneDep - 1][colonneDep] == 0)
       return tableMur[2 * ligneDep - 3][colonneDep] == 0;
-
     return false;
   }
 
@@ -133,19 +132,82 @@ public class QuoridorModele {
     this.isJoueur1 = !this.isJoueur1;
   }
 
+  // for can placeWall;
+  private boolean bfsCanReach(int startL, int startC, int goalL) {
+    boolean[][] visited = new boolean[dim][dim];
+    Queue<int[]> queue = new LinkedList<>();
+    queue.add(new int[] { startL, startC });
+    visited[startL][startC] = true;
+
+    while (!queue.isEmpty()) {
+      int[] pos = queue.poll();
+      int l = pos[0], c = pos[1];
+      if (l == goalL)
+        return true;
+
+      for (int[] dir : dirsPion) {
+        int nl = l + dir[0];
+        int nc = c + dir[1];
+        if (nl >= 0 && nl < dim && nc >= 0 && nc < dim && !visited[nl][nc]) {
+          // check wall between current and neighbor
+          boolean blocked = false;
+          if (dir[0] == 1)
+            blocked = tableMur[2 * l + 1][c] != 0;
+          if (dir[0] == -1)
+            blocked = tableMur[2 * l - 1][c] != 0;
+          if (dir[1] == 1)
+            blocked = tableMur[2 * l][c] != 0;
+          if (dir[1] == -1)
+            blocked = tableMur[2 * l][c - 1] != 0;
+
+          if (!blocked) {
+            visited[nl][nc] = true;
+            queue.add(new int[] { nl, nc });
+          }
+        }
+      }
+    }
+    return false;
+  }
+
   public boolean canPlaceWall(int ligne, int colonne) {
     if ((isJoueur1 && nbMursJ1 == 0) || (!isJoueur1 && nbMursJ2 == 0) || ligne < 0 || colonne < 0)
       return false;
+    boolean validPosition = false;
     if (ligne % 2 == 0) {
-      return (ligne + 2 < dim * 2 - 1 && colonne < dim && tableMur[ligne][colonne] == 0
+      validPosition = (ligne + 2 < dim * 2 - 1 && colonne < dim && tableMur[ligne][colonne] == 0
           && tableMur[ligne + 2][colonne] == 0 && !(tableMur[ligne + 1][colonne] != 0
               && !(colonne + 1 < dim && tableMur[ligne + 1][colonne + 1] != 0)));
     } else if (ligne % 2 == 1) {
-      return (colonne + 1 < dim && tableMur[ligne][colonne] == 0 && tableMur[ligne][colonne + 1] == 0
+      validPosition = (colonne + 1 < dim && tableMur[ligne][colonne] == 0 && tableMur[ligne][colonne + 1] == 0
           && !((ligne - 1 >= 0 && tableMur[ligne - 1][colonne] != 0)
               && (ligne + 1 < dim * 2 - 1 && tableMur[ligne + 1][colonne] != 0)));
     }
-    return false;
+    if (!validPosition)
+      return false;
+
+    // place the wall to check (this might become dangerous idk)
+    if (ligne % 2 == 0) {
+      tableMur[ligne][colonne] = 1;
+      tableMur[ligne + 2][colonne] = 1;
+    } else {
+      tableMur[ligne][colonne] = 1;
+      tableMur[ligne][colonne + 1] = 1;
+    }
+
+    boolean j1PasBlocque = bfsCanReach(lJ1, cJ1, 0);
+    boolean j2PasBlocque = bfsCanReach(lJ2, cJ2, dim - 1);
+
+    // destroy ze wall (hell ye)
+    if (ligne % 2 == 0) {
+      tableMur[ligne][colonne] = 0;
+      tableMur[ligne + 2][colonne] = 0;
+    } else {
+      tableMur[ligne][colonne] = 0;
+      tableMur[ligne][colonne + 1] = 0;
+    }
+
+    return j1PasBlocque && j2PasBlocque;
   }
 
   public void placeWall(int ligne, int colonne) {
@@ -159,12 +221,12 @@ public class QuoridorModele {
 
       this.tableMur[ligne][colonne + 1] = isJoueur1 ? 1 : 2;
     }
-    this.isJoueur1 = !this.isJoueur1;
     if (isJoueur1) {
       nbMursJ1--;
     } else
       nbMursJ2--;
 
+    this.isJoueur1 = !this.isJoueur1;
   }
 
   public boolean validTurn(Turn t) {
@@ -236,4 +298,17 @@ public class QuoridorModele {
     return tableMur;
   }
 
+  @Override
+  public QuoridorModele clone() throws CloneNotSupportedException{
+	QuoridorModele clone = (QuoridorModele) super.clone();
+	
+	clone.tableMur = new int[dim * 2 - 1][dim];
+	for(int i = 0; i < this.tableMur.length; i++) {
+		clone.tableMur[i] = this.tableMur[i].clone();
+	}
+	
+	clone.joueurCode = joueurCode.clone(); 
+	
+	return clone;
+  }
 }
