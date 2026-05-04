@@ -94,8 +94,8 @@ public class Game extends JComponent {
                 break;
             case BOARDGAME:
                 gameHelp.setVisible(false);
-                //mouseListener.setButtons(gameBoard.getButtons());
-                //gameBoard.drawGameBoard(g2d);
+                mouseListener.setButtons(gameBoard.getButtons());
+                gameBoard.drawGameBoard(g2d);
                 break;
             case QUIT:
                 System.exit(1);
