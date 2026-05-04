@@ -32,7 +32,6 @@ public class Estimator{
 				int newY = current.y + m[1];
 				int newDist = current.distance + 1;
 				if(modele.validMoveHypothetical(newX, newY,current.x, current.y, player)) {
-					//todo
 						continue;
 				}
 				if (newDist < Dijkstra[newX][newY]) {
