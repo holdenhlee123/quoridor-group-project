@@ -39,12 +39,7 @@ public class AIMinimax extends AI{
 		
 		// Vérification de la validité du coup
 		boolean valid = false;
-		if(t.isMove()) {
-			valid = currentState.validTurn(t.getLine(), t.getColumn());
-		} else {
-			valid = currentState.canPlaceWall(t.getLine(), t.getColumn());
-		}
-		if(valid) return t;
+		if(currentState.validTurn(t)) return t;
 		else {
 			System.err.println("Invalid move attempted!");
 			return null;
@@ -67,7 +62,7 @@ public class AIMinimax extends AI{
 		
 		//TODO add a massive try/catch for cloning to this whole situation
 		
-		for(Turn t : state.getValidTurns(player)) {
+		for(Turn t : state.getValidTurns()) {
 			QuoridorModele newState = (QuoridorModele) state.clone();
 			newState.playTurn(t);
 			int value = -maxScoreAvg(newState, otherPlayer, depth - 1);
@@ -99,10 +94,11 @@ public class AIMinimax extends AI{
 		
 		String code = getStateCode(state);
 		
-		if(state.wonGame(player)) {
+		int winner = state.getWinningPlayer();
+		if(winner == player) {
 			return Integer.MAX_VALUE;
 		}
-		else if(state.wonGame(otherPlayer)) {
+		else if(winner == otherPlayer) {
 			return -Integer.MAX_VALUE;
 		}
 		else if(depth == 0) {
@@ -115,7 +111,7 @@ public class AIMinimax extends AI{
 			}
 		} else {
 			LinkedList<Integer> values = new LinkedList<>();
-			for(Turn t : state.getValidTurns(player)) {
+			for(Turn t : state.getValidTurns()) {
 				QuoridorModele newState = (QuoridorModele) state.clone();
 				newState.playTurn(t);
 				int value = -maxScoreAvg(newState, otherPlayer, depth - 1);
