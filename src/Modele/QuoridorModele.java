@@ -4,7 +4,7 @@ import java.util.*;
 import java.lang.Math;
 import Structures.*;
 
-public class QuoridorModele {
+public class QuoridorModele implements Cloneable{
   private int tableMur[][];
   private int nbMursJ1, nbMursJ2;
   int lJ1, cJ1, lJ2, cJ2;
@@ -236,4 +236,17 @@ public class QuoridorModele {
     return tableMur;
   }
 
+  @Override
+  public QuoridorModele clone() throws CloneNotSupportedException{
+	QuoridorModele clone = (QuoridorModele) super.clone();
+	
+	clone.tableMur = new int[dim * 2 - 1][dim];
+	for(int i = 0; i < this.tableMur.length; i++) {
+		clone.tableMur[i] = this.tableMur[i].clone();
+	}
+	
+	clone.joueurCode = joueurCode.clone(); 
+	
+	return clone;
+  }
 }

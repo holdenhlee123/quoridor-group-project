@@ -26,3 +26,6 @@ replay_pid*
 project
 
 /test-bin/
+bin/
+.gitignore
+.project
