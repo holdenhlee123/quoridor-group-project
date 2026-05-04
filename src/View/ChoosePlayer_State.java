@@ -26,7 +26,6 @@ public class ChoosePlayer_State {
         this.gameMenuPrincipal = game;
         this.buttons = new ArrayList<>();
         this.currentCaseSize = game.getcaseSize(); 
-        new Mouse(buttons, game);
 
         createPlayerSelectionPanel();
         gameMenuPrincipal.add(mainPanel); 
@@ -127,5 +126,9 @@ public class ChoosePlayer_State {
 
     public void setVisible(boolean visible) {
         mainPanel.setVisible(visible);
+    }
+
+    public List<MyButton> getButtons(){
+        return buttons;
     }
 }

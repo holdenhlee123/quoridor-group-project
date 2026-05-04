@@ -3,8 +3,8 @@ package View;
 import Controller.*;
 import Global.*;
 import Modele.QuoridorModele;
-
 import java.awt.*;
+import java.util.ArrayList;
 import javax.swing.*;
 
 public class Game extends JComponent {
@@ -22,6 +22,9 @@ public class Game extends JComponent {
     private Credits_State credit;
     private GameBoard_State gameBoard;
     private ChoosePlayer_State choiceMenu;
+    private GameOptions gameOptions;
+
+    private Mouse mouseListener;
 
     public Game(JFrame parentFrame) {
         this.parentFrame = parentFrame;
@@ -33,6 +36,10 @@ public class Game extends JComponent {
         timerRepaint = new Timer(16, ev -> repaint());
         timerRepaint.start();
 
+        mouseListener = new Mouse(new ArrayList<>(), this);
+        addMouseListener(mouseListener);
+        addMouseMotionListener(mouseListener);
+
         menuPrincipal = new MenuPrincipal(this);
         credit = new Credits_State(this);
 
@@ -41,13 +48,14 @@ public class Game extends JComponent {
         player_config = new PlayerConfig();
         
         quoridorModele = new QuoridorModele();
-
+        
         wallpreview = new WallPreview();
         
         gameBoard = new GameBoard_State(this, wallpreview);
         
         wallController = new WallMouseController(this, quoridorModele, wallpreview);
         
+        gameOptions = new GameOptions(this);
     }
 
     @Override
@@ -63,25 +71,30 @@ public class Game extends JComponent {
         switch (currentState) {
             case MAIN_MENU:
                 choiceMenu.setVisible(false);
-                menuPrincipal.drawMainMenu(g2d); // Appel sur l'instance
+                mouseListener.setButtons(menuPrincipal.getButtons());
+                menuPrincipal.drawMainMenu(g2d);
                 break;
             case PLAYER_SELECTION:
+                mouseListener.setButtons(choiceMenu.getButtons());
                 choiceMenu.drawPlayerSelection(g2d);
                 break;
             case LOADING:
                 // handle in the setState
                 break;
             case GAME_OPTIONS:
-                drawGameOptions(g2d); // TODO add music and skin BUT AFTER EVERYTHING ELSE 
+                mouseListener.setButtons(gameOptions.getButtons());
+                gameOptions.drawGameOptions(g2d); 
                 break;
             case CREDITS:
-                credit.drawCredits(g2d); // TODO add posibility to go backward
+                mouseListener.setButtons(credit.getButtons());
+                credit.drawCredits(g2d);
                 break;
             case HELP:
                 drawHelp(g2d);
                 break;
             case BOARDGAME:
-                gameBoard.drawGameBoard(g2d);
+                //mouseListener.setButtons(gameBoard.getButtons());
+                //gameBoard.drawGameBoard(g2d);
                 break;
             case QUIT:
                 System.exit(1);
@@ -89,13 +102,6 @@ public class Game extends JComponent {
             default:
                 break;
         }
-    }
-
-
-    private void drawGameOptions(Graphics2D g2d) {
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("Arial", Font.BOLD, 30));
-        g2d.drawString("Options en Jeu", 250, 100);
     }
 
 
@@ -128,7 +134,7 @@ public class Game extends JComponent {
                 updateWallControllerGeometry();
             }
         }
-    repaint();
+        repaint();
     }
     
     private void updateWallControllerGeometry() {

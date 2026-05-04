@@ -1,6 +1,5 @@
 package View;
 
-import Controller.Mouse;
 import Global.State;
 import java.awt.*;
 import java.util.ArrayList;
@@ -14,7 +13,6 @@ public class MenuPrincipal {
     public MenuPrincipal(Game game) {
         this.gameMenuPrincipal = game;
         this.buttons = new ArrayList<>();
-        new Mouse(buttons, game);
     }
 
     private void updateButtonsIfNeeded() {
@@ -54,5 +52,9 @@ public class MenuPrincipal {
         for (MyButton button : buttons) {
             button.draw(g2d);
         }
+    }
+
+    public List<MyButton> getButtons(){
+        return buttons;
     }
 }
