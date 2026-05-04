@@ -13,8 +13,8 @@ public class QuoridorModele implements Cloneable {
   private int dim;
   private int[][] dirsPion = { { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 } };// pour checker les coups
 
-  private Stack<GameState> undoStack = new Stack<>();
-  private Stack<GameState> redoStack = new Stack<>();
+  private Stack<Turn> undoStack = new Stack<>();
+  private Stack<Turn> redoStack = new Stack<>();
 
   public QuoridorModele() {
     tableMur = new int[17][9];
@@ -37,7 +37,7 @@ public class QuoridorModele implements Cloneable {
     lJ1 = dim - 1;
     cJ1 = dim / 2;
     lJ2 = 0;
-    cJ2 = dim / 2; 
+    cJ2 = dim / 2;
   }
 
   public void setPlayer(int joueurNum, int joueurCode) {
@@ -125,7 +125,7 @@ public class QuoridorModele implements Cloneable {
   }
 
   public void playMove(int ligne, int colonne) {
-   
+
     if (isJoueur1) {
       this.lJ1 = ligne;
       this.cJ1 = colonne;
@@ -243,7 +243,7 @@ public class QuoridorModele implements Cloneable {
   };
 
   public void playTurn(Turn t) {
-    undoStack.push(new GameState(this));
+    undoStack.push(t);
     redoStack.clear();
 
     if (t.isMove()) {
@@ -314,6 +314,21 @@ public class QuoridorModele implements Cloneable {
     return tableMur;
   }
 
+  public int getWallNbP1() {
+    return nbMursJ1;
+  }
+
+  public int getWallNbP2() {
+    return nbMursJ2;
+  }
+
+  public int getWhoseTurn() {
+    if (isJoueur1)
+      return 1;
+    else
+      return 2;
+  }
+
   @Override
   public QuoridorModele clone() throws CloneNotSupportedException {
     QuoridorModele clone = (QuoridorModele) super.clone();
@@ -328,57 +343,65 @@ public class QuoridorModele implements Cloneable {
     return clone;
   }
 
-  class GameState {
-    int[][] tableMur;
-    int nbMursJ1, nbMursJ2;
-    int lJ1, cJ1, lJ2, cJ2;
-    boolean isJoueur1;
-
-    public GameState(QuoridorModele m) {
-      this.tableMur = deepCopy(m.getWalls());
-      this.nbMursJ1 = m.nbMursJ1;
-      this.nbMursJ2 = m.nbMursJ2;
-      this.lJ1 = m.lJ1;
-      this.cJ1 = m.cJ1;
-      this.lJ2 = m.lJ2;
-      this.cJ2 = m.cJ2;
-      this.isJoueur1 = m.isJoueur1;
-    }
-
-    private int[][] deepCopy(int[][] original) {
-      int[][] copy = new int[original.length][];
-      for (int i = 0; i < original.length; i++) {
-        copy[i] = original[i].clone();
-      }
-      return copy;
-    }
+  public boolean canUndo() {
+    return (!undoStack.isEmpty());
   }
 
-  private void restoreState(GameState s) {
-    this.tableMur = s.tableMur;
-    this.nbMursJ1 = s.nbMursJ1;
-    this.nbMursJ2 = s.nbMursJ2;
-    this.lJ1 = s.lJ1;
-    this.cJ1 = s.cJ1;
-    this.lJ2 = s.lJ2;
-    this.cJ2 = s.cJ2;
-    this.isJoueur1 = s.isJoueur1;
+  public boolean canRedo() {
+    return (!redoStack.isEmpty());
   }
 
   public void undo() {
-    if (!undoStack.isEmpty()) {
-      redoStack.push(new GameState(this));
-      GameState prev = undoStack.pop();
-      restoreState(prev);
+    if (undoStack.isEmpty())
+      return;
+    Turn t = undoStack.pop();
+    redoStack.push(t);
+    if (t.isWallPlacement()) {
+      int ligne = t.getLine();
+      int colonne = t.getColumn();
+      if (ligne % 2 == 0) {
+        this.tableMur[ligne][colonne] = 0;
+        this.tableMur[ligne + 2][colonne] = 0;
+      } else {
+        this.tableMur[ligne][colonne] = 0;
+        this.tableMur[ligne][colonne + 1] = 0;
+      }
+      if (isJoueur1)
+        nbMursJ2++;
+      else
+        nbMursJ1++;
+    } else if (t.isMove()) {
+      int ligne = !isJoueur1 ? dim - 1 : 0;
+      int colonne = dim / 2;
+      for (int i = undoStack.size() - 2; i >= 0; i -= 2) {
+        Turn previousMove = undoStack.get(i);
+        if (previousMove.isMove()) {
+          ligne = previousMove.getLine();
+          colonne = previousMove.getColumn();
+          break;
+        }
+      }
+      if (isJoueur1) {
+        lJ2 = ligne;
+        cJ2 = colonne;
+      } else {
+        lJ1 = ligne;
+        cJ1 = colonne;
+      }
     }
+    isJoueur1 = !isJoueur1;
+
   }
 
   public void redo() {
-    if (!redoStack.isEmpty()) {
-      undoStack.push(new GameState(this));
-      GameState next = redoStack.pop();
-      restoreState(next);
-    }
+    if (redoStack.isEmpty())
+      return;
+    Turn T = redoStack.pop();
+    if (T.isMove())
+      playMove(T.getLine(), T.getColumn());
+    else
+      placeWall(T.getLine(), T.getColumn());
+    undoStack.push(T);
   }
 
 }
