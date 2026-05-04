@@ -4,7 +4,7 @@ import java.util.*;
 import java.lang.Math;
 import Structures.*;
 
-public class QuoridorModele implements Cloneable{
+public class QuoridorModele implements Cloneable {
   private int tableMur[][];
   private int nbMursJ1, nbMursJ2;
   int lJ1, cJ1, lJ2, cJ2;
@@ -12,6 +12,9 @@ public class QuoridorModele implements Cloneable{
   private boolean isJoueur1 = true;
   private int dim;
   private int[][] dirsPion = { { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 } };// pour checker les coups
+
+  private Stack<GameState> undoStack = new Stack<>();
+  private Stack<GameState> redoStack = new Stack<>();
 
   public QuoridorModele() {
     tableMur = new int[17][9];
@@ -34,7 +37,7 @@ public class QuoridorModele implements Cloneable{
     lJ1 = dim - 1;
     cJ1 = dim / 2;
     lJ2 = 0;
-    cJ2 = dim / 2; // c'etait lJ2
+    cJ2 = dim / 2; 
   }
 
   public void setPlayer(int joueurNum, int joueurCode) {
@@ -122,6 +125,7 @@ public class QuoridorModele implements Cloneable{
   }
 
   public void playMove(int ligne, int colonne) {
+   
     if (isJoueur1) {
       this.lJ1 = ligne;
       this.cJ1 = colonne;
@@ -239,6 +243,9 @@ public class QuoridorModele implements Cloneable{
   };
 
   public void playTurn(Turn t) {
+    undoStack.push(new GameState(this));
+    redoStack.clear();
+
     if (t.isMove()) {
       playMove(t.getLine(), t.getColumn());
     } else if (t.isWallPlacement()) {
@@ -299,16 +306,70 @@ public class QuoridorModele implements Cloneable{
   }
 
   @Override
-  public QuoridorModele clone() throws CloneNotSupportedException{
-	QuoridorModele clone = (QuoridorModele) super.clone();
-	
-	clone.tableMur = new int[dim * 2 - 1][dim];
-	for(int i = 0; i < this.tableMur.length; i++) {
-		clone.tableMur[i] = this.tableMur[i].clone();
-	}
-	
-	clone.joueurCode = joueurCode.clone(); 
-	
-	return clone;
+  public QuoridorModele clone() throws CloneNotSupportedException {
+    QuoridorModele clone = (QuoridorModele) super.clone();
+
+    clone.tableMur = new int[dim * 2 - 1][dim];
+    for (int i = 0; i < this.tableMur.length; i++) {
+      clone.tableMur[i] = this.tableMur[i].clone();
+    }
+
+    clone.joueurCode = joueurCode.clone();
+
+    return clone;
   }
+
+  class GameState {
+    int[][] tableMur;
+    int nbMursJ1, nbMursJ2;
+    int lJ1, cJ1, lJ2, cJ2;
+    boolean isJoueur1;
+
+    public GameState(QuoridorModele m) {
+      this.tableMur = deepCopy(m.getWalls());
+      this.nbMursJ1 = m.nbMursJ1;
+      this.nbMursJ2 = m.nbMursJ2;
+      this.lJ1 = m.lJ1;
+      this.cJ1 = m.cJ1;
+      this.lJ2 = m.lJ2;
+      this.cJ2 = m.cJ2;
+      this.isJoueur1 = m.isJoueur1;
+    }
+
+    private int[][] deepCopy(int[][] original) {
+      int[][] copy = new int[original.length][];
+      for (int i = 0; i < original.length; i++) {
+        copy[i] = original[i].clone();
+      }
+      return copy;
+    }
+  }
+
+  private void restoreState(GameState s) {
+    this.tableMur = s.tableMur;
+    this.nbMursJ1 = s.nbMursJ1;
+    this.nbMursJ2 = s.nbMursJ2;
+    this.lJ1 = s.lJ1;
+    this.cJ1 = s.cJ1;
+    this.lJ2 = s.lJ2;
+    this.cJ2 = s.cJ2;
+    this.isJoueur1 = s.isJoueur1;
+  }
+
+  public void undo() {
+    if (!undoStack.isEmpty()) {
+      redoStack.push(new GameState(this));
+      GameState prev = undoStack.pop();
+      restoreState(prev);
+    }
+  }
+
+  public void redo() {
+    if (!redoStack.isEmpty()) {
+      undoStack.push(new GameState(this));
+      GameState next = redoStack.pop();
+      restoreState(next);
+    }
+  }
+
 }
