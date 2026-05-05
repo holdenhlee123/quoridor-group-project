@@ -16,6 +16,7 @@ public class ChoosePlayer_State {
     private Game gameMenuPrincipal;
     private int lastCaseSize = -1;
     private int currentCaseSize;
+    private String player1Name, player2Name;
 
     private JPanel mainPanel;
     private JTextField player1, player2;
@@ -90,22 +91,20 @@ public class ChoosePlayer_State {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (player1.getText().isEmpty()) {
-                    player1.setText("Joueur 1");
+                    player1Name = "Joueur 1";
+                } else {
+                    player1Name = player1.getText();
                 }
                 if (player2.getText().isEmpty()) {
-                    player2.setText("Joueur 2");
-                }if(!(player1.getText().isEmpty())){
-                    gameMenuPrincipal.player_config.setPlayer1Name(player1.getText());
-                }if(!(player1.getText().isEmpty())){
-                    gameMenuPrincipal.player_config.setPlayer2Name(player2.getText());
+                    player2Name = "Joueur 2";
+                } else {
+                    player2Name = player2.getText();
                 }
-                gameMenuPrincipal.player_config.setPlayer1Type(choicePlayer1.getSelectedIndex());
-                gameMenuPrincipal.player_config.setPlayer2Type(choicePlayer2.getSelectedIndex());
 
-                System.out.println("Le Joueur 1 de nom : " + gameMenuPrincipal.player_config.getPlayer1Name() + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
-                System.out.println("Le Joueur 2 de nom : " + gameMenuPrincipal.player_config.getPlayer2Name() + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
+                System.out.println("Le Joueur 1 de nom : " + player1Name + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
+                System.out.println("Le Joueur 2 de nom : " + player2Name + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
 
-                gameMenuPrincipal.setGame(new Gamefile(gameMenuPrincipal.player_config.getPlayer1Name(), gameMenuPrincipal.player_config.getPlayer2Name(),
+                gameMenuPrincipal.setGame(new Gamefile(player1Name, player2Name,
                                             getNumTypePlayer(choicePlayer1.getSelectedItem().toString()), getNumTypePlayer(choicePlayer2.getSelectedItem().toString()),
                                             true));
 

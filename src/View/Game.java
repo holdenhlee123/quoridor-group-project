@@ -11,7 +11,6 @@ import Structures.Gamefile;
 public class Game extends JComponent {
     private Gamefile game;
 
-    public PlayerConfig player_config;
     // public WallPreview wallpreview;
     // public WallMouseController wallController;
     
@@ -47,8 +46,6 @@ public class Game extends JComponent {
         credit = new Credits_State(this);
 
         choiceMenu = new ChoosePlayer_State(this);
-        
-        player_config = new PlayerConfig();
         
         // wallpreview = new WallPreview();
         // 
