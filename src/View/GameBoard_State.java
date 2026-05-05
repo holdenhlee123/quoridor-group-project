@@ -12,7 +12,6 @@ public class GameBoard_State {
     private List<MyButton> buttons;
     private Game gameBoard;
     int lastCaseSize = -1;
-    // int currentCaseSize = gameBoard.getcaseSize();
 
     private WallPreview wallPreview;
 
@@ -72,14 +71,25 @@ public class GameBoard_State {
         rectHeight = currentCaseSize * 2;
         posX = (gameBoard.getWidth() / 2) - (rectWidth / 2);
         posY = 0;
+        
+        // V2 
         // draw_remaining_walls_V2(g2d, 10, posX + (rectWidth + currentCaseSize / 2),
         // posY + (rectHeight / 4), rectWidth, rectHeight);
 
-        draw_player_names_locations(g2d, posX, posY, rectWidth, rectHeight);
+        // draw player's names
+        PlayerConfig config = gameBoard.getPlayerConfig();
+        String name_P1 = config.getPlayer1Name();
+        String name_P2 = config.getPlayer2Name();
+        draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2);
+
+        posY = gameBoard.getHeight() - rectHeight;
+        draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1);
+
 
         draw_remaining_walls_V3(g2d, 10, posX + (rectWidth + currentCaseSize / 2), posY + (rectHeight / 4), rectWidth,
                 rectHeight);
 
+        // V2
         // draw_remaining_walls_V2(g2d, 10, posX + (rectWidth + currentCaseSize / 2),
         // posY + (rectHeight / 4), rectWidth, rectHeight);
 
@@ -90,7 +100,7 @@ public class GameBoard_State {
         g2d.setStroke(original);
         rectWidth = currentCaseSize * 7;
 
-        // draw
+        // V1
         // rectHeight = currentCaseSize * 10;
         // posY = (gameBoard.getHeight() / 2) - (rectHeight / 2) - currentCaseSize / 2;
         // posX = currentCaseSize / 2;
@@ -102,10 +112,8 @@ public class GameBoard_State {
         // draw_remaining_walls(g2d, new Color(230, 40, 40, 128), 10, posX, posY,
         // rectWidth, rectHeight);
 
-        g2d.setStroke(original);
 
-        // draw players names
-        draw_player_names(g2d);
+ 
 
         if (wallPreview != null) {
             rectWidth = currentCaseSize * 18;
@@ -113,6 +121,7 @@ public class GameBoard_State {
         }
 
         draw_player(g2d, boardX, boardY, 0, 4, Color.RED);
+
         draw_player(g2d, boardX, boardY, 8, 4, Color.BLUE);
         
 
@@ -121,39 +130,32 @@ public class GameBoard_State {
         }
     }
 
-    private void draw_player_names_locations(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight) {
+    private void draw_player_name(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight, Color color, String name){
         int currentCaseSize = gameBoard.getcaseSize();
 
-        g2d.setColor(new Color(255, 0, 0, 60));
+        Color originColor = g2d.getColor();
+        Font originFont = g2d.getFont();
+        // space for name
+        g2d.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 128));
         g2d.fillRect(posX, posY, rectWidth, rectHeight);
-        g2d.setColor(Color.RED);
+        g2d.setColor(color);
         g2d.drawRect(posX, posY, rectWidth, rectHeight);
-
-        posY = (gameBoard.getHeight() - (currentCaseSize * 2));
-        g2d.setColor(new Color(0, 0, 255, 60));
-        g2d.fillRect(posX, posY, rectWidth, rectHeight);
-        g2d.setColor(Color.BLUE);
-        g2d.drawRect(posX, posY, rectWidth, rectWidth);
-    }
-
-    private void draw_player_names(Graphics2D g2d) {
-        PlayerConfig config = gameBoard.getPlayerConfig();
-        int currentCaseSize = gameBoard.getcaseSize();
-
+        
+        // actually 'draw' the name
         g2d.setFont(new Font("Arial", Font.BOLD, currentCaseSize));
+        
         FontMetrics fm = g2d.getFontMetrics();
+        
+        int x = posX + (rectWidth / 2) - (fm.stringWidth(name) / 2);
+        int y = posY + (rectHeight - fm.getHeight()) / 2 + fm.getAscent();
+        
         g2d.setColor(Color.WHITE);
+        g2d.drawString(name, x, y);
 
-        String name1 = config.getPlayer1Name();
-        int x1 = (gameBoard.getWidth() / 2) - (fm.stringWidth(name1) / 2);
-        g2d.drawString(name1, x1, gameBoard.getHeight() - currentCaseSize / 2);
-
-        String name2 = config.getPlayer2Name();
-        int x2 = (gameBoard.getWidth() / 2) - (fm.stringWidth(name2) / 2);
-        g2d.drawString(name2, x2, currentCaseSize * 1 + (currentCaseSize / 3));
-
+        g2d.setColor(originColor);
+        g2d.setFont(originFont);
     }
-
+    
     private void draw_remaining_walls(Graphics2D g2d, Color color, int remaining_walls, int posX, int posY,
             int rectWidth, int rectHeight) {
         int currentCaseSize = gameBoard.getcaseSize();
@@ -242,7 +244,7 @@ public class GameBoard_State {
 
         g2d.drawRect(posX + (currentCaseSize), posY + (currentCaseSize / 2), wallH, wallW);
 
-        g2d.setColor(Color.WHITE); //
+        g2d.setColor(Color.BLACK); //
         g2d.drawLine(posX + wallW + (currentCaseSize / 10), posY + wallH + (currentCaseSize / 10), // line between walls
                 posX + (currentCaseSize), posY - currentCaseSize / 10); //
 
@@ -350,6 +352,27 @@ public class GameBoard_State {
         g2d.fillOval(posX, posY, tile_size_width, tile_size_height);
         g2d.setColor(original);
 
+    }
+
+    private void draw_player_preview(Graphics2D g2d, int boardX, int boardY, int line, int col){
+        if (line < 0 || line > 8 || col < 0 || col > 8) {
+            return; // invalid position
+        }
+        int currentCaseSize = gameBoard.getcaseSize();
+        int rectWidth = currentCaseSize * 18;
+        int rectHeight = currentCaseSize * 18;
+        int margin_tile_width = rectWidth / 37;
+        int margin_tile_height = rectHeight / 37;
+        int tile_size_width = margin_tile_width * 3;
+        int tile_size_height = margin_tile_height * 3;
+
+        int posX = boardX + ((col+1)*rectWidth) / 37 + (col * (3*rectWidth))/37;
+        int posY = boardY + ((line+1)*rectHeight) / 37 + (line * (3* rectWidth))/37;
+
+        Color original = g2d.getColor();
+        g2d.setColor(Color.GRAY);
+        g2d.fillOval(posX+(tile_size_width/4), posY+(tile_size_height/4), tile_size_width/2, tile_size_height/2);
+        g2d.setColor(original);
     }
 
     public List<MyButton> getButtons(){
