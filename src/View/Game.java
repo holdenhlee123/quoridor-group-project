@@ -9,10 +9,10 @@ import javax.swing.*;
 import Structures.Gamefile;
 
 public class Game extends JComponent {
-    private Gamefile game;
+    private Gamefile gameFile;
 
-    // public WallPreview wallpreview;
-    // public WallMouseController wallController;
+    public WallPreview wallpreview;
+    public WallMouseController wallController;
     
     private State currentState = State.MAIN_MENU;
     private Timer timerRepaint;
@@ -47,11 +47,11 @@ public class Game extends JComponent {
 
         choiceMenu = new ChoosePlayer_State(this);
         
-        // wallpreview = new WallPreview();
-        // 
-        // gameBoard = new GameBoard_State(this, wallpreview);
-        // 
-        // wallController = new WallMouseController(this, quoridorModele, wallpreview);
+        wallpreview = new WallPreview();
+        
+        gameBoard = new GameBoard_State(this, wallpreview);
+        
+        wallController = new WallMouseController(this, wallpreview);
         
         gameOptions = new GameOptions(this);
 
@@ -91,6 +91,7 @@ public class Game extends JComponent {
                 gameHelp.drawHelp(g2d);
                 break;
             case BOARDGAME:
+                wallController.set_modele(gameFile.modele);
                 gameHelp.setVisible(false);
                 mouseListener.setButtons(gameBoard.getButtons());
                 gameBoard.drawGameBoard(g2d);
@@ -110,11 +111,7 @@ public class Game extends JComponent {
             if (temp != null) {
                 System.out.println("Fichier sélectionné : " + selectedFile);
                 setGame(temp);
-                if(currentState == State.MAIN_MENU){
-                    setState(State.MAIN_MENU); 
-                } else {
-                    setState(State.GAME_OPTIONS);
-                }
+                setState(State.BOARDGAME);
             } else {
                 System.err.println("Loading process failed.");
                 if(currentState == State.MAIN_MENU){
@@ -133,7 +130,7 @@ public class Game extends JComponent {
             try {
                 if (selectedFile != null) {
                     System.out.println("Fichier sélectionné : " + selectedFile);
-                    game.save(FileExplorer.getFile(parentFrame));
+                    gameFile.save(FileExplorer.getFile(parentFrame));
                     setState(State.GAME_OPTIONS);
                 }
             } catch (Exception e) {
@@ -150,20 +147,20 @@ public class Game extends JComponent {
             handleSavingState();
         } else {
             this.currentState = newState;
-            //if (newState == State.BOARDGAME && wallController != null) {
-            //    updateWallControllerGeometry();
-            //}
+            if (newState == State.BOARDGAME && wallController != null) {
+               updateWallControllerGeometry();
+            }
         }
         repaint();
     }
     
-    //private void updateWallControllerGeometry() {
-    //    initBasicValue();
-    //    int rectWidth = caseSize * 18;
-    //    int boardX = (getWidth() / 2) - (rectWidth / 2) + (caseSize / 4);
-    //    int boardY = caseSize * 2 + caseSize / 5 + (caseSize / 4);
-    //    wallController.updateGeometry(boardX, boardY, caseSize);
-    //}
+    private void updateWallControllerGeometry() {
+       initBasicValue();
+       int rectWidth = caseSize * 18;
+       int boardX = (getWidth() / 2) - (rectWidth / 2) + (caseSize / 4);
+       int boardY = caseSize * 2 + caseSize / 5 + (caseSize / 4);
+       wallController.updateGeometry(boardX, boardY, caseSize);
+    }
 
     private void initBasicValue() {
         this.height = getHeight();
@@ -183,19 +180,15 @@ public class Game extends JComponent {
         return height;
     }
 
-    //public PlayerConfig getPlayerConfig() {
-    //    return player_config;
-    //}
-
     public State getCurrentState(){
         return currentState;
     }
 
     public void setGame(Gamefile game){
-        this.game = game;
+        this.gameFile = game;
     }
 
-    public Gamefile getGame(){
-        return game;
+    public Gamefile getGameFile(){
+        return gameFile;
     }
 }

@@ -1,6 +1,7 @@
 package Controller;
 
 import Modele.QuoridorModele;
+import Structures.Gamefile;
 import Structures.WallPlacement;
 import View.Game;
 import java.awt.event.MouseAdapter;
@@ -16,9 +17,8 @@ public class WallMouseController extends MouseAdapter {
 
     private int boardX, boardY, cellSize;
 
-    public WallMouseController(Game game, QuoridorModele modele, WallPreview wallPreview) {
+    public WallMouseController(Game game, WallPreview wallPreview) {
         this.game = game;
-        this.modele = modele;
         this.wallPreview = wallPreview;
         game.addMouseMotionListener(this);
         game.addMouseListener(this);
@@ -36,6 +36,7 @@ public class WallMouseController extends MouseAdapter {
         int mouseY = e.getY() - boardY;
 
         int dim = modele.getDimension();
+        // int dim = modele.getDimension();
         int boardPixel = dim * cellSize;
 
         if (mouseX < 0 || mouseY < 0 || mouseX > boardPixel || mouseY > boardPixel) {
@@ -137,5 +138,9 @@ public class WallMouseController extends MouseAdapter {
             wallPreview.hide();
             game.repaint();
         }
+    }
+
+    public void set_modele(QuoridorModele mod){
+        this.modele = mod;
     }
 }

@@ -77,9 +77,8 @@ public class GameBoard_State {
         // posY + (rectHeight / 4), rectWidth, rectHeight);
 
         // draw player's names
-        PlayerConfig config = gameBoard.getPlayerConfig();
-        String name_P1 = config.getPlayer1Name();
-        String name_P2 = config.getPlayer2Name();
+        String name_P1 = gameBoard.getGameFile().player1Name;
+        String name_P2 = gameBoard.getGameFile().player2Name;
         draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2);
 
         posY = gameBoard.getHeight() - rectHeight;
