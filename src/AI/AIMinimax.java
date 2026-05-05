@@ -11,7 +11,7 @@ import Structures.*;
 
 public class AIMinimax extends AI{
 
-	private final int MAXDEPTH = 1;
+	private final int MAXDEPTH = 3;
 	// Profondeur maximal pour la recursion
 	private final int CHOICES = 1;
 	// maxTurn va choisir aléatoirement entre le meilleur CHOICES coups

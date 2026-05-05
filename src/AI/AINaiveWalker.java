@@ -27,30 +27,30 @@ public class AINaiveWalker extends AI{
 		int Dijkstra[][] = new int[dim][dim];
 		int move[][] = {{0,1},{0,-1},{1,0},{-1,0}};
 		int temp;
-		PriorityQueue<Position> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.distance, b.distance));
+		PriorityQueue<PriorityPosition> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.priority, b.priority));
 		Arrays.fill(Dijkstra, Integer.MAX_VALUE);
 		temp=(player == 1 ? 0 : dim-1);
 		for (int i = 0; i < dim; i++) {
 			Dijkstra[temp][i] = 0;
 		}
 		for (int i = 0; i < dim; i++) {
-			pq.add(new Position(0, i, 0));
+			pq.add(new PriorityPosition(0, i, 0, 0));
 		}
 		while (!pq.isEmpty()) {
-			Position current = pq.poll();
-			if (current.distance > Dijkstra[current.x][current.y]) {
+			PriorityPosition current = pq.poll();
+			if (current.priority > Dijkstra[current.l][current.c]) {
 				continue;
 			}
 			for (int[] m : move) {
-				int newX = current.x + m[0];
-				int newY = current.y + m[1];
-				int newDist = current.distance + 1;
-				if(state.validMoveHypothetical(newX, newY,current.x, current.y, player)) {
+				int newX = current.l + m[0];
+				int newY = current.c + m[1];
+				int newDist = current.priority + 1;
+				if(state.validMoveHypothetical(newX, newY,current.l, current.c, player)) {
 						continue;
 				}
 				if (newDist < Dijkstra[newX][newY]) {
 					Dijkstra[newX][newY] = newDist;
-					pq.add(new Position(newX, newY, newDist));
+					pq.add(new PriorityPosition(newX, newY, newDist, 0));
 				}
 			}
 		}
