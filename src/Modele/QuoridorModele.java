@@ -83,7 +83,7 @@ public class QuoridorModele implements Cloneable, Serializable {
     boolean oppLeft = (oppLigne == ligneDep && oppCol == colonneDep - 1);
     boolean oppDown = (oppLigne == ligneDep + 1 && oppCol == colonneDep);
     boolean oppUp = (oppLigne == ligneDep - 1 && oppCol == colonneDep);
-
+    
     // --- Normal 1-step moves ---
 
     // RIGHT
@@ -121,6 +121,58 @@ public class QuoridorModele implements Cloneable, Serializable {
       return tableMur[2 * ligneDep - 3][colonneDep] == 0;
     return false;
   }
+  
+  // From a given line and column (and player), return all moves that the player could hypothetically do from that position
+  public List<Move> getValidMovesHypothetical(int ligneDep, int colonneDep, int joueurNum) {
+	    // Get opponent's current position
+	    int oppLigne, oppCol;
+	    if (joueurNum == 1) {
+	      oppLigne = lJ2;
+	      oppCol = cJ2;
+	    } else {
+	      oppLigne = lJ1;
+	      oppCol = cJ1;
+	    }
+
+	    // check if the opponent is adjacent in each direction
+	    boolean oppDown = (oppLigne == ligneDep + 1 && oppCol == colonneDep);
+	    boolean oppUp = (oppLigne == ligneDep - 1 && oppCol == colonneDep);
+	    boolean oppRight = (oppLigne == ligneDep && oppCol == colonneDep + 1);
+	    boolean oppLeft = (oppLigne == ligneDep && oppCol == colonneDep - 1);
+	    
+	    boolean[] oppDirs = {oppDown, oppUp, oppRight, oppLeft};
+	    
+	    // determine directions to check
+    	// order of dirsPion: down, up, right, left
+	    List<int[]> checkDirs = new ArrayList<>();
+	    for(int i = 0; i < 4; i++) {
+	    	int[] dir = dirsPion[i];
+	    	if(!oppDirs[i])
+	    		checkDirs.add(dirsPion[i]);
+	    	else { // add jump and diagonal moves to checkDirs if opponent is adjacent
+	    		int[] jump = {dir[0] * 2, dir[0] * 2};
+	    		checkDirs.add(jump);
+	    		
+	    		int[] ortho = {1 - Math.abs(dir[0]), 1 - Math.abs(dir[1])};
+	    		int[] diag1 = {dir[0] + ortho[0], dir[1] + ortho[1]};
+	    		int[] diag2 = {dir[0] - ortho[0], dir[1] - ortho[1]};
+	    		checkDirs.add(diag1);
+	    		checkDirs.add(diag2);
+	    	}
+	    }
+	    
+	    List<Move> validMoves = new ArrayList<>();
+	    Iterator<int[]> it = checkDirs.iterator();
+	    while(it.hasNext()) {
+	    	int[] dir = it.next();
+	    	int ligneDes = ligneDep + dir[0];
+	    	int colonneDes = colonneDep + dir[1];
+	    	if(validMoveHypothetical(ligneDes, colonneDes, ligneDep, colonneDep, joueurNum))
+	    		validMoves.add(new Move(ligneDes, colonneDes));
+	    }
+	  
+	    return validMoves;
+	  }
 
   public void playMove(int ligne, int colonne) {
 
