@@ -1,17 +1,17 @@
 package Modele;
 
 import java.util.*;
-import java.lang.Math;
+import java.io.*;
 import Structures.*;
 
-public class QuoridorModele implements Cloneable {
+public class QuoridorModele implements Cloneable, Serializable {
   private int tableMur[][];
   private int nbMursJ1, nbMursJ2;
   int lJ1, cJ1, lJ2, cJ2;
-  private int joueurCode[]; // 0 -> humain, les autres -> IAs
   private boolean isJoueur1 = true;
   private int dim;
   private int[][] dirsPion = { { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 } };// pour checker les coups
+  private static final long serialVersionUID = 6969;
 
   private Stack<Turn> undoStack = new Stack<>();
   private Stack<Turn> redoStack = new Stack<>();
@@ -20,7 +20,6 @@ public class QuoridorModele implements Cloneable {
     tableMur = new int[17][9];
     nbMursJ1 = 10;
     nbMursJ2 = 10;
-    joueurCode = new int[2];
     dim = 9;
     lJ1 = 8;
     cJ1 = 4;
@@ -33,19 +32,18 @@ public class QuoridorModele implements Cloneable {
     tableMur = new int[dim * 2 - 1][dim];
     nbMursJ1 = nbMurs;
     nbMursJ2 = nbMurs;
-    joueurCode = new int[2];
     lJ1 = dim - 1;
     cJ1 = dim / 2;
     lJ2 = 0;
     cJ2 = dim / 2;
   }
 
-  public void setPlayer(int joueurNum, int joueurCode) {
-    if (joueurNum < 0 || joueurNum > 1) {
-      System.err.println("joueurNum invalide");
-      return;
+  public void setWhoseTurn(int WhoseTurnIsIt) {
+    if (WhoseTurnIsIt == 1) {
+      this.isJoueur1 = true;
+    } else if (WhoseTurnIsIt == 2) {
+      this.isJoueur1 = false;
     }
-    this.joueurCode[joueurNum] = joueurCode;
   }
 
   // take in a pair of coordinates, see if that displacement in that turn for that
@@ -338,8 +336,6 @@ public class QuoridorModele implements Cloneable {
       clone.tableMur[i] = this.tableMur[i].clone();
     }
 
-    clone.joueurCode = joueurCode.clone();
-
     return clone;
   }
 
@@ -402,6 +398,24 @@ public class QuoridorModele implements Cloneable {
     else
       placeWall(T.getLine(), T.getColumn());
     undoStack.push(T);
+  }
+
+  public void save(String filename) {
+    try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
+      oos.writeObject(this);
+      System.out.println("Game saved to " + filename);
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
+
+  public static QuoridorModele load(String filename) {
+    try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename))) {
+      return (QuoridorModele) ois.readObject();
+    } catch (IOException | ClassNotFoundException e) {
+      e.printStackTrace();
+      return null;
+    }
   }
 
 }

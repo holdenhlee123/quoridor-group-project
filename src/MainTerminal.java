@@ -101,6 +101,13 @@ public class MainTerminal {
         modele.redo();
       } else if (action.equals("undo")) {
         modele.undo();
+      } else if (action.equals("save")) {
+        String filename = s.next();
+        modele.save(filename);
+      } else if (action.equals("load")) {
+        String filename = s.next();
+        modele = QuoridorModele.load(filename);
+        murs = modele.getWalls();
       }
 
     }
