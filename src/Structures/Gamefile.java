@@ -9,6 +9,8 @@ class Gamefile implements Serializable {
   public String player1Name, player2Name;
   public int p1AICode, p2AICode; // -1 means player and everything else is for AI ;
 
+  private static final long serialVersionUID = 6969;
+
   public Gamefile(String p1Name, String p2Name, int p1code, int p2code, boolean p1GoesFirst) {
     this.modele = new QuoridorModele();
     this.player1Name = p1Name;
