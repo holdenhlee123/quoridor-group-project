@@ -2,6 +2,8 @@ package View;
 
 import Controller.Mouse;
 import Global.*;
+import Structures.Gamefile;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -14,6 +16,7 @@ public class ChoosePlayer_State {
     private Game gameMenuPrincipal;
     private int lastCaseSize = -1;
     private int currentCaseSize;
+    private String player1Name, player2Name;
 
     private JPanel mainPanel;
     private JTextField player1, player2;
@@ -58,7 +61,7 @@ public class ChoosePlayer_State {
         //TODO draw boardgame !
         mainPanel.setVisible(true);
 
-        g2d.setColor(new Color(255, 102, 204, 75)); // TODO modiif plus tard
+        g2d.setColor(new Color(255, 102, 204, 75)); // TODO change color when we decide on a palette
         g2d.fillRect(currentCaseSize * 2, 0, gameMenuPrincipal.getWidthGame(), currentCaseSize * 2);
         g2d.fillRect(0, currentCaseSize * 2, gameMenuPrincipal.getWidthGame(), gameMenuPrincipal.getHeightGame());
 
@@ -88,20 +91,22 @@ public class ChoosePlayer_State {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (player1.getText().isEmpty()) {
-                    player1.setText("Joueur 1");
+                    player1Name = "Joueur 1";
+                } else {
+                    player1Name = player1.getText();
                 }
                 if (player2.getText().isEmpty()) {
-                    player2.setText("Joueur 2");
-                }if(!(player1.getText().isEmpty())){
-                    gameMenuPrincipal.player_config.setPlayer1Name(player1.getText());
-                }if(!(player1.getText().isEmpty())){
-                    gameMenuPrincipal.player_config.setPlayer2Name(player2.getText());
+                    player2Name = "Joueur 2";
+                } else {
+                    player2Name = player2.getText();
                 }
-                gameMenuPrincipal.player_config.setPlayer1Type(choicePlayer1.getSelectedIndex());
-                gameMenuPrincipal.player_config.setPlayer2Type(choicePlayer2.getSelectedIndex());
 
-                System.out.println("Le Joueur 1 de nom : " + gameMenuPrincipal.player_config.getPlayer1Name() + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
-                System.out.println("Le Joueur 2 de nom : " + gameMenuPrincipal.player_config.getPlayer2Name() + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
+                System.out.println("Le Joueur 1 de nom : " + player1Name + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
+                System.out.println("Le Joueur 2 de nom : " + player2Name + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
+
+                gameMenuPrincipal.setGame(new Gamefile(player1Name, player2Name,
+                                            getNumTypePlayer(choicePlayer1.getSelectedItem().toString()), getNumTypePlayer(choicePlayer2.getSelectedItem().toString()),
+                                            true));
 
                 mainPanel.setVisible(false);
                 gameMenuPrincipal.setState(State.BOARDGAME);
@@ -131,5 +136,23 @@ public class ChoosePlayer_State {
 
     public List<MyButton> getButtons(){
         return buttons;
+    }
+
+    private int getNumTypePlayer(String Type){
+        switch (Type){
+            case "Humain" :
+                return -1;
+            case "IA random" :
+                return 0;
+            case "IA facile" :
+                return 1;
+            case "IA moyenne" :
+                return 2;
+            case "IA difficile" :
+                return 3;
+            default:
+                break;
+        }
+        return -2;
     }
 }

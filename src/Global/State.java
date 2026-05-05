@@ -4,6 +4,7 @@ public enum State {
     MAIN_MENU,
     CREDITS,
     LOADING,
+    SAVE,
     PLAYER_SELECTION,
     BOARDGAME,
     GAME,

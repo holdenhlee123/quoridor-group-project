@@ -31,9 +31,8 @@ public class GameOptions {
             buttons.add(new MyButton( positionButtonX, currentCaseSize /2, currentCaseSize * 6, currentCaseSize * 2, "New Game", fontsize,
                 () -> boardGame.setState(State.PLAYER_SELECTION)
             ));
-            // TODO Make the function to save
             buttons.add(new MyButton( positionButtonX, currentCaseSize /2 + currentCaseSize*2, currentCaseSize * 6, currentCaseSize * 2, "Save", fontsize,
-                null
+                () -> boardGame.setState(State.SAVE)
             ));
             buttons.add(new MyButton( positionButtonX, currentCaseSize /2 + currentCaseSize*4, currentCaseSize * 6, currentCaseSize * 2, "Load", fontsize,
                 () -> boardGame.setState(State.LOADING)
