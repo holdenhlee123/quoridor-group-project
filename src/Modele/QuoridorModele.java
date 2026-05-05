@@ -119,6 +119,45 @@ public class QuoridorModele implements Cloneable, Serializable {
     // JUMP UP
     if (dL == -2 && dC == 0 && oppUp && tableMur[2 * ligneDep - 1][colonneDep] == 0)
       return tableMur[2 * ligneDep - 3][colonneDep] == 0;
+
+    // JUMP diagonally DOWN RIGHT
+
+    if (dL == 1 && dC == 1) {
+      if (tableMur[2 * ligneDep][colonneDep + 1] != 0 && oppRight) {
+        return tableMur[2 * ligneDep + 1][colonneDep + 1] == 0;
+      } else if (tableMur[2 * ligneDep + 3][colonneDep] != 0 && oppDown) {
+        return tableMur[2 * ligneDep + 2][colonneDep] == 0;
+      }
+    }
+
+    // JUMP diagonally DOWN LEFT
+
+    if (dL == 1 && dC == -1) {
+      if (tableMur[2 * ligneDep][colonneDep - 2] != 0 && oppLeft) {
+        return tableMur[2 * ligneDep + 1][colonneDep - 1] == 0;
+      } else if (tableMur[2 * ligneDep + 3][colonneDep] != 0 && oppDown) {
+        return tableMur[2 * ligneDep + 2][colonneDep - 1] == 0;
+      }
+    }
+    // JUMP diagonally UP LEFT
+
+    if (dL == -1 && dC == -1) {
+      if (tableMur[2 * ligneDep][colonneDep - 2] != 0 && oppLeft) {
+        return tableMur[2 * ligneDep - 1][colonneDep - 1] == 0;
+      } else if (tableMur[2 * ligneDep - 3][colonneDep] != 0 && oppUp) {
+        return tableMur[2 * ligneDep - 2][colonneDep - 1] == 0;
+      }
+    }
+    // JUMP diagonally UP RIGHT
+    //
+    if (dL == -1 && dC == 1) {
+      if (tableMur[2 * ligneDep][colonneDep + 1] != 0 && oppRight) {
+        return tableMur[2 * ligneDep - 1][colonneDep + 1] == 0;
+      } else if (tableMur[2 * ligneDep - 3][colonneDep] != 0 && oppUp) {
+        return tableMur[2 * ligneDep - 2][colonneDep] == 0;
+      }
+    }
+
     return false;
   }
   

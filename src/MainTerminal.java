@@ -8,7 +8,7 @@ public class MainTerminal {
     QuoridorModele modele = new QuoridorModele();
     int[][] murs = modele.getWalls();
     Scanner s = new Scanner(System.in);
-    while (true) {
+    while (modele.getWinningPlayer() == 0) {
       for (int i = 0; i < modele.getDimension(); i++) {
         // row of squares
         for (int j = 0; j < modele.getDimension(); j++) {
@@ -111,5 +111,7 @@ public class MainTerminal {
       }
 
     }
+    s.close();
+    System.out.print("PLayer " + modele.getWinningPlayer() + " won");
   }
 }
