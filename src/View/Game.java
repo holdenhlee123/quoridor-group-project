@@ -107,7 +107,7 @@ public class Game extends JComponent {
 
     private void handleLoadingState() {
         SwingUtilities.invokeLater(() -> {
-            String selectedFile = LoadingState.getFile(parentFrame);
+            String selectedFile = FileExplorer.getFile(parentFrame);
             if (selectedFile != null) {
                 System.out.println("Fichier sélectionné : " + selectedFile);
                 // TODO modify after integration of the model
@@ -117,6 +117,7 @@ public class Game extends JComponent {
                     setState(State.GAME_OPTIONS);
                 }
             } else {
+                System.err.println("Loading failed.");
                 if(currentState == State.MAIN_MENU){
                     setState(State.MAIN_MENU); 
                 } else {

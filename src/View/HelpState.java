@@ -1,14 +1,12 @@
 package View;
 
+import Global.State;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.JEditorPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-
-import Global.State;
 
 public class HelpState {
 
@@ -35,6 +33,11 @@ public class HelpState {
             lastCaseSize = currentCaseSize;
             buttons.clear(); // delete old button
 
+            MyButton temp = new MyButton(0, 0, gameBoard.getWidthGame(), gameBoard.getHeightGame(), "  ", 0, () -> gameBoard.setState(State.BOARDGAME));
+            temp.setDefaultColor(new Color(255, 255, 255, 0));
+            temp.setHoverColor(new Color(255,255,255,0));
+            buttons.add(temp);
+
             buttons.add(new MyButton((gameBoard.getWidth() - (currentCaseSize * 3)),
                                     currentCaseSize / 2, currentCaseSize * 2, currentCaseSize * 2,
                     "?", 50, () -> gameBoard.setState(State.BOARDGAME)
@@ -46,10 +49,15 @@ public class HelpState {
     public void drawHelp(Graphics2D g2d){
         updateButtonsIfNeeded();
 
+        // TODO DrawBoard configuration null
         panelHelp.setVisible(true);
 
         for (MyButton button : buttons) {
-            button.draw_circle(g2d);
+            if(button.getString().equals("?")){
+                button.draw_circle(g2d);
+            } else {
+                button.draw(g2d);
+            }
         }
     }
 
@@ -74,7 +82,6 @@ public class HelpState {
                 "- <b>V</b> : Afficher le jeu une fois la partie terminée<br>" +
                 "- <b>Escape</b> : Ouvrir le menu<br>" +
                 "</body></html>";
-
         text.setText(helpText);
 
         text.setEditable(false);
@@ -86,15 +93,19 @@ public class HelpState {
         textArea.setVisible(true);
         panelHelp.setVisible(false);
         panelHelp.add(textArea);
-        gameBoard.add(panelHelp);
     }
 
-    private void updatePanelBounds() { // TODO maybe need to resize panelHelp
-        int panelWidth = gameBoard.getWidthGame() / 3;
-        int panelHeight = gameBoard.getHeightGame() / 3;
+    private void updatePanelBounds() {
+        int panelWidth = gameBoard.getWidthGame() / 2;
+        int panelHeight = gameBoard.getHeightGame() / 2;
         int x = (gameBoard.getWidthGame() - panelWidth) / 2;
         int y = (gameBoard.getHeightGame() - panelHeight) / 2;
         panelHelp.setBounds(x, y, panelWidth, panelHeight);
+
+        textArea.setBounds(0, 0 , panelHelp.getWidth(), panelHelp.getHeight());
+        text.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
+        text.setFont( new Font("Arial", Font.PLAIN, gameBoard.getcaseSize()/2));
+        text.setCaretPosition(0);
     }
 
     public List<MyButton> getButtons(){

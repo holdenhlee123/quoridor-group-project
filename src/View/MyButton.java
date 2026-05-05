@@ -67,4 +67,12 @@ public class MyButton {
     public String getString(){
         return text;
     }
+
+    public void setDefaultColor(Color color){
+        this.defaultColor = color;
+    }
+
+    public void setHoverColor(Color color){
+        this.hoverColor = color;
+    }
 }
