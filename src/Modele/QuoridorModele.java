@@ -314,12 +314,20 @@ public class QuoridorModele implements Cloneable, Serializable {
 
   public List<Turn> getValidTurns() {
     List<Turn> validTurns = new ArrayList<>();
+    
+    //add valid moves
+    int currLigne = isJoueur1 ? lJ1 : lJ2;
+    int currCol = isJoueur1 ? cJ1 : cJ2;
+    int joueurNum = isJoueur1 ? 1 : 2;
+    List<Move> validMoves = getValidMovesHypothetical(currLigne, currCol, joueurNum);
+    Iterator<Move> it = validMoves.iterator();
+    while(it.hasNext())
+    	validTurns.add(it.next());
+    
+    //add valid wall placements
     for (int i = 0; i < dim * 2 - 1; i++) {
       for (int j = 0; j < dim; j++) {
-        Move m = new Move(i, j);
         WallPlacement w = new WallPlacement(i, j);
-        if (validTurn(m))
-          validTurns.add(m);
         if (validTurn(w))
           validTurns.add(w);
       }
