@@ -26,3 +26,5 @@ project
 bin/
 .gitignore
 .project
+.classpath
+.settings/org.eclipse.jdt.core.prefs
