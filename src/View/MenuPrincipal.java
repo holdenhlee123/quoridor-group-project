@@ -29,6 +29,7 @@ public class MenuPrincipal {
             buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 6, currentCaseSize * 6, currentCaseSize * 2, "Load", fontsize,
                 () -> gameMenuPrincipal.setState(State.LOADING)
             ));
+            // TODO need to change GAME_OPTION to OPTION because is not the same state !
             buttons.add(new MyButton( currentCaseSize * 2, currentCaseSize * 9, currentCaseSize * 6, currentCaseSize * 2, "Option", fontsize,
                 () -> gameMenuPrincipal.setState(State.GAME_OPTIONS)
             ));

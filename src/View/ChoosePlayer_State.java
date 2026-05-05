@@ -2,6 +2,8 @@ package View;
 
 import Controller.Mouse;
 import Global.*;
+import Structures.Gamefile;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -58,7 +60,7 @@ public class ChoosePlayer_State {
         //TODO draw boardgame !
         mainPanel.setVisible(true);
 
-        g2d.setColor(new Color(255, 102, 204, 75)); // TODO modiif plus tard
+        g2d.setColor(new Color(255, 102, 204, 75)); // TODO change color when we decide on a palette
         g2d.fillRect(currentCaseSize * 2, 0, gameMenuPrincipal.getWidthGame(), currentCaseSize * 2);
         g2d.fillRect(0, currentCaseSize * 2, gameMenuPrincipal.getWidthGame(), gameMenuPrincipal.getHeightGame());
 
@@ -103,6 +105,10 @@ public class ChoosePlayer_State {
                 System.out.println("Le Joueur 1 de nom : " + gameMenuPrincipal.player_config.getPlayer1Name() + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
                 System.out.println("Le Joueur 2 de nom : " + gameMenuPrincipal.player_config.getPlayer2Name() + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
 
+                gameMenuPrincipal.setGame(new Gamefile(gameMenuPrincipal.player_config.getPlayer1Name(), gameMenuPrincipal.player_config.getPlayer2Name(),
+                                            getNumTypePlayer(choicePlayer1.getSelectedItem().toString()), getNumTypePlayer(choicePlayer2.getSelectedItem().toString()),
+                                            true));
+
                 mainPanel.setVisible(false);
                 gameMenuPrincipal.setState(State.BOARDGAME);
             }
@@ -131,5 +137,23 @@ public class ChoosePlayer_State {
 
     public List<MyButton> getButtons(){
         return buttons;
+    }
+
+    private int getNumTypePlayer(String Type){
+        switch (Type){
+            case "Humain" :
+                return -1;
+            case "IA random" :
+                return 0;
+            case "IA facile" :
+                return 1;
+            case "IA moyenne" :
+                return 2;
+            case "IA difficile" :
+                return 3;
+            default:
+                break;
+        }
+        return -2;
     }
 }

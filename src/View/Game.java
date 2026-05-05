@@ -6,12 +6,14 @@ import Modele.QuoridorModele;
 import java.awt.*;
 import java.util.ArrayList;
 import javax.swing.*;
+import Structures.Gamefile;
 
 public class Game extends JComponent {
+    private Gamefile game;
+
     public PlayerConfig player_config;
-    public WallPreview wallpreview;
-    public WallMouseController wallController;
-    public QuoridorModele quoridorModele;
+    // public WallPreview wallpreview;
+    // public WallMouseController wallController;
     
     private State currentState = State.MAIN_MENU;
     private Timer timerRepaint;
@@ -48,13 +50,11 @@ public class Game extends JComponent {
         
         player_config = new PlayerConfig();
         
-        quoridorModele = new QuoridorModele();
-        
-        wallpreview = new WallPreview();
-        
-        gameBoard = new GameBoard_State(this, wallpreview);
-        
-        wallController = new WallMouseController(this, quoridorModele, wallpreview);
+        // wallpreview = new WallPreview();
+        // 
+        // gameBoard = new GameBoard_State(this, wallpreview);
+        // 
+        // wallController = new WallMouseController(this, quoridorModele, wallpreview);
         
         gameOptions = new GameOptions(this);
 
@@ -78,7 +78,8 @@ public class Game extends JComponent {
                 choiceMenu.drawPlayerSelection(g2d);
                 break;
             case LOADING:
-                // handle in the setState
+            case SAVE:
+                // handle in the setState with handle___State()
                 break;
             case GAME_OPTIONS:
                 mouseListener.setButtons(gameOptions.getButtons());
@@ -108,16 +109,17 @@ public class Game extends JComponent {
     private void handleLoadingState() {
         SwingUtilities.invokeLater(() -> {
             String selectedFile = FileExplorer.getFile(parentFrame);
-            if (selectedFile != null) {
+            Gamefile temp = Gamefile.load(selectedFile);
+            if (temp != null) {
                 System.out.println("Fichier sélectionné : " + selectedFile);
-                // TODO modify after integration of the model
+                setGame(temp);
                 if(currentState == State.MAIN_MENU){
                     setState(State.MAIN_MENU); 
                 } else {
                     setState(State.GAME_OPTIONS);
                 }
             } else {
-                System.err.println("Loading failed.");
+                System.err.println("Loading process failed.");
                 if(currentState == State.MAIN_MENU){
                     setState(State.MAIN_MENU); 
                 } else {
@@ -127,25 +129,44 @@ public class Game extends JComponent {
         });
     }
 
+    // TODO review when we go model in the board
+    private void handleSavingState() {
+        SwingUtilities.invokeLater(() -> {
+            String selectedFile = FileExplorer.getFile(parentFrame);
+            try {
+                if (selectedFile != null) {
+                    System.out.println("Fichier sélectionné : " + selectedFile);
+                    game.save(FileExplorer.getFile(parentFrame));
+                    setState(State.GAME_OPTIONS);
+                }
+            } catch (Exception e) {
+                System.err.println("Saving process failed.");
+                setState(State.GAME_OPTIONS);
+            }
+        });
+    }
+
     public void setState(State newState) {
         if (newState == State.LOADING) {
             handleLoadingState();
+        } else if (newState == State.SAVE) {
+            handleSavingState();
         } else {
             this.currentState = newState;
-            if (newState == State.BOARDGAME && wallController != null) {
-                updateWallControllerGeometry();
-            }
+            //if (newState == State.BOARDGAME && wallController != null) {
+            //    updateWallControllerGeometry();
+            //}
         }
         repaint();
     }
     
-    private void updateWallControllerGeometry() {
-        initBasicValue();
-        int rectWidth = caseSize * 18;
-        int boardX = (getWidth() / 2) - (rectWidth / 2) + (caseSize / 4);
-        int boardY = caseSize * 2 + caseSize / 5 + (caseSize / 4);
-        wallController.updateGeometry(boardX, boardY, caseSize);
-    }
+    //private void updateWallControllerGeometry() {
+    //    initBasicValue();
+    //    int rectWidth = caseSize * 18;
+    //    int boardX = (getWidth() / 2) - (rectWidth / 2) + (caseSize / 4);
+    //    int boardY = caseSize * 2 + caseSize / 5 + (caseSize / 4);
+    //    wallController.updateGeometry(boardX, boardY, caseSize);
+    //}
 
     private void initBasicValue() {
         this.height = getHeight();
@@ -165,11 +186,19 @@ public class Game extends JComponent {
         return height;
     }
 
-    public PlayerConfig getPlayerConfig() {
-        return player_config;
-    }
+    //public PlayerConfig getPlayerConfig() {
+    //    return player_config;
+    //}
 
     public State getCurrentState(){
         return currentState;
+    }
+
+    public void setGame(Gamefile game){
+        this.game = game;
+    }
+
+    public Gamefile getGame(){
+        return game;
     }
 }

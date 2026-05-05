@@ -91,6 +91,23 @@ public class MainTerminal {
           }
           System.out.println("]");
         }
+        System.out.println("P1 : " + modele.getLineP1() + ", " + modele.getColumnP1());
+        System.out.println("P2 : " + modele.getLineP2() + ", " + modele.getColumnP2());
+        System.out.println("Wall P1: " + modele.getWallNbP1());
+        System.out.println("Wall P2: " + modele.getWallNbP2());
+        System.out.println("Player " + modele.getWhoseTurn());
+
+      } else if (action.equals("redo")) {
+        modele.redo();
+      } else if (action.equals("undo")) {
+        modele.undo();
+      } else if (action.equals("save")) {
+        String filename = s.next();
+        modele.save(filename);
+      } else if (action.equals("load")) {
+        String filename = s.next();
+        modele = QuoridorModele.load(filename);
+        murs = modele.getWalls();
       }
 
     }
