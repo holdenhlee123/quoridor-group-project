@@ -94,9 +94,6 @@ public class GameBoard_State_V2{
     public void drawGameBoard_v2(Graphics2D g2d) {
         modele = gameBoard_v2.getGameFile().modele;
         updateButtonsIfNeeded();
-        if(modele==null){
-            System.err.println("---AAAAAAAAAAAAAAAAAAA--------");
-        }
 
         BoardGeometry geo = new BoardGeometry(gameBoard_v2.getcaseSize(), gameBoard_v2.getWidth());
         int posX, posY, rectWidth, rectHeight;
@@ -251,14 +248,14 @@ public class GameBoard_State_V2{
 
     if (preview.getOrientation() == WallPreview.Orientation.HORIZONTAL) {
       int wallRow = (line + 1) / 2;
-      px = geo.boardX + (((col + 1) * geo.boardSize) + (col * (3 * geo.boardSize))) / 37; // dunno why this formula is better ;-;
+      px = geo.boardX + (((col+1) * geo.boardSize) + (col * (3 * geo.boardSize))) / 37; // dunno why this formula is better ;-;
       py = geo.boardY + (((wallRow) * geo.boardSize) + (wallRow * (3 * geo.boardSize))) / 37; // instead of getTilePixel()
       wallWidth = (geo.boardSize * 7) / 37;
       wallHeight = geo.margin;
 
     } else {
       int wallRow = line / 2;
-      px = geo.boardX + (((col) * geo.boardSize) + (col * (3 * geo.boardSize))) / 37; // :/
+      px = geo.boardX + (((col+1) * geo.boardSize) + ((col+1) * (3 * geo.boardSize))) / 37; // :/
       py = geo.boardY + getTilePixel(wallRow, geo.boardSize);
       wallWidth = geo.margin;
       wallHeight = (geo.boardSize * 7) / 37;
@@ -299,7 +296,7 @@ public class GameBoard_State_V2{
         int px, py, wallWidth, wallHeight;
 
         for(int i=0 ; i<modele.getDimension()*2-1 ; i++){
-            for(int j=0 ; j<modele.getDimension()-1 ; j++){
+            for(int j=0 ; j<modele.getDimension() ; j++){
                 if(grid[i][j]!=0&& !wallSecondPart[i][j]){
                     if (i%2 != 0 ) {
                         wallSecondPart[i][j+1] = true;
@@ -313,7 +310,7 @@ public class GameBoard_State_V2{
                         int wallRow = i / 2;
                         
                         wallSecondPart[i +2][j] = true;
-                        px = geo.boardX + ((j * geo.boardSize) + (j * (3 * geo.boardSize))) / 37; // :/
+                        px = geo.boardX + (((j+1) * geo.boardSize) + ((j+1) * (3 * geo.boardSize))) / 37; // :/
                         py = geo.boardY + getTilePixel(wallRow, geo.boardSize);
                         wallWidth = geo.margin;
                         wallHeight = (geo.boardSize * 7) / 37;

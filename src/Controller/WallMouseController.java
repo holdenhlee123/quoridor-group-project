@@ -72,14 +72,13 @@ public class WallMouseController extends MouseAdapter {
 
         } else if (nearVertical && !nearHorizontal) {
             // vertical wall -> even ligne in tableMur
-            int wallCol = (relX < 0.5) ? col : col + 1;
+            int wallCol = (relX < 0.5) ? col-1 : col;
             int ligne = 2 * row;
 
             wallCol = Math.max(0, Math.min(wallCol, dim - 1));
 
-            if(wallCol==0){
-                wallPreview.hide();
-            }else if (ligne >= 0 && ligne < dim * 2 - 2
+
+         if (ligne >= 0 && ligne < dim * 2 - 2
                     && modele.canPlaceWall(ligne, wallCol)){
                 wallPreview.update(ligne, wallCol, WallPreview.Orientation.VERTICAL);
             } else {
@@ -135,7 +134,7 @@ public class WallMouseController extends MouseAdapter {
 
         WallPlacement wall = new WallPlacement(wallPreview.getLine(), wallPreview.getCol());
         if (modele.canPlaceWall(wall.getLine(), wall.getColumn())) {
-            modele.placeWall(wall.getLine(), wall.getColumn());
+            modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()) );
             wallPreview.hide();
             game.repaint();
         }
