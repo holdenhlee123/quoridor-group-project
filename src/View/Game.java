@@ -97,7 +97,11 @@ public class Game extends JComponent {
                 wallController.set_modele(gameFile.modele);
                 gameHelp.setVisible(false);
                 mouseListener.setButtons(gameBoard_v2.getButtons());
+                gameBoard_v2.set_modele(gameFile.modele);
                 gameBoard_v2.drawGameBoard_v2(g2d);
+                if(gameFile.modele == null){
+                    System.out.println("----------GAMEFILE IS NULL-----------");
+                }
                 break;
             case BOARDGAME:
                 wallController.set_modele(gameFile.modele);
