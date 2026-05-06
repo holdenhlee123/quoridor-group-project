@@ -4,7 +4,7 @@ package Structures;
 import Modele.QuoridorModele;
 import java.io.*;
 
-class Gamefile implements Serializable {
+public class Gamefile implements Serializable {
   public QuoridorModele modele;
   public String player1Name, player2Name;
   public int p1AICode, p2AICode; // -1 means player and everything else is for AI ;
