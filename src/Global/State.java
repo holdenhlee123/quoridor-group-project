@@ -7,6 +7,7 @@ public enum State {
     SAVE,
     PLAYER_SELECTION,
     BOARDGAME,
+    BOARDGAME_V2,
     GAME,
     HELP,
     GAME_OPTIONS,

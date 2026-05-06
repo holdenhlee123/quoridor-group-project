@@ -26,7 +26,7 @@ public class WallMouseController extends MouseAdapter {
 
     @Override
     public void mouseMoved(MouseEvent e) {
-        if(game.getCurrentState() != State.BOARDGAME){
+        if(game.getCurrentState() != State.BOARDGAME || game.getCurrentState() != State.BOARDGAME_V2){
             wallPreview.hide();
             return;
         }
@@ -36,7 +36,6 @@ public class WallMouseController extends MouseAdapter {
         int mouseY = e.getY() - boardY;
 
         int dim = modele.getDimension();
-        // int dim = modele.getDimension();
         int boardPixel = dim * cellSize;
 
         if (mouseX < 0 || mouseY < 0 || mouseX > boardPixel || mouseY > boardPixel) {
@@ -96,7 +95,7 @@ public class WallMouseController extends MouseAdapter {
 
     private void updateGeometry() {
         int case_size = game.getcaseSize();
-        int board_width = case_size * 18;
+        int board_width = case_size * 21;
         int tileWidth = (board_width / 12) + (case_size / 30);
         int marginWidth = tileWidth / 3;
 

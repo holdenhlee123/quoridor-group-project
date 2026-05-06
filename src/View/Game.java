@@ -28,6 +28,8 @@ public class Game extends JComponent {
 
     private Mouse mouseListener;
 
+    private GameBoard_State_V2 gameBoard_v2;
+
     public Game(JFrame parentFrame) {
         this.parentFrame = parentFrame;
 
@@ -50,6 +52,7 @@ public class Game extends JComponent {
         wallpreview = new WallPreview();
         
         gameBoard = new GameBoard_State(this, wallpreview);
+        gameBoard_v2 = new GameBoard_State_V2(this, wallpreview);
         
         wallController = new WallMouseController(this, wallpreview);
         
@@ -89,6 +92,12 @@ public class Game extends JComponent {
             case HELP:
                 mouseListener.setButtons(gameHelp.getButtons());
                 gameHelp.drawHelp(g2d);
+                break;
+            case BOARDGAME_V2:
+                wallController.set_modele(gameFile.modele);
+                gameHelp.setVisible(false);
+                mouseListener.setButtons(gameBoard_v2.getButtons());
+                gameBoard_v2.drawGameBoard_v2(g2d);
                 break;
             case BOARDGAME:
                 wallController.set_modele(gameFile.modele);

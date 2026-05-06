@@ -109,7 +109,7 @@ public class ChoosePlayer_State {
                                             true));
 
                 mainPanel.setVisible(false);
-                gameMenuPrincipal.setState(State.BOARDGAME);
+                gameMenuPrincipal.setState(State.BOARDGAME_V2);
             }
         });
 
