@@ -29,3 +29,4 @@ bin/
 .classpath
 classpath
 .settings/org.eclipse.jdt.core.prefs
+/test-bin/

@@ -175,15 +175,15 @@ public class QuoridorModele implements Cloneable, Serializable {
     }
 
     // check if the opponent is adjacent in each direction
-    boolean oppDown = (oppLigne == ligneDep + 1 && oppCol == colonneDep);
-    boolean oppUp = (oppLigne == ligneDep - 1 && oppCol == colonneDep);
     boolean oppRight = (oppLigne == ligneDep && oppCol == colonneDep + 1);
     boolean oppLeft = (oppLigne == ligneDep && oppCol == colonneDep - 1);
+    boolean oppDown = (oppLigne == ligneDep + 1 && oppCol == colonneDep);
+    boolean oppUp = (oppLigne == ligneDep - 1 && oppCol == colonneDep);
 
-    boolean[] oppDirs = { oppDown, oppUp, oppRight, oppLeft };
+    boolean[] oppDirs = {oppRight, oppLeft, oppDown, oppUp};
 
     // determine directions to check
-    // order of dirsPion: down, up, right, left
+    // order of dirsPion: right, left, down, up
     List<int[]> checkDirs = new ArrayList<>();
     for (int i = 0; i < 4; i++) {
       int[] dir = dirsPion[i];
