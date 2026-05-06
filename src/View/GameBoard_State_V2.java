@@ -130,7 +130,11 @@ public class GameBoard_State_V2{
             
 
         for(MyButton button : buttons){
-            button.draw(g2d);
+            if(button.getString().equals("?") || button.getString().equals("≡")){
+                button.draw_circle(g2d);
+            }else{
+                button.draw(g2d);
+            }
         }
     }
 
@@ -222,7 +226,6 @@ public class GameBoard_State_V2{
         return;
     }
 
-    System.err.println("JAAJ");
     BoardGeometry geo = new BoardGeometry(gameBoard_v2.getcaseSize(), gameBoard_v2.getWidth());
 
     int line = preview.getLine();

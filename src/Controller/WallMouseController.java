@@ -26,12 +26,12 @@ public class WallMouseController extends MouseAdapter {
 
     @Override
     public void mouseMoved(MouseEvent e) {
-        if(game.getCurrentState() != State.BOARDGAME || game.getCurrentState() != State.BOARDGAME_V2){
+        if(game.getCurrentState() != State.BOARDGAME && game.getCurrentState() != State.BOARDGAME_V2){
             wallPreview.hide();
             return;
         }
         updateGeometry();
-
+        
         int mouseX = e.getX() - boardX; //pos relativ with the board
         int mouseY = e.getY() - boardY;
 
@@ -96,19 +96,21 @@ public class WallMouseController extends MouseAdapter {
     private void updateGeometry() {
         int case_size = game.getcaseSize();
         int board_width = case_size * 21;
-        int tileWidth = (board_width / 12) + (case_size / 30);
-        int marginWidth = tileWidth / 3;
+        int marginWidth = board_width / 37;
+        int tileWidth = marginWidth * 3;
 
         this.cellSize = tileWidth + marginWidth;
-        this.boardX = (game.getWidth()  / 2) - (board_width / 2) + (case_size / 4);
-        this.boardY = case_size * 2 + case_size / 5 + (case_size / 4);
+        this.boardX = (game.getWidth()  / 2) - (board_width / 5);
+        this.boardY = case_size / 2;
     }
 
     public void updateGeometry(int boardX, int boardY, int cellSize) {
+        int case_size = game.getcaseSize();
+        int board_width = case_size * 21;
+        int marginWidth = board_width / 37;
+        int tileWidth = marginWidth * 3;
         this.boardX = boardX;
         this.boardY = boardY;
-        int tileWidth = cellSize + cellSize / 30;
-        int marginWidth = tileWidth / 3;
         this.cellSize = tileWidth + marginWidth;
     }
 
