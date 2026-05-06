@@ -263,6 +263,45 @@ public class QuoridorModele implements Cloneable, Serializable {
     }
     return false;
   }
+  
+  // for can placeWall;
+  private boolean heuristicBFSCanReach(int startL, int startC, int goalL) {
+    boolean[][] visited = new boolean[dim][dim];
+    PriorityQueue<PriorityPosition> queue = new PriorityQueue<>();
+    queue.add(new PriorityPosition(startL, startC, Math.abs(goalL - startL)));
+    visited[startL][startC] = true;
+
+    while (!queue.isEmpty()) {
+      PriorityPosition pos = queue.poll();
+      int l = pos.l, c = pos.c;
+      if (l == goalL)
+        return true;
+
+      for (int[] dir : dirsPion) {
+        int nl = l + dir[0];
+        int nc = c + dir[1];
+        int h = Math.abs(goalL - l);
+        if (nl >= 0 && nl < dim && nc >= 0 && nc < dim && !visited[nl][nc]) {
+          // check wall between current and neighbor
+          boolean blocked = false;
+          if (dir[0] == 1)
+            blocked = tableMur[2 * l + 1][c] != 0;
+          if (dir[0] == -1)
+            blocked = tableMur[2 * l - 1][c] != 0;
+          if (dir[1] == 1)
+            blocked = tableMur[2 * l][c] != 0;
+          if (dir[1] == -1)
+            blocked = tableMur[2 * l][c - 1] != 0;
+
+          if (!blocked) {
+            visited[nl][nc] = true;
+            queue.add(new PriorityPosition(nl, nc, h));
+          }
+        }
+      }
+    }
+    return false;
+  }
 
   public boolean canPlaceWall(int ligne, int colonne) {
     if ((isJoueur1 && nbMursJ1 == 0) || (!isJoueur1 && nbMursJ2 == 0) || ligne < 0 || colonne < 0)
