@@ -38,7 +38,6 @@ public class QuoridorModele implements Cloneable, Serializable {
     cJ2 = dim / 2;
   }
 
-  // WILL BREAK UNDO REDO IF EXECUTED DURING A GAME WARNING WARNING WARNING !!!!!
   public void setWhoseTurn(int WhoseTurnIsIt) {
     if (WhoseTurnIsIt == 1) {
       this.isJoueur1 = true;
@@ -160,7 +159,6 @@ public class QuoridorModele implements Cloneable, Serializable {
         }
       }
     } catch (Exception e) {
-      System.err.println("Out of bound");
       return false;
     }
     return false;
@@ -195,7 +193,7 @@ public class QuoridorModele implements Cloneable, Serializable {
       if (!oppDirs[i])
         checkDirs.add(dirsPion[i]);
       else { // add jump and diagonal moves to checkDirs if opponent is adjacent
-        int[] jump = { dir[0] * 2, dir[0] * 2 };
+        int[] jump = { dir[0] * 2, dir[1] * 2 };
         checkDirs.add(jump);
 
         int[] ortho = { 1 - Math.abs(dir[0]), 1 - Math.abs(dir[1]) };
@@ -229,44 +227,6 @@ public class QuoridorModele implements Cloneable, Serializable {
       this.cJ2 = colonne;
     }
     this.isJoueur1 = !this.isJoueur1;
-  }
-
-  // for can placeWall;
-  private boolean bfsCanReach(int startL, int startC, int goalL) {
-    boolean[][] visited = new boolean[dim][dim];
-    Queue<int[]> queue = new LinkedList<>();
-    queue.add(new int[] { startL, startC });
-    visited[startL][startC] = true;
-
-    while (!queue.isEmpty()) {
-      int[] pos = queue.poll();
-      int l = pos[0], c = pos[1];
-      if (l == goalL)
-        return true;
-
-      for (int[] dir : dirsPion) {
-        int nl = l + dir[0];
-        int nc = c + dir[1];
-        if (nl >= 0 && nl < dim && nc >= 0 && nc < dim && !visited[nl][nc]) {
-          // check wall between current and neighbor
-          boolean blocked = false;
-          if (dir[0] == 1)
-            blocked = tableMur[2 * l + 1][c] != 0;
-          if (dir[0] == -1)
-            blocked = tableMur[2 * l - 1][c] != 0;
-          if (dir[1] == 1)
-            blocked = tableMur[2 * l][c] != 0;
-          if (dir[1] == -1)
-            blocked = tableMur[2 * l][c - 1] != 0;
-
-          if (!blocked) {
-            visited[nl][nc] = true;
-            queue.add(new int[] { nl, nc });
-          }
-        }
-      }
-    }
-    return false;
   }
   
   // for can placeWall;
@@ -333,10 +293,10 @@ public class QuoridorModele implements Cloneable, Serializable {
       tableMur[ligne][colonne + 1] = 1;
     }
 
-    boolean j1PasBlocque = bfsCanReach(lJ1, cJ1, 0);
-    boolean j2PasBlocque = bfsCanReach(lJ2, cJ2, dim - 1);
+    boolean j1PasBlocque = heuristicBFSCanReach(lJ1, cJ1, 0);
+    boolean j2PasBlocque =  heuristicBFSCanReach(lJ2, cJ2, dim - 1);
 
-    // destroy ze wall (hell ye)
+    // remove wall
     if (ligne % 2 == 0) {
       tableMur[ligne][colonne] = 0;
       tableMur[ligne + 2][colonne] = 0;
