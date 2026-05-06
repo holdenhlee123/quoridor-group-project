@@ -38,6 +38,7 @@ public class QuoridorModele implements Cloneable, Serializable {
     cJ2 = dim / 2;
   }
 
+  // WILL BREAK UNDO REDO IF EXECUTED DURING A GAME WARNING WARNING WARNING !!!!!
   public void setWhoseTurn(int WhoseTurnIsIt) {
     if (WhoseTurnIsIt == 1) {
       this.isJoueur1 = true;
@@ -127,7 +128,7 @@ public class QuoridorModele implements Cloneable, Serializable {
         if ((colonneDep + 1 >= dim || tableMur[2 * ligneDep][colonneDep + 1] != 0) && oppRight) {
           return (tableMur[2 * ligneDep + 1][colonneDep + 1] == 0) && (tableMur[2 * ligneDep][colonneDep] == 0);
         } else if ((2 * ligneDep + 3 >= 2 * dim - 1 || tableMur[2 * ligneDep + 3][colonneDep] != 0) && oppDown) {
-          return (tableMur[2 * ligneDep + 2][colonneDep] == 0) && (tableMur[2 * colonneDep + 1][colonneDep] == 0);
+          return (tableMur[2 * ligneDep + 2][colonneDep] == 0) && (tableMur[2 * ligneDep + 1][colonneDep] == 0);
         }
       }
 
@@ -137,7 +138,7 @@ public class QuoridorModele implements Cloneable, Serializable {
         if ((colonneDep - 2 < 0 || tableMur[2 * ligneDep][colonneDep - 2] != 0) && oppLeft) {
           return (tableMur[2 * ligneDep + 1][colonneDep - 1] == 0) && (tableMur[2 * ligneDep][colonneDep - 1] == 0);
         } else if ((2 * ligneDep + 3 >= 2 * dim - 1 || tableMur[2 * ligneDep + 3][colonneDep] != 0) && oppDown) {
-          return (tableMur[2 * ligneDep + 2][colonneDep - 1] == 0) && (tableMur[2 * colonneDep + 1][colonneDep] == 0);
+          return (tableMur[2 * ligneDep + 2][colonneDep - 1] == 0) && (tableMur[2 * ligneDep + 1][colonneDep] == 0);
         }
       }
       // JUMP diagonally UP LEFT
@@ -159,6 +160,7 @@ public class QuoridorModele implements Cloneable, Serializable {
         }
       }
     } catch (Exception e) {
+      System.err.println("Out of bound");
       return false;
     }
     return false;

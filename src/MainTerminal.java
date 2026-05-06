@@ -108,6 +108,11 @@ public class MainTerminal {
         String filename = s.next();
         game = Gamefile.load(filename);
         murs = game.modele.getWalls();
+      } else if (action.equals("switch")) {
+        if (game.modele.getActivePlayer() == 1)
+          game.modele.setWhoseTurn(2);
+        else
+          game.modele.setWhoseTurn(1);
       }
 
     }
