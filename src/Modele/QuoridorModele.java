@@ -164,6 +164,13 @@ public class QuoridorModele implements Cloneable, Serializable {
     return false;
   }
 
+  public List<Move> getValidMoves() {
+    int ligneDep = isJoueur1 ? lJ1 : lJ2;
+    int colonneDep = isJoueur1 ? cJ1 : cJ2;
+    int joueurNum = isJoueur1 ? 1 : 2;
+    return getValidMovesHypothetical(ligneDep, colonneDep, joueurNum);
+  }
+
   // From a given line and column (and player), return all moves that the player
   // could hypothetically do from that position
   public List<Move> getValidMovesHypothetical(int ligneDep, int colonneDep, int joueurNum) {
