@@ -120,45 +120,55 @@ public class QuoridorModele implements Cloneable, Serializable {
     if (dL == -2 && dC == 0 && oppUp && tableMur[2 * ligneDep - 1][colonneDep] == 0)
       return tableMur[2 * ligneDep - 3][colonneDep] == 0;
 
-    // JUMP diagonally DOWN RIGHT
+    try {
+      // JUMP diagonally DOWN RIGHT
 
-    if (dL == 1 && dC == 1) {
-      if (tableMur[2 * ligneDep][colonneDep + 1] != 0 && oppRight) {
-        return (tableMur[2 * ligneDep + 1][colonneDep + 1] == 0) && (tableMur[2 * ligneDep][colonneDep] == 0);
-      } else if (tableMur[2 * ligneDep + 3][colonneDep] != 0 && oppDown) {
-        return (tableMur[2 * ligneDep + 2][colonneDep] == 0) && (tableMur[2 * colonneDep + 1][colonneDep] == 0);
+      if (dL == 1 && dC == 1) {
+        if ((colonneDep + 1 >= dim || tableMur[2 * ligneDep][colonneDep + 1] != 0) && oppRight) {
+          return (tableMur[2 * ligneDep + 1][colonneDep + 1] == 0) && (tableMur[2 * ligneDep][colonneDep] == 0);
+        } else if ((2 * ligneDep + 3 >= 2 * dim - 1 || tableMur[2 * ligneDep + 3][colonneDep] != 0) && oppDown) {
+          return (tableMur[2 * ligneDep + 2][colonneDep] == 0) && (tableMur[2 * ligneDep + 1][colonneDep] == 0);
+        }
       }
-    }
 
-    // JUMP diagonally DOWN LEFT
+      // JUMP diagonally DOWN LEFT
 
-    if (dL == 1 && dC == -1) {
-      if (tableMur[2 * ligneDep][colonneDep - 2] != 0 && oppLeft) {
-        return (tableMur[2 * ligneDep + 1][colonneDep - 1] == 0) && (tableMur[2 * ligneDep][colonneDep - 1] == 0);
-      } else if (tableMur[2 * ligneDep + 3][colonneDep] != 0 && oppDown) {
-        return (tableMur[2 * ligneDep + 2][colonneDep - 1] == 0) && (tableMur[2 * colonneDep + 1][colonneDep] == 0);
+      if (dL == 1 && dC == -1) {
+        if ((colonneDep - 2 < 0 || tableMur[2 * ligneDep][colonneDep - 2] != 0) && oppLeft) {
+          return (tableMur[2 * ligneDep + 1][colonneDep - 1] == 0) && (tableMur[2 * ligneDep][colonneDep - 1] == 0);
+        } else if ((2 * ligneDep + 3 >= 2 * dim - 1 || tableMur[2 * ligneDep + 3][colonneDep] != 0) && oppDown) {
+          return (tableMur[2 * ligneDep + 2][colonneDep - 1] == 0) && (tableMur[2 * ligneDep + 1][colonneDep] == 0);
+        }
       }
-    }
-    // JUMP diagonally UP LEFT
+      // JUMP diagonally UP LEFT
 
-    if (dL == -1 && dC == -1) {
-      if (tableMur[2 * ligneDep][colonneDep - 2] != 0 && oppLeft) {
-        return tableMur[2 * ligneDep - 1][colonneDep - 1] == 0 && (tableMur[2 * ligneDep][colonneDep - 1] == 0);
-      } else if (tableMur[2 * ligneDep - 3][colonneDep] != 0 && oppUp) {
-        return tableMur[2 * ligneDep - 2][colonneDep - 1] == 0 && (tableMur[2 * ligneDep - 1][colonneDep] == 0);
+      if (dL == -1 && dC == -1) {
+        if ((colonneDep - 2 < 0 || tableMur[2 * ligneDep][colonneDep - 2] != 0) && oppLeft) {
+          return tableMur[2 * ligneDep - 1][colonneDep - 1] == 0 && (tableMur[2 * ligneDep][colonneDep - 1] == 0);
+        } else if ((2 * ligneDep - 3 < 0 || tableMur[2 * ligneDep - 3][colonneDep] != 0) && oppUp) {
+          return tableMur[2 * ligneDep - 2][colonneDep - 1] == 0 && (tableMur[2 * ligneDep - 1][colonneDep] == 0);
+        }
       }
-    }
-    // JUMP diagonally UP RIGHT
+      // JUMP diagonally UP RIGHT
 
-    if (dL == -1 && dC == 1) {
-      if (tableMur[2 * ligneDep][colonneDep + 1] != 0 && oppRight) {
-        return tableMur[2 * ligneDep - 1][colonneDep + 1] == 0 && (tableMur[2 * ligneDep][colonneDep] == 0);
-      } else if (tableMur[2 * ligneDep - 3][colonneDep] != 0 && oppUp) {
-        return tableMur[2 * ligneDep - 2][colonneDep] == 0 && (tableMur[2 * ligneDep - 1][colonneDep] == 0);
+      if (dL == -1 && dC == 1) {
+        if ((colonneDep + 1 >= dim || tableMur[2 * ligneDep][colonneDep + 1] != 0) && oppRight) {
+          return tableMur[2 * ligneDep - 1][colonneDep + 1] == 0 && (tableMur[2 * ligneDep][colonneDep] == 0);
+        } else if ((2 * ligneDep - 3 < 0 || tableMur[2 * ligneDep - 3][colonneDep] != 0) && oppUp) {
+          return tableMur[2 * ligneDep - 2][colonneDep] == 0 && (tableMur[2 * ligneDep - 1][colonneDep] == 0);
+        }
       }
+    } catch (Exception e) {
+      return false;
     }
-
     return false;
+  }
+
+  public List<Move> getValidMoves() {
+    int ligneDep = isJoueur1 ? lJ1 : lJ2;
+    int colonneDep = isJoueur1 ? cJ1 : cJ2;
+    int joueurNum = isJoueur1 ? 1 : 2;
+    return getValidMovesHypothetical(ligneDep, colonneDep, joueurNum);
   }
 
   // From a given line and column (and player), return all moves that the player
@@ -175,22 +185,22 @@ public class QuoridorModele implements Cloneable, Serializable {
     }
 
     // check if the opponent is adjacent in each direction
-    boolean oppDown = (oppLigne == ligneDep + 1 && oppCol == colonneDep);
-    boolean oppUp = (oppLigne == ligneDep - 1 && oppCol == colonneDep);
     boolean oppRight = (oppLigne == ligneDep && oppCol == colonneDep + 1);
     boolean oppLeft = (oppLigne == ligneDep && oppCol == colonneDep - 1);
+    boolean oppDown = (oppLigne == ligneDep + 1 && oppCol == colonneDep);
+    boolean oppUp = (oppLigne == ligneDep - 1 && oppCol == colonneDep);
 
-    boolean[] oppDirs = { oppDown, oppUp, oppRight, oppLeft };
+    boolean[] oppDirs = {oppRight, oppLeft, oppDown, oppUp};
 
     // determine directions to check
-    // order of dirsPion: down, up, right, left
+    // order of dirsPion: right, left, down, up
     List<int[]> checkDirs = new ArrayList<>();
     for (int i = 0; i < 4; i++) {
       int[] dir = dirsPion[i];
       if (!oppDirs[i])
         checkDirs.add(dirsPion[i]);
       else { // add jump and diagonal moves to checkDirs if opponent is adjacent
-        int[] jump = { dir[0] * 2, dir[0] * 2 };
+        int[] jump = { dir[0] * 2, dir[1] * 2 };
         checkDirs.add(jump);
 
         int[] ortho = { 1 - Math.abs(dir[0]), 1 - Math.abs(dir[1]) };
@@ -225,23 +235,24 @@ public class QuoridorModele implements Cloneable, Serializable {
     }
     this.isJoueur1 = !this.isJoueur1;
   }
-
+  
   // for can placeWall;
-  private boolean bfsCanReach(int startL, int startC, int goalL) {
+  private boolean heuristicBFSCanReach(int startL, int startC, int goalL) {
     boolean[][] visited = new boolean[dim][dim];
-    Queue<int[]> queue = new LinkedList<>();
-    queue.add(new int[] { startL, startC });
+    PriorityQueue<PriorityPosition> queue = new PriorityQueue<>();
+    queue.add(new PriorityPosition(startL, startC, Math.abs(goalL - startL)));
     visited[startL][startC] = true;
 
     while (!queue.isEmpty()) {
-      int[] pos = queue.poll();
-      int l = pos[0], c = pos[1];
+      PriorityPosition pos = queue.poll();
+      int l = pos.l, c = pos.c;
       if (l == goalL)
         return true;
 
       for (int[] dir : dirsPion) {
         int nl = l + dir[0];
         int nc = c + dir[1];
+        int h = Math.abs(goalL - l);
         if (nl >= 0 && nl < dim && nc >= 0 && nc < dim && !visited[nl][nc]) {
           // check wall between current and neighbor
           boolean blocked = false;
@@ -256,7 +267,7 @@ public class QuoridorModele implements Cloneable, Serializable {
 
           if (!blocked) {
             visited[nl][nc] = true;
-            queue.add(new int[] { nl, nc });
+            queue.add(new PriorityPosition(nl, nc, h));
           }
         }
       }
@@ -289,10 +300,10 @@ public class QuoridorModele implements Cloneable, Serializable {
       tableMur[ligne][colonne + 1] = 1;
     }
 
-    boolean j1PasBlocque = bfsCanReach(lJ1, cJ1, 0);
-    boolean j2PasBlocque = bfsCanReach(lJ2, cJ2, dim - 1);
+    boolean j1PasBlocque = heuristicBFSCanReach(lJ1, cJ1, 0);
+    boolean j2PasBlocque =  heuristicBFSCanReach(lJ2, cJ2, dim - 1);
 
-    // destroy ze wall (hell ye)
+    // remove wall
     if (ligne % 2 == 0) {
       tableMur[ligne][colonne] = 0;
       tableMur[ligne + 2][colonne] = 0;
@@ -354,12 +365,20 @@ public class QuoridorModele implements Cloneable, Serializable {
 
   public List<Turn> getValidTurns() {
     List<Turn> validTurns = new ArrayList<>();
+    
+    //add valid moves
+    int currLigne = isJoueur1 ? lJ1 : lJ2;
+    int currCol = isJoueur1 ? cJ1 : cJ2;
+    int joueurNum = isJoueur1 ? 1 : 2;
+    List<Move> validMoves = getValidMovesHypothetical(currLigne, currCol, joueurNum);
+    Iterator<Move> it = validMoves.iterator();
+    while(it.hasNext())
+    	validTurns.add(it.next());
+    
+    //add valid wall placements
     for (int i = 0; i < dim * 2 - 1; i++) {
       for (int j = 0; j < dim; j++) {
-        Move m = new Move(i, j);
         WallPlacement w = new WallPlacement(i, j);
-        if (validTurn(m))
-          validTurns.add(m);
         if (validTurn(w))
           validTurns.add(w);
       }

@@ -8,6 +8,8 @@ import Global.*;
 import Modele.QuoridorModele;
 import Controller.*;
 
+import Structures.*;
+
 public class GameBoard_State_V2{
     private List<MyButton> buttons;
     private Game gameBoard_v2;
@@ -132,12 +134,16 @@ public class GameBoard_State_V2{
             drawWallPreview(g2d, wallPreview, geo.caseSize * 2);
         }
 
-        draw_player_preview(g2d, 5, 5);
         draw_player(g2d, modele.getLineP1(), modele.getColumnP1(), Color.BLUE);
 
         draw_player(g2d, modele.getLineP2(), modele.getColumnP2(), Color.RED);
             
         draw_walls(g2d, modele);
+
+        List<Move> moves_list = modele.getValidMoves();
+        for(Move mov : moves_list){
+            draw_player_preview(g2d, mov);
+        }
 
         for(MyButton button : buttons){
             if(button.getString().equals("?") || button.getString().equals("≡")){
@@ -261,7 +267,7 @@ public class GameBoard_State_V2{
       wallHeight = (geo.boardSize * 7) / 37;
     }
 
-    g2d.setColor(new Color(255, 0, 0, 150)); // yellow
+    g2d.setColor(new Color(255, 255, 0, 150)); // yellow
     g2d.fillRect(px, py, wallWidth, wallHeight);
 
     Stroke original = g2d.getStroke();
@@ -333,7 +339,9 @@ public class GameBoard_State_V2{
         return ((index + 1) * boardSize) / GRID_DIVISOR + (index * (TILE_RATIO * boardSize)) / GRID_DIVISOR;
     }
 
-    private void draw_player_preview(Graphics2D g2d, int line, int col){
+    private void draw_player_preview(Graphics2D g2d, Move mov){
+        int line = mov.getLine();
+        int col = mov.getColumn();
         if (line < 0 || line > 8 || col < 0 || col > 8) {
             return; // invalid position
         }
