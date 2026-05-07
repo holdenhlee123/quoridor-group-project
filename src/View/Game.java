@@ -2,11 +2,12 @@ package View;
 
 import Controller.*;
 import Global.*;
-import Modele.QuoridorModele;
+import Structures.Gamefile;
 import java.awt.*;
+import java.awt.MultipleGradientPaint.CycleMethod;
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import javax.swing.*;
-import Structures.Gamefile;
 
 public class Game extends JComponent {
     private Gamefile gameFile;
@@ -25,9 +26,11 @@ public class Game extends JComponent {
     private ChoosePlayer_State choiceMenu;
     private GameOptions gameOptions;
     private HelpState gameHelp;
-
     private Mouse mouseListener;
+    private GameBoard_State_V2 gameBoard_v2;
 
+    private Timer timerGlow;
+    private float glowingState = (float) Math.PI;
 
     public Game(JFrame parentFrame) {
         this.parentFrame = parentFrame;
@@ -36,8 +39,16 @@ public class Game extends JComponent {
         requestFocusInWindow();
         setLayout(null);
 
-        timerRepaint = new Timer(16, ev -> repaint());
+        timerRepaint = new Timer(16, ev->repaint());
         timerRepaint.start();
+
+        timerGlow = new Timer(40, ev -> {
+            glowingState += 0.1f;
+            if(glowingState >= Math.PI){
+                glowingState = - (float) Math.PI;
+            }
+        });
+        timerGlow.start();
 
         mouseListener = new Mouse(new ArrayList<>(), this);
         addMouseListener(mouseListener);
@@ -199,5 +210,27 @@ public class Game extends JComponent {
 
     public Gamefile getGameFile(){
         return gameFile;
+    }
+
+    public void drawGlow(Graphics2D g2d, int x, int y,int width, int height, float zoom){
+        if (gameFile.modele == null || gameFile.modele.getWinningPlayer() != 0){
+            return;
+        }
+
+        // set the color of the glow
+        float cr = 250/255f;
+        float cg = 250/255f;
+        float cb = 0/255f;
+
+        // set size of the glow
+        //int width_glow = (int) Math.round(zoom*caseSize);
+        //int height_glow = (int) Math.round(zoom*caseSize);
+
+        float[] dist = {0.0f, (3+(float) Math.cos(glowingState))/4};
+        Color[] colors = {new Color(cr, cg, cb, 1f), new Color(cr, cg, cb, 0f)};
+
+        Point2D center = new Point2D.Float(x+caseSize/2, y+caseSize/2);
+        g2d.setPaint(new RadialGradientPaint(center, width, center, dist, colors, CycleMethod.NO_CYCLE));
+        g2d.fillRect(x-width, y-height, width*4, height*4);
     }
 }

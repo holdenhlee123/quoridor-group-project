@@ -1,5 +1,8 @@
 package View;
 
+import Controller.*;
+import Global.*;
+import Modele.QuoridorModele;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -116,6 +119,12 @@ public class GameBoard_State_V2{
         draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1);
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize/10);
         posY = posY + (rectHeight / 3);
+        
+        // Glowing knowing who plays !
+        if(gameBoard_v2.getGameFile().modele.getActivePlayer() == 1){
+            gameBoard_v2.drawGlow(g2d, posX+(geo.caseSize/2), posY+((geo.caseSize/3)/2), geo.caseSize, geo.caseSize, 0.5f);
+        }
+
         draw_remaining_walls(g2d, modele.getWallNbP1(), posX, posY, rectWidth,
         rectHeight);
         
@@ -125,6 +134,10 @@ public class GameBoard_State_V2{
 
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize/10);
         posY += (rectHeight / 3);
+        // Glowing knowing who plays !
+        if(gameBoard_v2.getGameFile().modele.getActivePlayer() == 2){
+            gameBoard_v2.drawGlow(g2d, posX+(geo.caseSize/2), posY+((geo.caseSize/3)/2), geo.caseSize, geo.caseSize, 0.5f);
+        }
         draw_remaining_walls(g2d, modele.getWallNbP2(), posX, posY, rectWidth,
                             rectHeight);        
 
