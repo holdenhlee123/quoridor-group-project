@@ -363,4 +363,5 @@ public class GameBoard_State_V2{
     public void set_modele(QuoridorModele modele){
         this.modele = modele;
     }
+
 }
