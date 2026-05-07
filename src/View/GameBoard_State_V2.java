@@ -132,7 +132,7 @@ public class GameBoard_State_V2{
             drawWallPreview(g2d, wallPreview, geo.caseSize * 2);
         }
 
-        
+        draw_player_preview(g2d, 5, 5);
         draw_player(g2d, modele.getLineP1(), modele.getColumnP1(), Color.BLUE);
 
         draw_player(g2d, modele.getLineP2(), modele.getColumnP2(), Color.RED);
@@ -329,9 +329,23 @@ public class GameBoard_State_V2{
         }
     }
 
-
     private int getTilePixel(int index, int boardSize) {
         return ((index + 1) * boardSize) / GRID_DIVISOR + (index * (TILE_RATIO * boardSize)) / GRID_DIVISOR;
+    }
+
+    private void draw_player_preview(Graphics2D g2d, int line, int col){
+        if (line < 0 || line > 8 || col < 0 || col > 8) {
+            return; // invalid position
+        }
+        BoardGeometry geo = new BoardGeometry(gameBoard_v2.getcaseSize(), gameBoard_v2.getWidth());
+
+        int posX = geo.boardX + getTilePixel(col, geo.boardSize);
+        int posY = geo.boardY + getTilePixel(line, geo.boardSize);
+
+        Color original = g2d.getColor();
+        g2d.setColor(new Color(200, 200, 200, 150));
+        g2d.fillOval(posX+(geo.tileSize/4), posY+(geo.tileSize/4), geo.tileSize/2, geo.tileSize/2);
+        g2d.setColor(original);
     }
 
     public List<MyButton> getButtons() {
