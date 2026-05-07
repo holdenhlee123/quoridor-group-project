@@ -14,7 +14,7 @@ public class WallMouseController extends MouseAdapter {
     private QuoridorModele modele;
     private WallPreview wallPreview;
 
-    private int boardX, boardY, cellSize;
+    private int boardX, boardY, cellSize=1;
 
     public WallMouseController(Game game, WallPreview wallPreview) {
         this.game = game;
@@ -121,31 +121,33 @@ public class WallMouseController extends MouseAdapter {
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        if (wallPreview.isVisible()){
-        
-            System.out.println("Trying to place wall: ligne=" + wallPreview.getLine() 
-                + " col=" + wallPreview.getCol());
-            if (modele.canPlaceWall(wallPreview.getLine(), wallPreview.getCol())) {
-                System.out.println("Wall placed OK");
+        if(modele != null){
+            if (wallPreview.isVisible()){
+            
+                System.out.println("Trying to place wall: ligne=" + wallPreview.getLine() 
+                    + " col=" + wallPreview.getCol());
+                if (modele.canPlaceWall(wallPreview.getLine(), wallPreview.getCol())) {
+                    System.out.println("Wall placed OK");
+                } else {
+                    System.out.println("NOT HERE !");
+                }
+
+                WallPlacement wall = new WallPlacement(wallPreview.getLine(), wallPreview.getCol());
+                if (modele.canPlaceWall(wall.getLine(), wall.getColumn())) {
+                    modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()) );
+                    wallPreview.hide();
+                    game.repaint();
+                }
             } else {
-                System.out.println("NOT HERE !");
-            }
+                int mouseX = e.getX() - boardX; //pos relativ with the board
+                int mouseY = e.getY() - boardY;
+                int col = mouseX / cellSize;
+                int row = mouseY / cellSize;
 
-            WallPlacement wall = new WallPlacement(wallPreview.getLine(), wallPreview.getCol());
-            if (modele.canPlaceWall(wall.getLine(), wall.getColumn())) {
-                modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()) );
-                wallPreview.hide();
-                game.repaint();
+                Move m = new Move(row, col);
+                if (modele.validTurn(m))
+                    modele.playTurn(m);
             }
-        } else {
-            int mouseX = e.getX() - boardX; //pos relativ with the board
-            int mouseY = e.getY() - boardY;
-            int col = mouseX / cellSize;
-            int row = mouseY / cellSize;
-
-            Move m = new Move(row, col);
-            if (modele.validTurn(m))
-                modele.playTurn(m);
         }
     }
 

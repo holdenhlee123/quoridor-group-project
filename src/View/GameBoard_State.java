@@ -116,6 +116,10 @@ public class GameBoard_State{
         draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1);
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize/10);
         posY = posY + (rectHeight / 3);
+        // Glowing knowing who plays !
+        if(gameBoard.getGameFile().modele.getActivePlayer() == 1){
+            gameBoard.drawGlow(g2d, posX+(geo.caseSize/2), posY+((geo.caseSize/3)/2), geo.caseSize, geo.caseSize, 0.5f);
+        }
         draw_remaining_walls(g2d, modele.getWallNbP1(), posX, posY, rectWidth,
         rectHeight);
         
@@ -125,6 +129,11 @@ public class GameBoard_State{
 
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize/10);
         posY += (rectHeight / 3);
+        // Glowing knowing who plays !
+        if(gameBoard.getGameFile().modele.getActivePlayer() == 2){
+            gameBoard.drawGlow(g2d, posX+(geo.caseSize/2), posY+((geo.caseSize/3)/2), geo.caseSize, geo.caseSize, 0.5f);
+        }
+
         draw_remaining_walls(g2d, modele.getWallNbP2(), posX, posY, rectWidth,
                             rectHeight);        
 
