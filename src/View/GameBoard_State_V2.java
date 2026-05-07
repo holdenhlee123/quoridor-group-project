@@ -1,12 +1,11 @@
 package View;
 
+import Controller.*;
+import Global.*;
+import Modele.QuoridorModele;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
-
-import Global.*;
-import Modele.QuoridorModele;
-import Controller.*;
 
 public class GameBoard_State_V2{
     private List<MyButton> buttons;
@@ -114,6 +113,12 @@ public class GameBoard_State_V2{
         draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1);
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize/10);
         posY = posY + (rectHeight / 3);
+        
+        // Glowing knowing who plays !
+        if(gameBoard_v2.getGameFile().modele.getActivePlayer() == 1){
+            gameBoard_v2.drawGlow(g2d, posX+(geo.caseSize/2), posY+((geo.caseSize/3)/2), geo.caseSize, geo.caseSize, 0.5f);
+        }
+
         draw_remaining_walls(g2d, modele.getWallNbP1(), posX, posY, rectWidth,
         rectHeight);
         
@@ -123,6 +128,10 @@ public class GameBoard_State_V2{
 
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize/10);
         posY += (rectHeight / 3);
+        // Glowing knowing who plays !
+        if(gameBoard_v2.getGameFile().modele.getActivePlayer() == 2){
+            gameBoard_v2.drawGlow(g2d, posX+(geo.caseSize/2), posY+((geo.caseSize/3)/2), geo.caseSize, geo.caseSize, 0.5f);
+        }
         draw_remaining_walls(g2d, modele.getWallNbP2(), posX, posY, rectWidth,
                             rectHeight);        
 
@@ -131,7 +140,7 @@ public class GameBoard_State_V2{
         if (wallPreview != null) {
             drawWallPreview(g2d, wallPreview, geo.caseSize * 2);
         }
-
+        
         draw_player_preview(g2d, 5, 5);
         draw_player(g2d, modele.getLineP1(), modele.getColumnP1(), Color.BLUE);
 
