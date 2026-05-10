@@ -17,9 +17,9 @@ public class GameBoard_State{
     private WallPreview wallPreview;
     private QuoridorModele modele;
 
-  private static final int BOARD_SCALE = 21;
-  private static final int GRID_DIVISOR = 37;
-  private static final int TILE_RATIO = 3;
+    private static final int BOARD_SCALE = 21;
+    private static final int GRID_DIVISOR = 37;
+    private static final int TILE_RATIO = 3;
 
   private static class BoardGeometry {
       int caseSize;
@@ -41,7 +41,7 @@ public class GameBoard_State{
 
   
   public GameBoard_State(Game game, WallPreview wallprev) {
-    this.gameBoard   = game;
+    this.gameBoard      = game;
     this.buttons        = new ArrayList<>();
     this.wallPreview    = wallprev;
   }
@@ -149,9 +149,11 @@ public class GameBoard_State{
             
         draw_walls(g2d, modele);
 
-        List<Move> moves_list = modele.getValidMoves();
-        for(Move mov : moves_list){
-            draw_player_preview(g2d, mov);
+        if(wallPreview.getPlayerVisible()){
+            List<Move> moves_list = modele.getValidMoves();
+            for(Move mov : moves_list){
+                draw_player_preview(g2d, mov);
+            }
         }
 
         for(MyButton button : buttons){
@@ -200,7 +202,7 @@ public class GameBoard_State{
         g2d.drawRect(posX, posY, rectWidth, rectHeight);
         
         // actually 'draw' the name
-        g2d.setFont(new Font("Arial", Font.BOLD, rectHeight /2));
+        g2d.setFont(new Font("Arial", Font.BOLD, rectHeight /3));
         
         FontMetrics fm = g2d.getFontMetrics();
         
@@ -250,7 +252,7 @@ public class GameBoard_State{
   }
 
   public void drawWallPreview(Graphics2D g2d, WallPreview preview, int cellSize) {
-    if (!preview.isVisible()){
+    if (!preview.getVisible()){
         return;
     }
 

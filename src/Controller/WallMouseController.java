@@ -122,7 +122,7 @@ public class WallMouseController extends MouseAdapter {
     @Override
     public void mouseClicked(MouseEvent e) {
         if(modele != null){
-            if (wallPreview.isVisible()){
+            if (wallPreview.getVisible()){
             
                 System.out.println("Trying to place wall: ligne=" + wallPreview.getLine() 
                     + " col=" + wallPreview.getCol());

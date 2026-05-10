@@ -254,7 +254,7 @@ public class GameBoard_State_V2{
   }
 
   public void drawWallPreview(Graphics2D g2d, WallPreview preview, int cellSize) {
-    if (!preview.isVisible()){
+    if (!preview.getVisible()){
         return;
     }
 

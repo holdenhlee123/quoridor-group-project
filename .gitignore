@@ -39,3 +39,5 @@ testcase.*
 testcase*
 
 .vscode/
+
+bin/
