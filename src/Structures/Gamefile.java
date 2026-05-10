@@ -35,7 +35,7 @@ public class Gamefile implements Serializable {
     try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename))) {
       return (Gamefile) ois.readObject();
     } catch (IOException | ClassNotFoundException e) {
-      e.printStackTrace();
+      //e.printStackTrace();
       return null;
     }
   }
