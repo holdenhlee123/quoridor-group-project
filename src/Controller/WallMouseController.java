@@ -25,7 +25,7 @@ public class WallMouseController extends MouseAdapter {
 
     @Override
     public void mouseMoved(MouseEvent e) {
-        if(game.getCurrentState() != State.BOARDGAME && game.getCurrentState() != State.BOARDGAME_V2){
+        if(game.getCurrentState() != State.BOARDGAME){
             wallPreview.hide();
             return;
         }
@@ -143,6 +143,20 @@ public class WallMouseController extends MouseAdapter {
                 int mouseY = e.getY() - boardY;
                 int col = mouseX / cellSize;
                 int row = mouseY / cellSize;
+                int colP, rowP;
+
+                if(modele.getWhoseTurn()==1){
+                    colP = modele.getColumnP1();
+                    rowP = modele.getLineP1();
+                }else{
+                    colP = modele.getColumnP2();
+                    rowP = modele.getLineP2();
+                }
+                if(row == rowP && col == colP && !wallPreview.getPlayerVisible()){
+                    wallPreview.setPlayerPreview(true);
+                } else if(row == rowP && col == colP && wallPreview.getPlayerVisible()){
+                    wallPreview.setPlayerPreview(false);
+                }
 
                 Move m = new Move(row, col);
                 if (modele.validTurn(m))
