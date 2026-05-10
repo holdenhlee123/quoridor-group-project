@@ -18,5 +18,5 @@ public class WallPreview {
     public int getLine() { return line; }
     public int getCol() { return col; }
     public Orientation getOrientation() { return orientation; }
-    public boolean isVisible() { return visible; }
+    public boolean getVisible() { return visible; }
 }
