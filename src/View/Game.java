@@ -27,7 +27,6 @@ public class Game extends JComponent {
     private GameOptions gameOptions;
     private HelpState gameHelp;
     private Mouse mouseListener;
-    private GameBoard_State_V2 gameBoard_v2;
 
     private Timer timerGlow;
     private float glowingState = (float) Math.PI;
@@ -103,13 +102,6 @@ public class Game extends JComponent {
                 mouseListener.setButtons(gameHelp.getButtons());
                 gameHelp.drawHelp(g2d);
                 break;
-            case BOARDGAME_V2:
-                wallController.set_modele(gameFile.modele);
-                gameHelp.setVisible(false);
-                mouseListener.setButtons(gameBoard.getButtons());
-                gameBoard.set_modele(gameFile.modele);
-                gameBoard.drawGameBoard(g2d);
-                break;
             case BOARDGAME:
                 wallController.set_modele(gameFile.modele);
                 gameHelp.setVisible(false);
@@ -168,7 +160,7 @@ public class Game extends JComponent {
             handleSavingState();
         } else {
             this.currentState = newState;
-            if ((newState == State.BOARDGAME || newState == State.BOARDGAME_V2) && wallController != null) {
+            if ((newState == State.BOARDGAME) && wallController != null) {
                 updateWallControllerGeometry();
             }
         }
