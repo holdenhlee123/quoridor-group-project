@@ -87,9 +87,6 @@ public class GameBoard_State{
 
         drawBoard(g2d, geo.boardX, geo.boardY, geo.boardSize, geo.boardSize);
 
-        Stroke original = g2d.getStroke();
-        g2d.setStroke(new BasicStroke(5f));
-
         // draw player's names
         rectWidth = geo.caseSize * 12;
         rectHeight = geo.caseSize * 3;
@@ -121,8 +118,6 @@ public class GameBoard_State{
 
         draw_remaining_walls(g2d, modele.getWallNbP2(), posX, posY, rectWidth,
                             rectHeight);        
-
-        g2d.setStroke(original);
 
         if (wallPreview != null) {
             drawWallPreview(g2d, wallPreview, geo.caseSize * 2);
@@ -179,6 +174,9 @@ public class GameBoard_State{
 
         Color originColor = g2d.getColor();
         Font originFont = g2d.getFont();
+        Stroke originalStroke = g2d.getStroke();
+
+        g2d.setStroke(new BasicStroke(5f));
         // space for name
         g2d.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 128));
         g2d.fillRect(posX, posY, rectWidth, rectHeight);
@@ -198,6 +196,7 @@ public class GameBoard_State{
 
         g2d.setColor(originColor);
         g2d.setFont(originFont);        
+        g2d.setStroke(originalStroke);
     }
 
     private void draw_remaining_walls(Graphics2D g2d, int remaining_walls, int posX, int posY, int rectWidth,
