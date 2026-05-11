@@ -60,8 +60,7 @@ public class Game extends JComponent {
         
         wallpreview = new WallPreview();
         
-        gameBoard = new GameBoard_State(this, wallpreview);
-        gameBoard = new GameBoard_State(this, wallpreview);
+        gameBoard = new GameBoard_State(this);
         
         wallController = new WallMouseController(this, wallpreview);
         

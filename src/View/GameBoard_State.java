@@ -18,10 +18,9 @@ public class GameBoard_State{
     private QuoridorModele modele;
     private BoardGeometry geo;
   
-  public GameBoard_State(Game game, WallPreview wallprev) {
+  public GameBoard_State(Game game) {
     this.gameBoard      = game;
     this.buttons        = new ArrayList<>();
-    this.wallPreview    = wallprev;
   }
 
   private void updateButtonsIfNeeded() {
@@ -73,8 +72,13 @@ public class GameBoard_State{
         geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
     }
 
+    private void updatePreviewIfNeeded(){
+        wallPreview = gameBoard.wallpreview;
+    }
+
     public void drawGameBoard(Graphics2D g2d) {
         modele = gameBoard.getGameFile().modele;
+        updatePreviewIfNeeded();
         updateGeometryIfNeeded();
         updateButtonsIfNeeded();
         
