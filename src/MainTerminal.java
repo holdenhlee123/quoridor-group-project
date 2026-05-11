@@ -71,6 +71,7 @@ public class MainTerminal {
           System.out.println("played move");
         }
       } else if (action.equals("validTurns")) {
+        long start = System.nanoTime();
         List<Turn> validturns = game.modele.getValidTurns();
         for (Turn t : validturns) {
           if (t.isMove()) {
@@ -82,6 +83,11 @@ public class MainTerminal {
             System.out.println("wall placement " + t.getLine() + ", " + t.getColumn());
           }
         }
+        long end = System.nanoTime();
+        long elapsedNs = end - start;
+        double elapsedMs = elapsedNs / 1_000_000.0;
+
+        System.out.printf("Elapsed: %.3f ms%n", elapsedMs);
       } else if (action.equals("Table")) {
 
         for (int i = 0; i < game.modele.getDimension() * 2 - 1; i++) {
