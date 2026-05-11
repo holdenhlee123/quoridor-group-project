@@ -16,29 +16,7 @@ public class GameBoard_State{
     int lastCaseSize = -1;
     private WallPreview wallPreview;
     private QuoridorModele modele;
-
-    private static final int BOARD_SCALE = 21;
-    private static final int GRID_DIVISOR = 37;
-    private static final int TILE_RATIO = 3;
-
-  private static class BoardGeometry {
-      int caseSize;
-      int boardSize;
-      int margin;
-      int tileSize;
-      int boardX;
-      int boardY;
-
-      BoardGeometry(int caseSize, int screenWidth) {
-          this.caseSize     = caseSize;
-          this.boardSize    = caseSize * BOARD_SCALE;
-          this.margin       = boardSize / GRID_DIVISOR;
-          this.tileSize     = margin * TILE_RATIO;
-          this.boardX       = (screenWidth / 2) - (boardSize / 5);
-          this.boardY       = caseSize/2;
-      }
-  }
-
+    private BoardGeometry geo;
   
   public GameBoard_State(Game game, WallPreview wallprev) {
     this.gameBoard      = game;
@@ -47,7 +25,6 @@ public class GameBoard_State{
   }
 
   private void updateButtonsIfNeeded() {
-    BoardGeometry geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
 
     if (geo.caseSize != lastCaseSize) {
       lastCaseSize = geo.caseSize;
@@ -89,15 +66,19 @@ public class GameBoard_State{
                                geo.caseSize * 3,
           "HINT", geo.caseSize * 2, null));
     }
-
+    
   }
 
+    private void updateGeometryIfNeeded(){
+        geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
+    }
 
     public void drawGameBoard(Graphics2D g2d) {
         modele = gameBoard.getGameFile().modele;
+        updateGeometryIfNeeded();
         updateButtonsIfNeeded();
+        
 
-        BoardGeometry geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
         int posX, posY, rectWidth, rectHeight;
 
         drawBoard(g2d, geo.boardX, geo.boardY, geo.boardSize, geo.boardSize);
@@ -117,9 +98,9 @@ public class GameBoard_State{
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize/10);
         posY = posY + (rectHeight / 3);
         // Glowing knowing who plays !
-        if(gameBoard.getGameFile().modele.getActivePlayer() == 1){
-            gameBoard.drawGlow(g2d, posX+(geo.caseSize/2), posY+((geo.caseSize/3)/2), geo.caseSize, geo.caseSize, 0.5f);
-        }
+        // if(gameBoard.getGameFile().modele.getActivePlayer() == 1){
+        //     gameBoard.drawGlow(g2d, posX+(geo.caseSize/2), posY+((geo.caseSize/3)/2), geo.caseSize, geo.caseSize, 0.5f);
+        // }
         draw_remaining_walls(g2d, modele.getWallNbP1(), posX, posY, rectWidth,
         rectHeight);
         
@@ -130,9 +111,9 @@ public class GameBoard_State{
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize/10);
         posY += (rectHeight / 3);
         // Glowing knowing who plays !
-        if(gameBoard.getGameFile().modele.getActivePlayer() == 2){
-            gameBoard.drawGlow(g2d, posX+(geo.caseSize/2), posY+((geo.caseSize/3)/2), geo.caseSize, geo.caseSize, 0.5f);
-        }
+        // if(gameBoard.getGameFile().modele.getActivePlayer() == 2){
+        //     gameBoard.drawGlow(g2d, posX+(geo.caseSize/2), posY+((geo.caseSize/3)/2), geo.caseSize, geo.caseSize, 0.5f);
+        // }
 
         draw_remaining_walls(g2d, modele.getWallNbP2(), posX, posY, rectWidth,
                             rectHeight);        
@@ -165,8 +146,7 @@ public class GameBoard_State{
         }
     }
 
-    private void drawBoard(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight) {
-        BoardGeometry geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
+    public void drawBoard(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight) {
 
         g2d.setColor(new Color(178, 102, 255, 128));
         g2d.fillRect(posX, posY, rectWidth, rectHeight);
@@ -191,7 +171,7 @@ public class GameBoard_State{
         g2d.setColor(origin);
         }
 
-    private void draw_player_name(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight, Color color, String name){
+    public void draw_player_name(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight, Color color, String name){
 
         Color originColor = g2d.getColor();
         Font originFont = g2d.getFont();
@@ -218,7 +198,7 @@ public class GameBoard_State{
 
     private void draw_remaining_walls(Graphics2D g2d, int remaining_walls, int posX, int posY, int rectWidth,
       int rectHeight) {
-    BoardGeometry geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
+    
 
         Stroke origin = g2d.getStroke();
 
@@ -256,7 +236,7 @@ public class GameBoard_State{
         return;
     }
 
-    BoardGeometry geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
+    
 
     int line = preview.getLine();
     int col = preview.getCol();
@@ -292,7 +272,7 @@ public class GameBoard_State{
         if (line < 0 || line > 8 || col < 0 || col > 8) {
             return; // invalid position
         }
-        BoardGeometry geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
+        
 
         Color original = g2d.getColor();
 
@@ -308,7 +288,7 @@ public class GameBoard_State{
     private void draw_walls(Graphics2D g2d, QuoridorModele modele){
         int[][] grid = modele.getWalls();
         boolean [][] wallSecondPart = new boolean[modele.getDimension()*2 -1][modele.getDimension()];
-        BoardGeometry geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
+        
 
         int px, py, wallWidth, wallHeight;
 
@@ -347,7 +327,7 @@ public class GameBoard_State{
     }
 
     private int getTilePixel(int index, int boardSize) {
-        return ((index + 1) * boardSize) / GRID_DIVISOR + (index * (TILE_RATIO * boardSize)) / GRID_DIVISOR;
+        return ((index + 1) * boardSize) / geo.GRID_DIVISOR + (index * (geo.TILE_RATIO * boardSize)) / geo.GRID_DIVISOR;
     }
 
     private void draw_player_preview(Graphics2D g2d, Move mov){
@@ -356,7 +336,6 @@ public class GameBoard_State{
         if (line < 0 || line > 8 || col < 0 || col > 8) {
             return; // invalid position
         }
-        BoardGeometry geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
 
         int posX = geo.boardX + getTilePixel(col, geo.boardSize);
         int posY = geo.boardY + getTilePixel(line, geo.boardSize);
