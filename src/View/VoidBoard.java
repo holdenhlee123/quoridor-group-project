@@ -15,7 +15,7 @@ public class VoidBoard {
         temp = new GameBoard_State(this.board);
     }
 
-    public void drawVoidBoard(Graphics2D g2d){
+    public void drawVoidBoard(Graphics2D g2d, String nameP1, String nameP2){
         temp.updateGeometryIfNeeded();
         temp.drawBoard(g2d, geo.boardX, geo.boardY, geo.boardSize, geo.boardSize);
 
@@ -24,12 +24,10 @@ public class VoidBoard {
         int posX = (geo.caseSize * 2);
         int posY = board.getHeight() - geo.caseSize * 4;
 
-        String name_P1 = board.getGameFile().player1Name;
-        String name_P2 = board.getGameFile().player2Name;
-        temp.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1);
+        temp.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, nameP1);
         posX = geo.caseSize * 2;
         posY = geo.caseSize * 2;
-        temp.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2);
+        temp.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, nameP2);
 
         g2d.setColor(new Color(0,0,0,75));
         g2d.fillRect(0, 0, board.getWidth(), board.getHeight());

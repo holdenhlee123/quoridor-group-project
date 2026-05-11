@@ -9,7 +9,7 @@ public class GameOptions {
     private List<MyButton> buttons;
     private Game boardGame;
     private int lastCaseSize = -1;
-    VoidBoard voidBoard;
+    private VoidBoard voidBoard;
 
     public GameOptions(Game game) {
         this.boardGame = game;
@@ -84,8 +84,9 @@ public class GameOptions {
         updateButtonsIfNeeded();
 
         this.voidBoard = new VoidBoard(boardGame);
-        voidBoard.drawVoidBoard(g2d);
-        
+        String name_P1 = boardGame.getGameFile().player1Name;
+        String name_P2 = boardGame.getGameFile().player2Name;
+        voidBoard.drawVoidBoard(g2d, name_P1, name_P2);
 
         for (MyButton button : buttons) {
             if(button.getString().equals("≡")){

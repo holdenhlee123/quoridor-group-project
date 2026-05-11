@@ -1,14 +1,12 @@
 package View;
 
+import Controller.*;
+import Global.*;
+import Modele.QuoridorModele;
+import Structures.*;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
-
-import Global.*;
-import Modele.QuoridorModele;
-import Controller.*;
-
-import Structures.*;
 
 public class GameBoard_State{
     private List<MyButton> buttons;
@@ -68,7 +66,7 @@ public class GameBoard_State{
     
   }
 
-    private void updateGeometryIfNeeded(){
+    public void updateGeometryIfNeeded(){
         geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth());
     }
 

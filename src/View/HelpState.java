@@ -13,6 +13,8 @@ public class HelpState {
     private List<MyButton> buttons;
     private Game gameBoard;
     private int lastCaseSize = -1;
+    private VoidBoard voidBoard;
+
 
     static JScrollPane textArea;
     private static JPanel panelHelp;
@@ -50,7 +52,10 @@ public class HelpState {
     public void drawHelp(Graphics2D g2d){
         updateButtonsIfNeeded();
 
-        // TODO DrawBoard configuration null
+        this.voidBoard = new VoidBoard(gameBoard);
+        String name_P1 = gameBoard.getGameFile().player1Name;
+        String name_P2 = gameBoard.getGameFile().player2Name;
+        voidBoard.drawVoidBoard(g2d, name_P1, name_P2);
         panelHelp.setVisible(true);
 
         for (MyButton button : buttons) {
