@@ -29,7 +29,7 @@ public class QuoridorModele implements Cloneable, Serializable {
     forbiddenWallsP1 = new boolean[17][9];
     forbiddenWallsP2 = new boolean[17][9];
 
-    for (int i = 0; i < 17; i = i + 2) {
+    for (int i = 1; i < 17; i = i + 2) {
       forbiddenWallsP1[i][4] = true;
       forbiddenWallsP2[i][4] = true;
     }
@@ -327,6 +327,8 @@ public class QuoridorModele implements Cloneable, Serializable {
       }
       cur = par;
     }
+
+    System.err.println("Updated forbidden walls");
   }
 
   // alt for heuristicBFSCanReach
@@ -368,8 +370,7 @@ public class QuoridorModele implements Cloneable, Serializable {
 
   public boolean canPlaceWall(int ligne, int colonne) {
     if ((isJoueur1 && nbMursJ1 == 0) || (!isJoueur1 && nbMursJ2 == 0) || ligne < 0 || colonne < 0
-        || ligne + 2 > dim * 2 - 1 || colonne + 1 > dim)
-
+        || ligne >= dim * 2 - 1 || colonne >= dim - 1)
       return false;
     boolean validPosition = false;
     if (ligne % 2 == 0) {
