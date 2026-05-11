@@ -38,9 +38,10 @@ public class HelpState {
             temp.setHoverColor(new Color(255,255,255,0));
             buttons.add(temp);
 
-            buttons.add(new MyButton((gameBoard.getWidth() - (currentCaseSize * 3)),
-                                    currentCaseSize / 2, currentCaseSize * 2, currentCaseSize * 2,
-                    "?", 50, () -> gameBoard.setState(State.BOARDGAME)
+            buttons.add(new MyButton( (gameBoard.getWidth() - (currentCaseSize * 3)),
+                                    (gameBoard.getHeight() - (currentCaseSize * 3)),
+                                    currentCaseSize * 2, currentCaseSize * 2,
+                    "?", currentCaseSize, () -> gameBoard.setState(State.BOARDGAME)
             ));
             updatePanelBounds();
         }

@@ -43,6 +43,13 @@ public class ChoosePlayer_State {
 
             buttons.add(new MyButton(0, 0, currentCaseSize * 6, currentCaseSize * 2, "Return to menu", 
                             20, () -> gameMenuPrincipal.setState(State.MAIN_MENU) ));
+
+            MyButton temp = new MyButton(0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), "",
+                            0,() -> gameMenuPrincipal.setState(State.MAIN_MENU) );
+            temp.setDefaultColor(new Color(255, 255, 255, 0));
+            temp.setHoverColor(new Color(255,255,255,0));
+            buttons.add(temp);
+
             updatePanelBounds();
         }
     }

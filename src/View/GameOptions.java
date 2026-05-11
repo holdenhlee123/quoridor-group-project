@@ -22,28 +22,60 @@ public class GameOptions {
             lastCaseSize = currentCaseSize;
             buttons.clear(); // delete old button
 
-            int positionButtonX = currentCaseSize * 2 + currentCaseSize/2;
+            int positionButtonX = (boardGame.getWidth() - currentCaseSize * 9);
 
             // redraw all the button
-            buttons.add(new MyButton( currentCaseSize / 2, currentCaseSize / 2, currentCaseSize * 2, currentCaseSize * 2,
-                    "≡", 50, () -> boardGame.setState(State.BOARDGAME)
+            buttons.add(new MyButton( (boardGame.getWidth() - (currentCaseSize *3)),
+                                    currentCaseSize / 2,
+                                    currentCaseSize * 2,
+                                    currentCaseSize * 2,
+                    "≡", currentCaseSize, () -> boardGame.setState(State.BOARDGAME)
             ));
-            buttons.add(new MyButton( positionButtonX, currentCaseSize /2, currentCaseSize * 6, currentCaseSize * 2, "New Game", fontsize,
-                () -> boardGame.setState(State.PLAYER_SELECTION)
+
+            buttons.add(new MyButton( positionButtonX,
+                                    currentCaseSize /2,
+                                    currentCaseSize * 6,
+                                    currentCaseSize * 2,
+                                    "Resume Game", fontsize, () -> boardGame.setState(State.BOARDGAME)
             ));
-            buttons.add(new MyButton( positionButtonX, currentCaseSize /2 + currentCaseSize*2, currentCaseSize * 6, currentCaseSize * 2, "Save", fontsize,
-                () -> boardGame.setState(State.SAVE)
+
+            buttons.add(new MyButton( positionButtonX,
+                                    currentCaseSize /2 + currentCaseSize*2,
+                                    currentCaseSize * 6,
+                                    currentCaseSize * 2,
+                                    "New Game", fontsize, () -> boardGame.setState(State.PLAYER_SELECTION)
             ));
-            buttons.add(new MyButton( positionButtonX, currentCaseSize /2 + currentCaseSize*4, currentCaseSize * 6, currentCaseSize * 2, "Load", fontsize,
-                () -> boardGame.setState(State.LOADING)
+            buttons.add(new MyButton( positionButtonX,
+                                    currentCaseSize /2 + currentCaseSize*4,
+                                    currentCaseSize * 6,
+                                    currentCaseSize * 2,
+                                    "Save", fontsize, () -> boardGame.setState(State.SAVE)
             ));
+            buttons.add(new MyButton( positionButtonX,
+                                        currentCaseSize /2 + currentCaseSize*6,
+                                        currentCaseSize * 6,
+                                        currentCaseSize * 2,
+                                        "Load", fontsize, () -> boardGame.setState(State.LOADING)
+            ));
+
             //TODO Need to do function to show or not the preview and change the texte "Preview : True" or "Preview : False"
-            buttons.add(new MyButton( positionButtonX, currentCaseSize /2 + currentCaseSize*6, currentCaseSize * 6, currentCaseSize * 2, "Preview", fontsize,
-                null
+            buttons.add(new MyButton( positionButtonX,
+                                    currentCaseSize /2 + currentCaseSize*8,
+                                    currentCaseSize * 6,
+                                    currentCaseSize * 2, "Preview", fontsize, null
             ));
-            buttons.add(new MyButton( positionButtonX, currentCaseSize /2 + currentCaseSize*8, currentCaseSize * 6, currentCaseSize * 2, "Return to Menu", fontsize,
-                () -> boardGame.setState(State.MAIN_MENU)
+
+            buttons.add(new MyButton( positionButtonX,
+                                    currentCaseSize /2 + currentCaseSize*10,
+                                    currentCaseSize * 6,
+                                    currentCaseSize * 2,
+                                    "Return to Menu", fontsize, () -> boardGame.setState(State.MAIN_MENU)
             ));
+
+            MyButton temp = new MyButton(0, 0, boardGame.getWidthGame(), boardGame.getHeightGame(), "  ", 0, () -> boardGame.setState(State.BOARDGAME));
+            temp.setDefaultColor(new Color(255, 255, 255, 0));
+            temp.setHoverColor(new Color(255,255,255,0));
+            buttons.add(temp);
         }
     }
 
@@ -52,6 +84,8 @@ public class GameOptions {
 
         g2d.setColor(new Color(0,0,0, 125));
         g2d.drawRect(0,0,boardGame.getWidth(), boardGame.getHeight());
+
+
 
         for (MyButton button : buttons) {
             if(button.getString().equals("≡")){
