@@ -612,4 +612,28 @@ public class QuoridorModele implements Cloneable, Serializable {
     undoStack.push(T);
   }
 
+  // In Human-vs-AI, undo two times
+  public void undoAgainstAI(int joueurNum) {
+    if (joueurNum != 1 && joueurNum != 2)
+      return;
+
+    if (undoStack.size() < 2)
+      return;
+
+    undo();
+    undo();
+  }
+  // In Human-vs-AI, redo two times
+  public void redoAgainstAI(int joueurNum) {
+    if (joueurNum != 1 && joueurNum != 2)
+      return;
+
+    if (redoStack.size() < 2)
+      return;
+
+    redo();
+    redo();
+  }
+
+
 }
