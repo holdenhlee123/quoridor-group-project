@@ -21,9 +21,9 @@ public class MainTerminal {
 
           // vertical wall between (i,j) and (i,j+1)
           if (j < game.modele.getDimension() - 1) {
-            if (murs[2 * i][j] == 1)
+            if (murs[2 * i][j] == 1 || murs[2 * i][j] == -1)
               System.out.print("1");
-            else if (murs[2 * i][j] == 2)
+            else if (murs[2 * i][j] == 2 || murs[2 * i][j] == -2)
               System.out.print("2");
             else
               System.out.print("|");
@@ -34,9 +34,9 @@ public class MainTerminal {
         // row of horizontal walls between row i and i+1
         if (i < game.modele.getDimension() - 1) {
           for (int j = 0; j < game.modele.getDimension(); j++) {
-            if (murs[2 * i + 1][j] == 1)
+            if (murs[2 * i + 1][j] == 1 || murs[2 * i + 1][j] == -1)
               System.out.print("=1=");
-            else if (murs[2 * i + 1][j] == 2)
+            else if (murs[2 * i + 1][j] == 2 || murs[2 * i + 1][j] == -2)
               System.out.print("=2=");
             else
               System.out.print("---");
