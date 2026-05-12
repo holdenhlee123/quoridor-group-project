@@ -26,6 +26,7 @@ public class Game extends JComponent {
     private ChoosePlayer_State choiceMenu;
     private GameOptions gameOptions;
     private HelpState gameHelp;
+    private GameOverState gameOver;
     private Mouse mouseListener;
 
     private Timer timerGlow;
@@ -67,6 +68,8 @@ public class Game extends JComponent {
         gameOptions = new GameOptions(this);
 
         gameHelp = new HelpState(this);
+    
+        gameOver = new GameOverState(this);
     }
 
     @Override
@@ -107,6 +110,10 @@ public class Game extends JComponent {
                 mouseListener.setButtons(gameBoard.getButtons());
                 gameBoard.set_modele(gameFile.modele);
                 gameBoard.drawGameBoard(g2d);
+                break;
+            case GAMEOVER:
+                mouseListener.setButtons(gameOver.getButtons());
+                gameOver.drawGameOver(g2d);
                 break;
             case QUIT:
                 System.exit(1);

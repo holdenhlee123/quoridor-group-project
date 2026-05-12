@@ -12,4 +12,5 @@ public enum State {
     GAME_OPTIONS,
     GAMEOVER,
     QUIT,
+    BOARDGAME_VIEW
 }
