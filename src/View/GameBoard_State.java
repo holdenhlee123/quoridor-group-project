@@ -15,10 +15,12 @@ public class GameBoard_State{
     private WallPreview wallPreview;
     private QuoridorModele modele;
     private BoardGeometry geo;
+    private boolean show_player_preview;
 
   public GameBoard_State(Game game) {
     this.gameBoard      = game;
     this.buttons        = new ArrayList<>();
+    show_player_preview = true;
   }
 
     private void updateButtonsIfNeeded() {
@@ -101,7 +103,7 @@ public class GameBoard_State{
         draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1);
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize/10);
         posY = posY + (rectHeight / 3);
-        
+
         draw_remaining_walls(g2d, modele.getWallNbP1(), posX, posY, rectWidth,
         rectHeight);
 
@@ -141,7 +143,7 @@ public class GameBoard_State{
         //     }
         // }
 
-        drawValidMoveHighlights(g2d, geo);
+        drawValidMoveHighlights(g2d, geo, show_player_preview);
         drawDraggedPawn(g2d, geo);
 
         for(MyButton button : buttons){
@@ -391,15 +393,17 @@ public class GameBoard_State{
 }
 
 
-    private void drawValidMoveHighlights(Graphics2D g2d, BoardGeometry geo) {
+    private void drawValidMoveHighlights(Graphics2D g2d, BoardGeometry geo, boolean show_preview) {
         PawnMouseController pc = gameBoard.getPawnController();
         if (pc == null || !pc.isDragging() || modele == null) return;
 
-        int dim = modele.getDimension();
-        for (int line = 0; line < dim; line++) {
-            for (int col = 0; col < dim; col++) {
-                if (modele.validMove(line, col)) {
-                    draw_player_preview(g2d, new Move(line, col));
+        if(show_preview){
+            int dim = modele.getDimension();
+            for (int line = 0; line < dim; line++) {
+                for (int col = 0; col < dim; col++) {
+                    if (modele.validMove(line, col)) {
+                        draw_player_preview(g2d, new Move(line, col));
+                    }
                 }
             }
         }
@@ -411,4 +415,12 @@ public class GameBoard_State{
                         geo.tileSize, geo.tileSize);
     }
 
+
+    public boolean get_ShowPlayerPreview(){
+        return show_player_preview;
+    }
+
+    public void set_ShowPlayerPreview(boolean b){
+        this.show_player_preview = b;
+    }
 }

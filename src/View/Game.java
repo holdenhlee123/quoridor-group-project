@@ -71,7 +71,7 @@ public class Game extends JComponent {
         gameOptions = new GameOptions(this);
 
         gameHelp = new HelpState(this);
-    
+
         gameOver = new GameOverState(this);
     }
 
@@ -146,7 +146,6 @@ public class Game extends JComponent {
         });
     }
 
-    // TODO review when we go model in the board
     private void handleSavingState() {
         SwingUtilities.invokeLater(() -> {
             String selectedFile = FileExplorer.getFile(parentFrame);
