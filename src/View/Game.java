@@ -68,7 +68,7 @@ public class Game extends JComponent {
 
         pawnController = new PawnMouseController(this);
 
-        gameOptions = new GameOptions(this);
+        gameOptions = new GameOptions(this, gameBoard);
 
         gameHelp = new HelpState(this);
 
