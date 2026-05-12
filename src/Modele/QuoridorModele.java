@@ -328,6 +328,7 @@ public class QuoridorModele implements Cloneable, Serializable {
       cur = par;
     }
 
+    System.err.println("Updated forbidden walls");
   }
 
   // alt for heuristicBFSCanReach
@@ -369,7 +370,7 @@ public class QuoridorModele implements Cloneable, Serializable {
 
   public boolean canPlaceWall(int ligne, int colonne) {
     if ((isJoueur1 && nbMursJ1 == 0) || (!isJoueur1 && nbMursJ2 == 0) || ligne < 0 || colonne < 0
-        || ligne >= dim * 2 - 1 || colonne >= dim - 1)
+        || ligne >= dim * 2 - 2 || colonne >= dim - 1)
       return false;
     boolean validPosition = false;
     if (ligne % 2 == 0) {
@@ -512,6 +513,14 @@ public class QuoridorModele implements Cloneable, Serializable {
     return cJ2;
   }
 
+  public int getLineActivePlayer() {
+    return isJoueur1 ? lJ1 : lJ2;
+  }
+
+  public int getColummActivePlayer() {
+    return isJoueur1 ? cJ1 : cJ2;
+  }
+
   public int getActivePlayer() {
     int res = isJoueur1 ? 1 : 2;
     return res;
@@ -559,8 +568,10 @@ public class QuoridorModele implements Cloneable, Serializable {
   public void undo() {
     if (undoStack.isEmpty())
       return;
+
     Turn t = undoStack.pop();
     redoStack.push(t);
+
     if (t.isWallPlacement()) {
       int ligne = t.getLine();
       int colonne = t.getColumn();
@@ -607,6 +618,30 @@ public class QuoridorModele implements Cloneable, Serializable {
     else
       placeWall(T.getLine(), T.getColumn());
     undoStack.push(T);
+  }
+
+  // In Human-vs-AI, undo two times
+  public void undoAgainstAI(int joueurNum) {
+    if (joueurNum != 1 && joueurNum != 2)
+      return;
+
+    if (undoStack.size() < 2)
+      return;
+
+    undo();
+    undo();
+  }
+
+  // In Human-vs-AI, redo two times
+  public void redoAgainstAI(int joueurNum) {
+    if (joueurNum != 1 && joueurNum != 2)
+      return;
+
+    if (redoStack.size() < 2)
+      return;
+
+    redo();
+    redo();
   }
 
 }

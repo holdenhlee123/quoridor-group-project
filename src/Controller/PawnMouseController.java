@@ -4,14 +4,16 @@ import Modele.QuoridorModele;
 import Structures.Move;
 import Structures.BoardGeometry;
 import View.Game;
+import View.GameBoard_State;
 import Global.State;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 public class PawnMouseController extends MouseAdapter {
 
-  private final Game game;
-  private QuoridorModele modele;
+	private final Game game;
+	private QuoridorModele modele;
+	private GameBoard_State gameBoard;
 
     private boolean isDragging = false;
     private int dragPixelX, dragPixelY;
@@ -24,6 +26,7 @@ public class PawnMouseController extends MouseAdapter {
     this.game = game;
     game.addMouseListener(this);
     game.addMouseMotionListener(this);
+	this.gameBoard = game.get_GameBoard();
     updateGeometry();
   }
 
@@ -94,6 +97,7 @@ public class PawnMouseController extends MouseAdapter {
             }
             game.repaint();
         } if (m != null && modele.validTurn(m)){
+			gameBoard.set_lastPlayerMove(m);
             modele.playTurn(m);
         }
 
@@ -132,7 +136,8 @@ public class PawnMouseController extends MouseAdapter {
       Move move = new Move(targetLine, targetCol);
 
       if(modele.validTurn(move)){
-          modele.playTurn(move);
+		gameBoard.set_lastPlayerMove(new Move(pawnLine, pawnCol));
+		modele.playTurn(move);
       }
     }
 

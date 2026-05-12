@@ -221,6 +221,10 @@ public class Game extends JComponent {
     return gameFile;
   }
 
+  public GameBoard_State get_GameBoard(){
+    return gameBoard;
+  }
+
   public PawnMouseController getPawnController() {
     return pawnController;
   }
