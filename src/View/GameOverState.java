@@ -77,7 +77,6 @@ public class GameOverState {
     }
 
     private void DrawMessageVictory(Graphics2D g2d){
-        Graphics g = (Graphics) g2d;
         int winner = boardGame.getGameFile().modele.getWinningPlayer(); 
         // draw message of victory
         g2d.setColor(Color.BLACK);
