@@ -21,34 +21,34 @@ public class GameBoard_State{
     this.buttons        = new ArrayList<>();
   }
 
-  private void updateButtonsIfNeeded() {
+    private void updateButtonsIfNeeded() {
 
     if (geo.caseSize != lastCaseSize) {
-      lastCaseSize = geo.caseSize;
-      buttons.clear(); // delete old button
+        lastCaseSize = geo.caseSize;
+        buttons.clear(); // delete old button
 
-      buttons.add(new MyButton( gameBoard.getWidth() - (geo.caseSize * 3),
+        buttons.add(new MyButton( gameBoard.getWidth() - (geo.caseSize * 3),
                                 (gameBoard.getHeight() - (geo.caseSize * 3)),
                                 geo.caseSize * 2,
                                 geo.caseSize * 2,
-          "?", geo.caseSize, () -> gameBoard.setState(State.HELP)));
+            "?", geo.caseSize, () -> gameBoard.setState(State.HELP)));
 
-      buttons.add(new MyButton((gameBoard.getWidth() - (geo.caseSize * 3)),
+        buttons.add(new MyButton((gameBoard.getWidth() - (geo.caseSize * 3)),
                                 geo.caseSize / 2,
                                 geo.caseSize * 2,
                                 geo.caseSize * 2,
-          "≡", geo.caseSize, () -> gameBoard.setState(State.GAME_OPTIONS)));
+            "≡", geo.caseSize, () -> gameBoard.setState(State.GAME_OPTIONS)));
 
-      buttons.add(new MyButton( geo.caseSize*3,
+        buttons.add(new MyButton( geo.caseSize*3,
                                 gameBoard.getHeight() / 2,
                                 geo.caseSize * 4 + geo.caseSize,
                                 geo.caseSize * 2,
-                          "UNDO",
+                            "UNDO",
                                 geo.caseSize,
                                 () -> { if (modele != null) {modele.undo(); gameBoard.repaint();} }
                 ));
 
-      buttons.add(new MyButton( geo.caseSize*8 + geo.caseSize/2,
+        buttons.add(new MyButton( geo.caseSize*8 + geo.caseSize/2,
                                 gameBoard.getHeight() / 2,
                                 geo.caseSize * 4 + geo.caseSize/2,
                                 geo.caseSize * 2,
@@ -57,11 +57,11 @@ public class GameBoard_State{
                                 () -> { if (modele != null) modele.redo(); }
                         ));
 
-      buttons.add(new MyButton(geo.caseSize*3,
-                               gameBoard.getHeight() / 2 + geo.caseSize * 3,
-                               geo.caseSize * 10,
-                               geo.caseSize * 3,
-          "HINT", geo.caseSize * 2, null));
+        buttons.add(new MyButton(geo.caseSize*3,
+                                gameBoard.getHeight() / 2 + geo.caseSize * 3,
+                                geo.caseSize * 10,
+                                geo.caseSize * 3,
+            "HINT", geo.caseSize * 2, null));
     }
 
   }
@@ -132,12 +132,15 @@ public class GameBoard_State{
 
         draw_walls(g2d, modele);
 
-        if(wallPreview.getPlayerVisible()){
-            List<Move> moves_list = modele.getValidMoves();
-            for(Move mov : moves_list){
-                draw_player_preview(g2d, mov);
-            }
-        }
+        // if(wallPreview.getPlayerVisible()){
+        //     List<Move> moves_list = modele.getValidMoves();
+        //     for(Move mov : moves_list){
+        //         draw_player_preview(g2d, mov);
+        //     }
+        // }
+
+        drawValidMoveHighlights(g2d, geo);
+        drawDraggedPawn(g2d, geo);
 
         for(MyButton button : buttons){
             if(button.getString().equals("?") || button.getString().equals("≡")){
@@ -358,6 +361,52 @@ public class GameBoard_State{
 
     public void set_modele(QuoridorModele modele){
         this.modele = modele;
+    }
+
+    private void drawDraggedPawn(Graphics2D g2d, BoardGeometry geo) {
+        PawnMouseController pc = gameBoard.getPawnController();
+        if (pc == null || !pc.isDragging()) return;
+
+        int activePlayer = modele.getActivePlayer();
+        Color pawnColor  = (activePlayer == 1) ? Color.BLUE : Color.RED;
+
+        // Draw pawn following the mouse
+        int size = geo.tileSize;
+        g2d.setColor(pawnColor);
+        g2d.fillOval(pc.getDragPixelX() - size / 2,
+                    pc.getDragPixelY() - size / 2,
+                    size, size);
+
+        // Draw semi-transparent ghost at original position
+        g2d.setColor(new Color(pawnColor.getRed(),
+                            pawnColor.getGreen(),
+                            pawnColor.getBlue(), 80));
+        int origLine = (activePlayer == 1) ? modele.getLineP1()   : modele.getLineP2();
+        int origCol  = (activePlayer == 1) ? modele.getColumnP1() : modele.getColumnP2();
+        g2d.fillOval(getTilePixel(origCol, geo.boardSize) + geo.boardX,
+                    getTilePixel(origLine, geo.boardSize) + geo.boardY,
+                    size, size);
+}
+
+
+    private void drawValidMoveHighlights(Graphics2D g2d, BoardGeometry geo) {
+        PawnMouseController pc = gameBoard.getPawnController();
+        if (pc == null || !pc.isDragging() || modele == null) return;
+
+        int dim = modele.getDimension();
+        for (int line = 0; line < dim; line++) {
+            for (int col = 0; col < dim; col++) {
+                if (modele.validMove(line, col)) {
+                    draw_player_preview(g2d, new Move(line, col));
+                }
+            }
+        }
+
+        // Highlight the cell currently hovered
+        g2d.setColor(new Color(200, 200, 200));
+        g2d.fillRect(geo.boardX + getTilePixel(pc.getHoveredCol(),  geo.boardSize),
+                        geo.boardY + getTilePixel(pc.getHoveredLine(), geo.boardSize),
+                        geo.tileSize, geo.tileSize);
     }
 
 }

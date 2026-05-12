@@ -14,11 +14,12 @@ public class Game extends JComponent {
 
     public WallPreview wallpreview;
     public WallMouseController wallController;
-    
+    public PawnMouseController pawnController;
+
     private State currentState = State.MAIN_MENU;
     private Timer timerRepaint;
     private int caseSize, height, width;
-    private JFrame parentFrame; 
+    private JFrame parentFrame;
 
     private MenuPrincipal menuPrincipal;
     private Credits_State credit;
@@ -57,13 +58,15 @@ public class Game extends JComponent {
         credit = new Credits_State(this);
 
         choiceMenu = new ChoosePlayer_State(this);
-        
+
         wallpreview = new WallPreview();
-        
+
         gameBoard = new GameBoard_State(this);
-        
+
         wallController = new WallMouseController(this, wallpreview);
-        
+
+        pawnController = new PawnMouseController(this);
+
         gameOptions = new GameOptions(this);
 
         gameHelp = new HelpState(this);
@@ -91,7 +94,7 @@ public class Game extends JComponent {
                 break;
             case GAME_OPTIONS:
                 mouseListener.setButtons(gameOptions.getButtons());
-                gameOptions.drawGameOptions(g2d); 
+                gameOptions.drawGameOptions(g2d);
                 break;
             case CREDITS:
                 mouseListener.setButtons(credit.getButtons());
@@ -103,6 +106,7 @@ public class Game extends JComponent {
                 break;
             case BOARDGAME:
                 wallController.set_modele(gameFile.modele);
+                pawnController.set_modele(gameFile.modele);
                 gameHelp.setVisible(false);
                 mouseListener.setButtons(gameBoard.getButtons());
                 gameBoard.set_modele(gameFile.modele);
@@ -127,7 +131,7 @@ public class Game extends JComponent {
             } else {
                 System.err.println("Loading process failed.");
                 if(currentState == State.MAIN_MENU){
-                    setState(State.MAIN_MENU); 
+                    setState(State.MAIN_MENU);
                 } else {
                     setState(State.GAME_OPTIONS);
                 }
@@ -165,7 +169,7 @@ public class Game extends JComponent {
         }
         repaint();
     }
-    
+
     private void updateWallControllerGeometry() {
        int rectWidth = caseSize * 21;
        int boardX = (getWidth() / 2) - (rectWidth / 5);
@@ -201,6 +205,10 @@ public class Game extends JComponent {
 
     public Gamefile getGameFile(){
         return gameFile;
+    }
+
+    public PawnMouseController getPawnController(){
+        return pawnController;
     }
 
     public void drawGlow(Graphics2D g2d, int x, int y,int width, int height, float zoom){

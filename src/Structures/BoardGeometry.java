@@ -17,7 +17,7 @@ public class BoardGeometry {
         this.caseSize     = caseSize;
         this.boardSize    = caseSize * BOARD_SCALE;
         this.margin       = boardSize / GRID_DIVISOR;
-        this.tileSize     = margin * TILE_RATIO;
+        this.tileSize     = boardSize*TILE_RATIO / GRID_DIVISOR;
         this.boardX       = (screenWidth / 2) - (boardSize / 5);
         this.boardY       = caseSize/2;
     }

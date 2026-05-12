@@ -30,7 +30,7 @@ public class WallMouseController extends MouseAdapter {
             return;
         }
         updateGeometry();
-        
+
         int mouseX = e.getX() - boardX; //pos relativ with the board
         int mouseY = e.getY() - boardY;
 
@@ -123,8 +123,8 @@ public class WallMouseController extends MouseAdapter {
     public void mouseClicked(MouseEvent e) {
         if(modele != null){
             if (wallPreview.getVisible()){
-            
-                System.out.println("Trying to place wall: ligne=" + wallPreview.getLine() 
+
+                System.out.println("Trying to place wall: ligne=" + wallPreview.getLine()
                     + " col=" + wallPreview.getCol());
                 if (modele.canPlaceWall(wallPreview.getLine(), wallPreview.getCol())) {
                     System.out.println("Wall placed OK");
@@ -138,29 +138,6 @@ public class WallMouseController extends MouseAdapter {
                     wallPreview.hide();
                     game.repaint();
                 }
-            } else {
-                int mouseX = e.getX() - boardX; //pos relativ with the board
-                int mouseY = e.getY() - boardY;
-                int col = mouseX / cellSize;
-                int row = mouseY / cellSize;
-                int colP, rowP;
-
-                if(modele.getWhoseTurn()==1){
-                    colP = modele.getColumnP1();
-                    rowP = modele.getLineP1();
-                }else{
-                    colP = modele.getColumnP2();
-                    rowP = modele.getLineP2();
-                }
-                if(row == rowP && col == colP && !wallPreview.getPlayerVisible()){
-                    wallPreview.setPlayerPreview(true);
-                } else if(row == rowP && col == colP && wallPreview.getPlayerVisible()){
-                    wallPreview.setPlayerPreview(false);
-                }
-
-                Move m = new Move(row, col);
-                if (modele.validTurn(m))
-                    modele.playTurn(m);
             }
         }
     }
