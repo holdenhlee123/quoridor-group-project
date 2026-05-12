@@ -1,12 +1,14 @@
 package View;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
 import Global.State;
+import java.awt.Graphics;
 
 public class GameOverState {
     private final List<MyButton> buttons;
@@ -62,8 +64,9 @@ public class GameOverState {
     }
 
     public void drawGameOver(Graphics2D g2d) {
-        updateButtonsIfNeeded();
         DrawMessageVictory(g2d);
+        updateButtonsIfNeeded();
+        // TODO DRAW LAST CONFIGURATION OF GAME
         for (MyButton button : buttons) {
             if(button.getString().equals("≡")){
                 button.draw_circle(g2d);
@@ -74,20 +77,22 @@ public class GameOverState {
     }
 
     private void DrawMessageVictory(Graphics2D g2d){
+        Graphics g = (Graphics) g2d;
         int winner = boardGame.getGameFile().modele.getWinningPlayer(); 
-        // draw color of the winner
-        if(winner == 1){
-            g2d.setColor(new Color(0,0,255, 100));
-        } else {
-            g2d.setColor(new Color(255, 0, 0, 100));
-        }
-        g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
-        g2d.setColor(Color.BLACK);
         // draw message of victory
-        String message = "Player " + winner + "has won !";
+        g2d.setColor(Color.BLACK);
+        g2d.setFont(new Font("Arial", Font.BOLD, boardGame.getcaseSize()*2));
+        String message = "Player " + winner + " has won !";
         FontMetrics fontMetrics = g2d.getFontMetrics();
         int messageLargeur = fontMetrics.stringWidth(message);
-        g2d.drawString(message, (boardGame.getWidth() / 2) - messageLargeur, boardGame.getHeight() / 2);
+        g2d.drawString(message, (boardGame.getWidth() - messageLargeur) /2, boardGame.getHeight() / 4);
+        // draw color of the winner
+        if(winner == 1){
+            g2d.setColor(new Color(0,0,255, 80));
+        } else {
+            g2d.setColor(new Color(255, 0, 0, 80));
+        }
+        g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
     }
 
     public List<MyButton> getButtons(){
