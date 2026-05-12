@@ -5,22 +5,22 @@ import Modele.*;
 public class MainTerminal {
 
   public static void main(String[] args) throws Exception {
-    QuoridorModele modele = new QuoridorModele();
-    int[][] murs = modele.getWalls();
+    Gamefile game = new Gamefile("P1", "P2", 1, 2, true);
+    int[][] murs = game.modele.getWalls();
     Scanner s = new Scanner(System.in);
-    while (true) {
-      for (int i = 0; i < modele.getDimension(); i++) {
+    while (game.modele.getWinningPlayer() == 0) {
+      for (int i = 0; i < game.modele.getDimension(); i++) {
         // row of squares
-        for (int j = 0; j < modele.getDimension(); j++) {
-          if (i == modele.getLineP1() && j == modele.getColumnP1())
+        for (int j = 0; j < game.modele.getDimension(); j++) {
+          if (i == game.modele.getLineP1() && j == game.modele.getColumnP1())
             System.out.print("P1 ");
-          else if (i == modele.getLineP2() && j == modele.getColumnP2())
+          else if (i == game.modele.getLineP2() && j == game.modele.getColumnP2())
             System.out.print("P2 ");
           else
             System.out.print("   ");
 
           // vertical wall between (i,j) and (i,j+1)
-          if (j < modele.getDimension() - 1) {
+          if (j < game.modele.getDimension() - 1) {
             if (murs[2 * i][j] == 1)
               System.out.print("1");
             else if (murs[2 * i][j] == 2)
@@ -32,8 +32,8 @@ public class MainTerminal {
         System.out.println();
 
         // row of horizontal walls between row i and i+1
-        if (i < modele.getDimension() - 1) {
-          for (int j = 0; j < modele.getDimension(); j++) {
+        if (i < game.modele.getDimension() - 1) {
+          for (int j = 0; j < game.modele.getDimension(); j++) {
             if (murs[2 * i + 1][j] == 1)
               System.out.print("=1=");
             else if (murs[2 * i + 1][j] == 2)
@@ -42,7 +42,7 @@ public class MainTerminal {
               System.out.print("---");
 
             // intersection between columns
-            if (j < modele.getDimension() - 1)
+            if (j < game.modele.getDimension() - 1)
               System.out.print("+");
           }
           System.out.println();
@@ -54,24 +54,24 @@ public class MainTerminal {
         int lig = s.nextInt();
         int col = s.nextInt();
         Move m = new Move(lig, col);
-        if (!modele.validTurn(m)) {
+        if (!game.modele.validTurn(m)) {
           System.out.println("invalid move");
         } else {
-          modele.playTurn(m);
+          game.modele.playTurn(m);
           System.out.println("played move");
         }
       } else if (action.equals("wall")) {
         int lig = s.nextInt();
         int col = s.nextInt();
         WallPlacement m = new WallPlacement(lig, col);
-        if (!modele.validTurn(m)) {
+        if (!game.modele.validTurn(m)) {
           System.out.println("invalid move");
         } else {
-          modele.playTurn(m);
+          game.modele.playTurn(m);
           System.out.println("played move");
         }
       } else if (action.equals("validTurns")) {
-        List<Turn> validturns = modele.getValidTurns();
+        List<Turn> validturns = game.modele.getValidTurns();
         for (Turn t : validturns) {
           if (t.isMove()) {
             System.out.println("Move " + t.getLine() + ", " + t.getColumn());
@@ -84,15 +84,34 @@ public class MainTerminal {
         }
       } else if (action.equals("Table")) {
 
-        for (int i = 0; i < modele.getDimension() * 2 - 1; i++) {
+        for (int i = 0; i < game.modele.getDimension() * 2 - 1; i++) {
           System.out.print("[");
-          for (int j = 0; j < modele.getDimension(); j++) {
+          for (int j = 0; j < game.modele.getDimension(); j++) {
             System.out.print(murs[i][j]);
           }
           System.out.println("]");
         }
+        System.out.println("P1 : " + game.modele.getLineP1() + ", " + game.modele.getColumnP1());
+        System.out.println("P2 : " + game.modele.getLineP2() + ", " + game.modele.getColumnP2());
+        System.out.println("Wall P1: " + game.modele.getWallNbP1());
+        System.out.println("Wall P2: " + game.modele.getWallNbP2());
+        System.out.println("Player " + game.modele.getWhoseTurn());
+
+      } else if (action.equals("redo")) {
+        game.modele.redo();
+      } else if (action.equals("undo")) {
+        game.modele.undo();
+      } else if (action.equals("save")) {
+        String filename = s.next();
+        game.save(filename);
+      } else if (action.equals("load")) {
+        String filename = s.next();
+        game = Gamefile.load(filename);
+        murs = game.modele.getWalls();
       }
 
     }
+    s.close();
+    System.out.print("PLayer " + game.modele.getWinningPlayer() + " won");
   }
 }

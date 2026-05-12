@@ -17,6 +17,14 @@ public class PriorityPosition implements Comparable<PriorityPosition>{
         this.heuristic = h;
         this.priority = d + h;
     }
+    
+    public PriorityPosition(int l, int c, int p){
+        this.l = l;
+        this.c = c;
+        this.distance = 0;
+        this.heuristic = p;
+        this.priority = p;
+    }
 
 	@Override
 	//A* deviens plus efficace dans ce cas quand on trie primièrement par le priorité, puis par l'heuristique
