@@ -15,7 +15,7 @@ public class GameBoard_State{
     private WallPreview wallPreview;
     private QuoridorModele modele;
     private BoardGeometry geo;
-  
+
   public GameBoard_State(Game game) {
     this.gameBoard      = game;
     this.buttons        = new ArrayList<>();
@@ -34,7 +34,7 @@ public class GameBoard_State{
           "?", geo.caseSize, () -> gameBoard.setState(State.HELP)));
 
       buttons.add(new MyButton((gameBoard.getWidth() - (geo.caseSize * 3)),
-                                geo.caseSize / 2, 
+                                geo.caseSize / 2,
                                 geo.caseSize * 2,
                                 geo.caseSize * 2,
           "≡", geo.caseSize, () -> gameBoard.setState(State.GAME_OPTIONS)));
@@ -50,20 +50,20 @@ public class GameBoard_State{
 
       buttons.add(new MyButton( geo.caseSize*8 + geo.caseSize/2,
                                 gameBoard.getHeight() / 2,
-                                geo.caseSize * 4 + geo.caseSize/2, 
+                                geo.caseSize * 4 + geo.caseSize/2,
                                 geo.caseSize * 2,
-                            "REDO", 
-                                geo.caseSize, 
+                            "REDO",
+                                geo.caseSize,
                                 () -> { if (modele != null) modele.redo(); }
                         ));
 
-      buttons.add(new MyButton(geo.caseSize*3, 
+      buttons.add(new MyButton(geo.caseSize*3,
                                gameBoard.getHeight() / 2 + geo.caseSize * 3,
                                geo.caseSize * 10,
                                geo.caseSize * 3,
           "HINT", geo.caseSize * 2, null));
     }
-    
+
   }
 
     public void updateGeometryIfNeeded(){
@@ -76,10 +76,15 @@ public class GameBoard_State{
 
     public void drawGameBoard(Graphics2D g2d) {
         modele = gameBoard.getGameFile().modele;
+
+        if(modele.getWinningPlayer() != 0){
+            gameBoard.setState(State.GAMEOVER);
+        }
+
         updatePreviewIfNeeded();
         updateGeometryIfNeeded();
         updateButtonsIfNeeded();
-        
+
 
         int posX, posY, rectWidth, rectHeight;
 
@@ -102,7 +107,7 @@ public class GameBoard_State{
         // }
         draw_remaining_walls(g2d, modele.getWallNbP1(), posX, posY, rectWidth,
         rectHeight);
-        
+
         posX = geo.caseSize * 2;
         posY = geo.caseSize * 2;
         draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2);
@@ -115,7 +120,7 @@ public class GameBoard_State{
         // }
 
         draw_remaining_walls(g2d, modele.getWallNbP2(), posX, posY, rectWidth,
-                            rectHeight);        
+                            rectHeight);
 
         if (wallPreview != null) {
             drawWallPreview(g2d, wallPreview, geo.caseSize * 2);
@@ -124,7 +129,7 @@ public class GameBoard_State{
         draw_player(g2d, modele.getLineP1(), modele.getColumnP1(), Color.BLUE);
 
         draw_player(g2d, modele.getLineP2(), modele.getColumnP2(), Color.RED);
-            
+
         draw_walls(g2d, modele);
 
         if(wallPreview.getPlayerVisible()){
@@ -180,26 +185,26 @@ public class GameBoard_State{
         g2d.fillRect(posX, posY, rectWidth, rectHeight);
         g2d.setColor(color);
         g2d.drawRect(posX, posY, rectWidth, rectHeight);
-        
+
         // actually 'draw' the name
         g2d.setFont(new Font("Arial", Font.BOLD, rectHeight /3));
-        
+
         FontMetrics fm = g2d.getFontMetrics();
-        
+
         int x = posX + (rectWidth / 20);
         int y = posY + (rectHeight - fm.getHeight()) / 2 + fm.getAscent();
-        
+
         g2d.setColor(Color.WHITE);
         g2d.drawString(name, x, y);
 
         g2d.setColor(originColor);
-        g2d.setFont(originFont);        
+        g2d.setFont(originFont);
         g2d.setStroke(originalStroke);
     }
 
     private void draw_remaining_walls(Graphics2D g2d, int remaining_walls, int posX, int posY, int rectWidth,
       int rectHeight) {
-    
+
 
         Stroke origin = g2d.getStroke();
 
@@ -237,7 +242,7 @@ public class GameBoard_State{
         return;
     }
 
-    
+
 
     int line = preview.getLine();
     int col = preview.getCol();
@@ -273,7 +278,7 @@ public class GameBoard_State{
         if (line < 0 || line > 8 || col < 0 || col > 8) {
             return; // invalid position
         }
-        
+
 
         Color original = g2d.getColor();
 
@@ -289,7 +294,7 @@ public class GameBoard_State{
     private void draw_walls(Graphics2D g2d, QuoridorModele modele){
         int[][] grid = modele.getWalls();
         boolean [][] wallSecondPart = new boolean[modele.getDimension()*2 -1][modele.getDimension()];
-        
+
 
         int px, py, wallWidth, wallHeight;
 
@@ -306,7 +311,7 @@ public class GameBoard_State{
 
                     } else {
                         int wallRow = i / 2;
-                        
+
                         wallSecondPart[i +2][j] = true;
                         px = geo.boardX + (((j+1) * geo.boardSize) + ((j+1) * (3 * geo.boardSize))) / 37; // :/
                         py = geo.boardY + getTilePixel(wallRow, geo.boardSize);
