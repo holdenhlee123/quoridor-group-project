@@ -36,13 +36,13 @@ public class GameBoard_State {
       lastHeight = gameBoard.getHeight();
       buttons.clear(); // delete old button
 
-      buttons.add(new MyButton(gameBoard.getWidth() - (geo.caseSize * 3),
-          (gameBoard.getHeight() - (geo.caseSize * 3)),
+      buttons.add(new MyButton(gameBoard.getWidth() - (geo.caseSize * 5 / 2),
+          (gameBoard.getHeight() - (geo.caseSize * 5 / 2)),
           geo.caseSize * 2,
           geo.caseSize * 2,
           "?", geo.caseSize, () -> gameBoard.setState(State.HELP)));
 
-      buttons.add(new MyButton((gameBoard.getWidth() - (geo.caseSize * 3)),
+      buttons.add(new MyButton((gameBoard.getWidth() - (geo.caseSize * 5 / 2)),
           geo.caseSize / 2,
           geo.caseSize * 2,
           geo.caseSize * 2,
@@ -202,28 +202,32 @@ public class GameBoard_State {
 
   public void draw_player_name(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight, Color color,
       String name) {
-
     Color originColor = g2d.getColor();
     Font originFont = g2d.getFont();
     Stroke originalStroke = g2d.getStroke();
-
     g2d.setStroke(new BasicStroke(5f));
-    // space for name
     g2d.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 128));
     g2d.fillRect(posX, posY, rectWidth, rectHeight);
     g2d.setColor(color);
     g2d.drawRect(posX, posY, rectWidth, rectHeight);
 
-    // actually 'draw' the name
     g2d.setFont(new Font("Adwaita Mono", Font.BOLD, rectHeight / 3));
-
     FontMetrics fm = g2d.getFontMetrics();
+    int padding = rectWidth / 20, maxW = rectWidth / 2;
 
-    int x = posX + (rectWidth / 20);
-    int y = posY + (rectHeight - fm.getHeight()) / 2 + fm.getAscent();
+    // build wrapped lines
+    List<String> lines = new ArrayList<>();
+    for (String word : name.split(" ")) {
+      if (lines.isEmpty() || fm.stringWidth(lines.getLast() + " " + word) > maxW)
+        lines.add(word);
+      else
+        lines.set(lines.size() - 1, lines.getLast() + " " + word);
+    }
 
     g2d.setColor(Color.WHITE);
-    g2d.drawString(name, x, y);
+    int startY = posY + (rectHeight - fm.getHeight() * lines.size()) / 2 + fm.getAscent();
+    for (int i = 0; i < lines.size(); i++)
+      g2d.drawString(lines.get(i), posX + padding, startY + i * fm.getHeight());
 
     g2d.setColor(originColor);
     g2d.setFont(originFont);
