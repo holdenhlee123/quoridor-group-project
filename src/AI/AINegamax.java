@@ -97,7 +97,7 @@ public class AINegamax extends AI{
 		
 		int otherPlayer = ((player == 1) ? 2 : 1);
 
-		String code = getStateCode(state);
+//		String code = getStateCode(state);
 
 		int winner = state.getWinningPlayer();
 		if(winner == player) {
@@ -132,9 +132,7 @@ public class AINegamax extends AI{
 			Collections.reverse(values);
 			// Trié dans l'ordre décroissant
 
-			if(values.size()==0) {
-				System.out.println();
-			}
+			//TODO error checking for no options!
 			int sum = 0;
 			int count = 0;
 			int nbToAvg = Math.min(AVERAGED, values.size());
@@ -149,15 +147,34 @@ public class AINegamax extends AI{
 		}
 	}
 
-	private String getStateCode(QuoridorModele state) {
-		//Things to take into account for memoisation (key):
-		//(at least)
-		//positions of players
-		//positions of walls
-		//amount of walls remaining for each player
-		//potentially which player has the turn? to reduce it to one memo table instead of multiple
-		// ^^^I think this is the play 
-		//I think a string could be the best way to store all this.
-		return null;
+	public String getStateCode(QuoridorModele state) {
+		// (ce fonction suppose que il y a deux joueurs,
+		// que chaque joueur commence avec 10 murs,
+		// et que le position d'un joueur peut être stocké (x, x)
+		// et d'un mur (x, xx)
+		
+		String code = "";
+		// Joueur dont c'est le tour
+		code += state.getActivePlayer();
+		// Position des joueurs
+		code += String.valueOf(state.getLineP1()) + String.valueOf(state.getColumnP1());
+		code += String.valueOf(state.getLineP2()) + String.valueOf(state.getColumnP2());
+		// Nombre des murs restant pour chaque joueur
+		code += String.format("%02d", state.getWallNbP1());
+		code += String.format("%02d", state.getWallNbP2());
+		// Position des murs
+		int[][] walls = state.getWalls();
+		String wallsCode = "";
+		for(int i = 0; i < walls.length; i++) {
+			for(int j = 0; j < walls[0].length; j++) {
+				//plus efficace si on ignore quel joueur a placé le mur (moins calculs redondants)
+				if(walls[i][j] != 0) {
+					code += String.valueOf(i) + String.format("%02d", j);
+				}
+			}
+		}
+		//(don't need to left justify because no info after wall positions)
+
+		return code;
 	}
 }

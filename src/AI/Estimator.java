@@ -40,11 +40,6 @@ public class Estimator{
 		return Dijkstra;
 	}
 	
-	
-	//a robust getValidMovesHypothetical would be much better. 
-	//given a hypothetical position, gives the list of valid moves that 
-	//the player could do (including if the player is next to the opponent)
-	
 	protected static int AStar(QuoridorModele state, int player) {
 		int dim = state.getDimension();
 		int goalLine;
@@ -89,14 +84,9 @@ public class Estimator{
 
 	public static int estimate(QuoridorModele state, int player) {
 //		int player = state.getActivePlayer();
+		//TODO en théorie le joueur actuel est stocké dans le modèle, alors on peut faire comme ligne precedent ?
 		// Un haut estimation indique que l'état 'state' est mieux pour le joueur 'player'
-		/*int otherPlayer = ((player == 1) ? 2 : 1);
-		return AStar(state, otherPlayer) - AStar(state, player);*/
-		int m[][] = Dijkstra(state, player);
-		if(player == 1){
-			return m[state.getLineP1()][state.getColumnP1()];
-		}else{
-			return m[state.getLineP2()][state.getColumnP2()];
-		}
+		int otherPlayer = ((player == 1) ? 2 : 1);
+		return AStar(state, otherPlayer) - AStar(state, player);
 	}
 }
