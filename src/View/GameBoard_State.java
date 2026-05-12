@@ -381,21 +381,15 @@ public class GameBoard_State{
                     pc.getDragPixelY() - size / 2,
                     size, size);
 
-        // Draw semi-transparent ghost at original position
-        g2d.setColor(new Color(pawnColor.getRed(),
-                            pawnColor.getGreen(),
-                            pawnColor.getBlue(), 80));
-        int origLine = (activePlayer == 1) ? modele.getLineP1()   : modele.getLineP2();
-        int origCol  = (activePlayer == 1) ? modele.getColumnP1() : modele.getColumnP2();
-        g2d.fillOval(getTilePixel(origCol, geo.boardSize) + geo.boardX,
-                    getTilePixel(origLine, geo.boardSize) + geo.boardY,
-                    size, size);
-}
+    }
 
 
     private void drawValidMoveHighlights(Graphics2D g2d, BoardGeometry geo, boolean show_preview) {
         PawnMouseController pc = gameBoard.getPawnController();
         if (pc == null || !pc.isDragging() || modele == null) return;
+
+        Color originalPlayer = (modele.getActivePlayer() == 1) ? new Color(153, 153, 255) : new Color(255, 153, 153);
+        draw_player(g2d, pc.getPawnLine(), pc.getPawnCol(), originalPlayer);
 
         if(show_preview){
             int dim = modele.getDimension();

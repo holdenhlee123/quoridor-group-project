@@ -16,6 +16,7 @@ public class PawnMouseController extends MouseAdapter {
     private boolean isDragging = false;
     private int dragPixelX, dragPixelY;
     private int hoveredLine, hoveredCol;
+    private int pawnLine, pawnCol;
 
     private BoardGeometry geo;
 
@@ -52,8 +53,8 @@ public class PawnMouseController extends MouseAdapter {
         return new int[]{ row, col };
     }
 
-    private int cellCenterX(int col) { return geo.boardX + col * (geo.tileSize + geo.margin) + geo.tileSize / 2; }
-    private int cellCenterY(int row) { return geo.boardY + row * (geo.tileSize + geo.margin) + geo.tileSize / 2; }
+    private int cellCenterX(int col) { return geo.boardX + col * (geo.tileSize + geo.margin) + geo.tileSize / 4; }
+    private int cellCenterY(int row) { return geo.boardY + row * (geo.tileSize + geo.margin) + geo.tileSize / 4; }
 
     private boolean isNearPawn(int mouseX, int mouseY, int pawnLine, int pawnCol) {
         int cx = cellCenterX(pawnCol);
@@ -64,21 +65,31 @@ public class PawnMouseController extends MouseAdapter {
 
     @Override
     public void mousePressed(MouseEvent e) {
-        if (modele == null) return;
-        if (game.getCurrentState() != State.BOARDGAME) return;
+        if (modele == null || game.getCurrentState() != State.BOARDGAME) return;
 
         updateGeometry();
 
         int activePlayer = modele.getActivePlayer();
-        int pawnLine = (activePlayer == 1) ? modele.getLineP1() : modele.getLineP2();
-        int pawnCol  = (activePlayer == 1) ? modele.getColumnP1() : modele.getColumnP2();
+        pawnLine = (activePlayer == 1) ? modele.getLineP1() : modele.getLineP2();
+        pawnCol  = (activePlayer == 1) ? modele.getColumnP1() : modele.getColumnP2();
+
+        int[] cell = pixelToCell(e.getX(), e.getY());
+        Move m = null;
+        if(cell!=null) {m = new Move(cell[0], cell[1]);}
 
         if (isNearPawn(e.getX(), e.getY(), pawnLine, pawnCol)) {
             isDragging = true;
             dragPixelX = e.getX();
             dragPixelY = e.getY();
+            if (cell != null) {
+                hoveredLine = cell[0];
+                hoveredCol  = cell[1];
+            }
             game.repaint();
+        } if (m != null && modele.validTurn(m)){
+            modele.playTurn(m);
         }
+
     }
 
     @Override
@@ -126,4 +137,6 @@ public class PawnMouseController extends MouseAdapter {
     public int getDragPixelY()    { return dragPixelY; }
     public int getHoveredLine()   { return hoveredLine; }
     public int getHoveredCol()    { return hoveredCol; }
+    public int getPawnLine()      { return pawnLine; }
+    public int getPawnCol()       { return pawnCol; }
 }
