@@ -197,7 +197,7 @@ public class GameBoard_State {
     g2d.drawRect(posX, posY, rectWidth, rectHeight);
 
     // actually 'draw' the name
-    g2d.setFont(new Font("Arial", Font.BOLD, rectHeight / 3));
+    g2d.setFont(new Font("Adwaita Mono", Font.BOLD, rectHeight / 3));
 
     FontMetrics fm = g2d.getFontMetrics();
 
@@ -236,7 +236,7 @@ public class GameBoard_State {
     g2d.drawLine(posX + wallW + (geo.caseSize / 10), posY + wallH + (geo.caseSize / 10), // line between walls
         posX + (geo.caseSize), posY - geo.caseSize / 10); //
 
-    g2d.setFont(new Font("Arial", Font.BOLD, fontSize)); // text
+    g2d.setFont(new Font("Adwaita Mono", Font.BOLD, fontSize)); // text
     FontMetrics fm = g2d.getFontMetrics();
     String text = "x" + remaining_walls;
     int textX = posX + 2 * wallW + (geo.caseSize * 2);
@@ -384,15 +384,15 @@ public class GameBoard_State {
         pc.getDragPixelY() - size / 2,
         size, size);
 
-    }
+  }
 
+  private void drawValidMoveHighlights(Graphics2D g2d, BoardGeometry geo, boolean show_preview) {
+    PawnMouseController pc = gameBoard.getPawnController();
+    if (pc == null || !pc.isDragging() || modele == null)
+      return;
 
-    private void drawValidMoveHighlights(Graphics2D g2d, BoardGeometry geo, boolean show_preview) {
-        PawnMouseController pc = gameBoard.getPawnController();
-        if (pc == null || !pc.isDragging() || modele == null) return;
-
-        Color originalPlayer = (modele.getActivePlayer() == 1) ? new Color(153, 153, 255) : new Color(255, 153, 153);
-        draw_player(g2d, pc.getPawnLine(), pc.getPawnCol(), originalPlayer);
+    Color originalPlayer = (modele.getActivePlayer() == 1) ? new Color(153, 153, 255) : new Color(255, 153, 153);
+    draw_player(g2d, pc.getPawnLine(), pc.getPawnCol(), originalPlayer);
 
     if (show_preview) {
       int dim = modele.getDimension();

@@ -81,8 +81,8 @@ public class GameOverState {
     int winner = boardGame.getGameFile().modele.getWinningPlayer();
     // draw message of victory
     g2d.setColor(Color.BLACK);
-    g2d.setFont(new Font("Arial", Font.BOLD, boardGame.getcaseSize() * 2));
-    String message = "Player " + winner + " has won !";
+    g2d.setFont(new Font("Adwaita Mono", Font.BOLD, boardGame.getcaseSize() * 2));
+    String message = "Player " + winner + " has won!";
     FontMetrics fontMetrics = g2d.getFontMetrics();
     int messageLargeur = fontMetrics.stringWidth(message);
     g2d.drawString(message, (boardGame.getWidth() - messageLargeur) / 2, boardGame.getHeight() / 4);
