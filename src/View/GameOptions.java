@@ -10,17 +10,22 @@ public class GameOptions {
     private Game boardGame;
     private int lastCaseSize = -1;
     private VoidBoard voidBoard;
+    private GameBoard_State gameBoard_State;
+    private boolean lastPreview = false;
 
-    public GameOptions(Game game) {
+    public GameOptions(Game game, GameBoard_State gameBoard_State) {
         this.boardGame = game;
         this.buttons = new ArrayList<>();
+        this.gameBoard_State = gameBoard_State;
     }
 
     private void updateButtonsIfNeeded() {
         int currentCaseSize = boardGame.getcaseSize();
         int fontsize = 20;
-        if (currentCaseSize != lastCaseSize) {
+        if (currentCaseSize != lastCaseSize || lastPreview != gameBoard_State.get_ShowPlayerPreview() ) {
             lastCaseSize = currentCaseSize;
+            lastPreview = gameBoard_State.get_ShowPlayerPreview();
+
             buttons.clear(); // delete old button
 
             int positionButtonX = (boardGame.getWidth() - currentCaseSize * 9);
@@ -59,11 +64,12 @@ public class GameOptions {
                                         "Load", fontsize, () -> boardGame.setState(State.LOADING)
             ));
 
-            //TODO Need to do function to show or not the preview and change the texte "Preview : True" or "Preview : False"
             buttons.add(new MyButton( positionButtonX,
                                     currentCaseSize /2 + currentCaseSize*8,
                                     currentCaseSize * 6,
-                                    currentCaseSize * 2, "Preview", fontsize, null
+                                    currentCaseSize * 2,
+                                    gameBoard_State.get_ShowPlayerPreview() ? "Hide Preview" : "Show Preview",
+                                    fontsize, () -> { gameBoard_State.set_ShowPlayerPreview(!gameBoard_State.get_ShowPlayerPreview()); }
             ));
 
             buttons.add(new MyButton( positionButtonX,
