@@ -80,7 +80,6 @@ public class GameBoard_State {
 
   public void updateGeometryIfNeeded() {
     geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth(), gameBoard.getHeight());
-    System.err.println("CaseSize = " + gameBoard.getcaseSize());
   }
 
   private void updatePreviewIfNeeded() {
