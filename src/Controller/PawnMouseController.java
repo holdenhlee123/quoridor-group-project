@@ -131,7 +131,9 @@ public class PawnMouseController extends MouseAdapter {
       int targetCol = cell[1];
       Move move = new Move(targetLine, targetCol);
 
-      modele.playTurn(move);
+      if(modele.validTurn(move)){
+          modele.playTurn(move);
+      }
     }
 
     isDragging = false;

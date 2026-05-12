@@ -145,13 +145,6 @@ public class GameBoard_State {
 
     draw_walls(g2d, modele);
 
-    // if(wallPreview.getPlayerVisible()){
-    // List<Move> moves_list = modele.getValidMoves();
-    // for(Move mov : moves_list){
-    // draw_player_preview(g2d, mov);
-    // }
-    // }
-
     drawValidMoveHighlights(g2d, geo, show_player_preview);
     drawDraggedPawn(g2d, geo);
 
