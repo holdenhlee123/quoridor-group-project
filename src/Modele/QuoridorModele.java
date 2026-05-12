@@ -513,6 +513,14 @@ public class QuoridorModele implements Cloneable, Serializable {
     return cJ2;
   }
 
+  public int getLineActivePlayer() {
+    return isJoueur1 ? lJ1 : lJ2;
+  }
+
+  public int getColummActivePlayer() {
+    return isJoueur1 ? cJ1 : cJ2;
+  }
+
   public int getActivePlayer() {
     int res = isJoueur1 ? 1 : 2;
     return res;
@@ -623,6 +631,7 @@ public class QuoridorModele implements Cloneable, Serializable {
     undo();
     undo();
   }
+
   // In Human-vs-AI, redo two times
   public void redoAgainstAI(int joueurNum) {
     if (joueurNum != 1 && joueurNum != 2)
@@ -634,6 +643,5 @@ public class QuoridorModele implements Cloneable, Serializable {
     redo();
     redo();
   }
-
 
 }
