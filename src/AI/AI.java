@@ -9,7 +9,11 @@ public abstract class AI {
 	protected int playerNum;
 	
 	public void loadState(QuoridorModele s) {
-		this.currentState = s;
+		try {
+			this.currentState = s.clone();
+		} catch (CloneNotSupportedException e) {
+			e.printStackTrace();
+		}
 	}
 	
 	public Turn getTurn() {
