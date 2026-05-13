@@ -5,22 +5,21 @@ import Structures.*;
 import java.util.*;
 
 public abstract class AI_Mengxin extends AI{
-	int MAX_DEPTH = 3; // profondeur maximale de recherche
+	int MAX_DEPTH = 2; // profondeur maximale de recherche
 
-	protected int negamax(QuoridorModele state, int depth, int abScore, boolean adversary) {
-		int bestScore = abScore;
+	protected int minmax(QuoridorModele state, int depth, int abScore, boolean adversary) {
 		if (depth == 0) {
-			return Estimator.estimate(state, playerNum)-Estimator.estimate(state, 3 - playerNum); // évaluer la position pour le joueur actuel
+			//System.err.println("score: " + score(state));
+			return score(state);
 		}
 		List<Turn> validTurns = state.getValidTurns();
 		if(adversary) {
 			int score = Integer.MIN_VALUE;
 			for (Turn turn : validTurns) {
 				state.playTurn(turn);
-				score = Math.max(score, negamax(state, depth - 1, bestScore, false));
-				bestScore = Math.max(bestScore, score);
+				score = Math.max(score, minmax(state, depth-1, score, false));
 				state.undo();
-				if (bestScore >= abScore || prune(state, depth, abScore)) {
+				if (score >= abScore || prune(state, depth, abScore)) {
 					break; // coupure alpha-beta
 				}
 			}
@@ -29,10 +28,9 @@ public abstract class AI_Mengxin extends AI{
 			int score = Integer.MAX_VALUE;
 			for (Turn turn : validTurns) {
 				state.playTurn(turn);
-				score = Math.min(score, negamax(state, depth - 1, bestScore, true));
-				bestScore = Math.min(bestScore, score);
+				score = Math.min(score, minmax(state, depth, score, true));
 				state.undo();
-				if (bestScore <= abScore || prune(state, depth, abScore)) {
+				if (score <= abScore || prune(state, depth, abScore)) {
 					break; // coupure alpha-beta
 				}
 			}
@@ -41,8 +39,16 @@ public abstract class AI_Mengxin extends AI{
 	}
     
 	protected boolean prune(QuoridorModele state, int depth, int abScore) {
-		System.err.println("prune() non implémenté");
+		//System.err.println("prune() non implémenté");
 		return false;
+	}
+
+	protected int score(QuoridorModele state) {
+		return Estimator.estimateDijkstra(state, playerNum)-Estimator.estimateDijkstra(state, 3-playerNum);
+	}
+
+	protected void setDepth(int depth) {
+		this.MAX_DEPTH = depth;
 	}
 
 	@Override
@@ -52,11 +58,12 @@ public abstract class AI_Mengxin extends AI{
 		int bestScore = Integer.MAX_VALUE;// le score est le nombre de coups pour gagner, on veut le minimiser
 		for (Turn turn : validTurns) {
 			currentState.playTurn(turn);
-			int temp = negamax(currentState, MAX_DEPTH - 1, bestScore, true);
+			int temp = minmax(currentState, MAX_DEPTH, bestScore, true);
 			if(temp < bestScore) {
 				bestScore = temp;
 				bestTurn = turn;
 			}
+			System.out.println("Turn: " + turn.getLine() + " " + turn.getColumn() + " Score: " + temp);
 			currentState.undo();
 		}
 		return bestTurn;
