@@ -546,6 +546,8 @@ public class QuoridorModele implements Cloneable, Serializable {
   }
 
   public Turn getLastTurn() {
+    if (undoStack.isEmpty())
+      return null;
     return undoStack.peek();
   }
 
