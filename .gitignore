@@ -42,3 +42,4 @@ testcase*
 .vscode/
 
 bin/
+.vscode
