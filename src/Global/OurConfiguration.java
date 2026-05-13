@@ -20,11 +20,11 @@ public class OurConfiguration {
         "new_game=true\n" +
         "mode_vue=graphique\n" +
         "preview=true\n"+
-        "skinPawn=Default"+
-        "skinWall=Default"+
-        "skinTable=Default"+
-        "skingBoardPreview=Default"+
-        "skinBoardWithoutPreview=Default";
+        "skinPawn=Default\n"+
+        "skinWall=Default\n"+
+        "skinTable=Default\n"+
+        "skinBoardPreview=Default\n"+
+        "skinBoardWithoutPreview=Default\n";
 
     private OurConfiguration(Path configPath) throws IOException {
         this.properties = new Properties();
