@@ -201,6 +201,7 @@ public class QuoridorModele implements Cloneable, Serializable {
     return false;
   }
 
+
   public List<Move> getValidMoves() {
     int ligneDep = isJoueur1 ? lJ1 : lJ2;
     int colonneDep = isJoueur1 ? cJ1 : cJ2;
@@ -222,6 +223,7 @@ public class QuoridorModele implements Cloneable, Serializable {
   }
 
   public void playMove(int ligne, int colonne) {
+
     if (isJoueur1) {
       this.lJ1 = ligne;
       this.cJ1 = colonne;
