@@ -1,11 +1,12 @@
 package Controller;
 
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+
 import Global.State;
 import Modele.QuoridorModele;
 import View.Game;
 import View.GameBoard_State;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
 
 public class Keyboard extends KeyAdapter{
     Game game;
@@ -34,6 +35,7 @@ public class Keyboard extends KeyAdapter{
                 }
                 if (e.isControlDown()){
                     model.undo();
+                    gameBoard_State.hide_feedback();
                 }
                 break;
             case KeyEvent.VK_Y:
@@ -42,6 +44,7 @@ public class Keyboard extends KeyAdapter{
                 }
                 if (e.isControlDown()){
                     model.redo();
+                    gameBoard_State.hide_feedback();
                 }
                 break;
             case KeyEvent.VK_S:
