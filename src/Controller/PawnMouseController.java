@@ -39,38 +39,40 @@ public class PawnMouseController extends MouseAdapter {
   }
 
   private int[] pixelToCell(int px, int py) {
-    int mx = px - geo.boardX;
-    int my = py - geo.boardY;
-
     if (modele == null) {
       return null;
     }
+	int tileY, tileX;
 
     int dim = modele.getDimension();
-    int boardPixel = dim * (geo.tileSize + geo.margin);
+    for (int row = 0; row < dim; row++) {
+      tileY = geo.boardY + getTilePixel(row);
+      if (py < tileY || py >= tileY + geo.tileSize) {
+        continue;
+      }
 
-    if (mx < 0 || my < 0 || mx > boardPixel || my > boardPixel) {
-      return null;
+      for (int col = 0; col < dim; col++) {
+        tileX = geo.boardX + getTilePixel(col);
+        if (px >= tileX && px < tileX + geo.tileSize) {
+          return new int[] { row, col };
+        }
+      }
     }
 
-    int col = Math.min(mx / (geo.tileSize + geo.margin), dim - 1);
-    int row = Math.min(my / (geo.tileSize + geo.margin), dim - 1);
-    return new int[] { row, col };
+    return null;
   }
 
-  private int cellCenterX(int col) {
-    return geo.boardX + col * (geo.tileSize + geo.margin) + geo.tileSize / 2;
-  }
-
-  private int cellCenterY(int row) {
-    return geo.boardY + row * (geo.tileSize + geo.margin) + geo.tileSize / 2;
+  private int getTilePixel(int index) {
+    return ((index + 1) * geo.boardSize) / geo.GRID_DIVISOR
+        + (index * (geo.TILE_RATIO * geo.boardSize)) / geo.GRID_DIVISOR;
   }
 
   private boolean isNearPawn(int mouseX, int mouseY, int pawnLine, int pawnCol) {
-    int cx = cellCenterX(pawnCol);
-    int cy = cellCenterY(pawnLine);
-    int dist = (int) Math.sqrt(Math.pow(mouseX - cx, 2) + Math.pow(mouseY - cy, 2));
-    return dist < geo.tileSize;
+    int tileX = geo.boardX + getTilePixel(pawnCol);
+    int tileY = geo.boardY + getTilePixel(pawnLine);
+
+    return mouseX >= tileX && mouseX < tileX + geo.tileSize
+        && mouseY >= tileY && mouseY < tileY + geo.tileSize;
   }
 
     @Override
