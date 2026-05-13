@@ -18,6 +18,7 @@ public class OurConfiguration {
         "new_game=true\n" +
         "mode_vue=graphique\n" +
         "preview=true\n"+
+        "mainMenu=Default\n"+
         "skinPawn=Default\n"+
         "skinWall=Default\n"+
         "skinTable=Default\n"+
