@@ -1,7 +1,5 @@
 package Global;
 
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -59,14 +57,12 @@ public class OurConfiguration {
     }
 
     public static InputStream open(String fileName){
-        try {
-            InputStream result = new FileInputStream("res/" + fileName);
-            return result;
-        } catch (FileNotFoundException e) {
-            System.err.println("ERREUR : impossible de trouver le fichier : res/" + fileName);
+        InputStream result = OurConfiguration.class.getClassLoader().getResourceAsStream(fileName);
+        if (result == null) {
+            System.err.println("ERREUR : impossible de trouver le fichier : " + fileName);
             System.exit(2);
         }
-        return null;
+        return result;
     }
 
 }
