@@ -218,10 +218,10 @@ public class GameBoard_State {
     // build wrapped lines
     List<String> lines = new ArrayList<>();
     for (String word : name.split(" ")) {
-      if (lines.isEmpty() || fm.stringWidth(lines.getLast() + " " + word) > maxW)
+      if (lines.isEmpty() || fm.stringWidth(lines.get(lines.size()-1) + " " + word) > maxW)
         lines.add(word);
       else
-        lines.set(lines.size() - 1, lines.getLast() + " " + word);
+        lines.set(lines.size() - 1, lines.get(lines.size()-1) + " " + word);
     }
 
     g2d.setColor(Color.WHITE);

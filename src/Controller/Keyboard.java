@@ -1,12 +1,11 @@
 package Controller;
 
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
-
-import View.Game;
-import View.GameBoard_State;
 import Global.State;
 import Modele.QuoridorModele;
+import View.Game;
+import View.GameBoard_State;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 public class Keyboard extends KeyAdapter{
     Game game;
@@ -98,7 +97,7 @@ public class Keyboard extends KeyAdapter{
                 game.setState(State.GAMEOVER);
                 break;
             default : 
-                return;
+                break;
         }
     }
 }
