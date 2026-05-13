@@ -29,3 +29,11 @@ project
 bin/
 .gitignore
 .project
+.classpath
+classpath
+.settings/org.eclipse.jdt.core.prefs
+/test-bin/
+testcase.*
+testcase*
+
+.vscode

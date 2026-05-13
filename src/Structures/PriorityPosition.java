@@ -25,7 +25,7 @@ public class PriorityPosition implements Comparable<PriorityPosition>{
         this.heuristic = p;
         this.priority = p;
     }
-
+     
 	@Override
 	//A* deviens plus efficace dans ce cas quand on trie primièrement par le priorité, puis par l'heuristique
 	public int compareTo(PriorityPosition o) {

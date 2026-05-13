@@ -21,9 +21,9 @@ public class MainTerminal {
 
           // vertical wall between (i,j) and (i,j+1)
           if (j < game.modele.getDimension() - 1) {
-            if (murs[2 * i][j] == 1)
+            if (murs[2 * i][j] == 1 || murs[2 * i][j] == -1)
               System.out.print("1");
-            else if (murs[2 * i][j] == 2)
+            else if (murs[2 * i][j] == 2 || murs[2 * i][j] == -2)
               System.out.print("2");
             else
               System.out.print("|");
@@ -34,9 +34,9 @@ public class MainTerminal {
         // row of horizontal walls between row i and i+1
         if (i < game.modele.getDimension() - 1) {
           for (int j = 0; j < game.modele.getDimension(); j++) {
-            if (murs[2 * i + 1][j] == 1)
+            if (murs[2 * i + 1][j] == 1 || murs[2 * i + 1][j] == -1)
               System.out.print("=1=");
-            else if (murs[2 * i + 1][j] == 2)
+            else if (murs[2 * i + 1][j] == 2 || murs[2 * i + 1][j] == -2)
               System.out.print("=2=");
             else
               System.out.print("---");
@@ -71,6 +71,7 @@ public class MainTerminal {
           System.out.println("played move");
         }
       } else if (action.equals("validTurns")) {
+        long start = System.nanoTime();
         List<Turn> validturns = game.modele.getValidTurns();
         for (Turn t : validturns) {
           if (t.isMove()) {
@@ -82,6 +83,12 @@ public class MainTerminal {
             System.out.println("wall placement " + t.getLine() + ", " + t.getColumn());
           }
         }
+
+        long end = System.nanoTime();
+        long elapsedNs = end - start;
+        double elapsedMs = elapsedNs / 1_000_000.0;
+
+        System.out.printf("Elapsed: %.3f ms%n", elapsedMs);
       } else if (action.equals("Table")) {
 
         for (int i = 0; i < game.modele.getDimension() * 2 - 1; i++) {
@@ -108,6 +115,12 @@ public class MainTerminal {
         String filename = s.next();
         game = Gamefile.load(filename);
         murs = game.modele.getWalls();
+
+      } else if (action.equals("switch")) {
+        if (game.modele.getActivePlayer() == 1)
+          game.modele.setWhoseTurn(2);
+        else
+          game.modele.setWhoseTurn(1);
       }
 
     }
