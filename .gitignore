@@ -26,12 +26,11 @@ project
 bin/
 .gitignore
 .project
-<<<<<<< HEAD
 .classpath
 classpath
 .settings/org.eclipse.jdt.core.prefs
 /test-bin/
-=======
 testcase.*
 testcase*
->>>>>>> 13449e816767bed5040238a8a575151d20bbd490
+
+.vscode
