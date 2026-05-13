@@ -409,14 +409,8 @@ public class GameBoard_State {
     draw_player(g2d, pc.getPawnLine(), pc.getPawnCol(), originalPlayer);
 
     if (show_preview) {
-      int dim = modele.getDimension();
-      for (int line = 0; line < dim; line++) {
-        for (int col = 0; col < dim; col++) {
-          if (modele.validMove(line, col)) {
-            draw_player_preview(g2d, new Move(line, col));
-          }
-        }
-      }
+      for (Move m : modele.getValidMoves())
+        draw_player_preview(g2d, m);
     }
 
     // Highlight the cell currently hovered
