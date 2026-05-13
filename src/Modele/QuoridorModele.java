@@ -545,6 +545,10 @@ public class QuoridorModele implements Cloneable, Serializable {
       return 2;
   }
 
+  public Turn getLastTurn() {
+    return undoStack.peek();
+  }
+
   @Override
   public QuoridorModele clone() throws CloneNotSupportedException {
     QuoridorModele clone = (QuoridorModele) super.clone();
