@@ -1,12 +1,21 @@
 package View;
 
-import Controller.*;
-import Global.*;
-import Modele.QuoridorModele;
-import Structures.*;
-import java.awt.*;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.Graphics2D;
+import java.awt.Stroke;
 import java.util.ArrayList;
 import java.util.List;
+
+import Controller.PawnMouseController;
+import Controller.WallPreview;
+import Global.State;
+import Modele.QuoridorModele;
+import Structures.BoardGeometry;
+import Structures.Move;
+import Structures.WallPlacement;
 
 public class GameBoard_State {
   private List<MyButton> buttons;
@@ -106,6 +115,7 @@ public class GameBoard_State {
     updatePreviewIfNeeded();
     updateGeometryIfNeeded();
     updateButtonsIfNeeded();
+    g2d.drawImage(Images.background, 0, 0, gameBoard.getWidth(), gameBoard.getHeight(), null);
 
     int posX, posY, rectWidth, rectHeight;
 
@@ -171,10 +181,9 @@ public class GameBoard_State {
 
   public void drawBoard(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight) {
 
-    g2d.setColor(new Color(178, 102, 255, 128));
-    g2d.fillRect(posX, posY, rectWidth, rectHeight);
+    g2d.drawImage(Images.BoardWithoutPreview, posX, posY, rectWidth, rectHeight, null);
 
-    g2d.setColor(new Color(178, 102, 255));
+    g2d.setColor(new Color(242, 186, 82));
     Stroke original = g2d.getStroke();
     g2d.setStroke(new BasicStroke((geo.caseSize / 4)));
     g2d.drawRect(posX, posY, rectWidth, rectHeight);
@@ -351,12 +360,13 @@ public class GameBoard_State {
       wallHeight = (geo.boardSize * 7) / 37;
     }
 
-    g2d.setColor(color);
-    g2d.fillRect(px, py, wallWidth, wallHeight);
+    //g2d.setColor(color);
+    //g2d.fillRect(px, py, wallWidth, wallHeight);
+    g2d.drawImage(Images.Wall, px, py, wallWidth, wallHeight, null);
   }
 
   private int getTilePixel(int index, int boardSize) {
-    return ((index + 1) * boardSize) / geo.GRID_DIVISOR + (index * (geo.TILE_RATIO * boardSize)) / geo.GRID_DIVISOR;
+    return (((index + 1) * boardSize) + (index * (geo.TILE_RATIO * boardSize))) / geo.GRID_DIVISOR;
   }
 
   private void draw_player_preview(Graphics2D g2d, Move mov) {
