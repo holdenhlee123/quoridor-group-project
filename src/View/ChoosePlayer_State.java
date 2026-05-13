@@ -1,9 +1,7 @@
 package View;
 
-import Controller.Mouse;
 import Global.*;
 import Structures.Gamefile;
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -14,6 +12,7 @@ import javax.swing.*;
 public class ChoosePlayer_State {
     private List<MyButton> buttons;
     private Game gameMenuPrincipal;
+    private VoidBoard voidBoard;
     private int lastCaseSize = -1;
     private int currentCaseSize;
     private String player1Name, player2Name;
@@ -43,6 +42,7 @@ public class ChoosePlayer_State {
 
             buttons.add(new MyButton(0, 0, currentCaseSize * 6, currentCaseSize * 2, "Return to menu", 
                             20, () -> gameMenuPrincipal.setState(State.MAIN_MENU) ));
+
             updatePanelBounds();
         }
     }
@@ -58,12 +58,11 @@ public class ChoosePlayer_State {
     public void drawPlayerSelection(Graphics2D g2d) {
 
         updateButtonsIfNeeded(); 
-        //TODO draw boardgame !
-        mainPanel.setVisible(true);
+        
+        this.voidBoard = new VoidBoard(gameMenuPrincipal);
+        voidBoard.drawVoidBoard(g2d, "Player 1", "Player 2");
 
-        g2d.setColor(new Color(255, 102, 204, 75)); // TODO change color when we decide on a palette
-        g2d.fillRect(currentCaseSize * 2, 0, gameMenuPrincipal.getWidthGame(), currentCaseSize * 2);
-        g2d.fillRect(0, currentCaseSize * 2, gameMenuPrincipal.getWidthGame(), gameMenuPrincipal.getHeightGame());
+        mainPanel.setVisible(true);
 
         for (MyButton button : buttons) {
             button.draw(g2d);
@@ -79,8 +78,8 @@ public class ChoosePlayer_State {
 
         player1 = new JTextField();
         player2 = new JTextField();
-        player1.setBorder(BorderFactory.createTitledBorder("Nom joueur 1"));
-        player2.setBorder(BorderFactory.createTitledBorder("Nom joueur 2"));
+        player1.setBorder(BorderFactory.createTitledBorder("Name Player 1"));
+        player2.setBorder(BorderFactory.createTitledBorder("Name Player 2"));
 
         choicePlayer1 = new JComboBox<>(playerList);
         choicePlayer2 = new JComboBox<>(playerList);
@@ -91,12 +90,12 @@ public class ChoosePlayer_State {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (player1.getText().isEmpty()) {
-                    player1Name = "Joueur 1";
+                    player1Name = "Player 1";
                 } else {
                     player1Name = player1.getText();
                 }
                 if (player2.getText().isEmpty()) {
-                    player2Name = "Joueur 2";
+                    player2Name = "Player 2";
                 } else {
                     player2Name = player2.getText();
                 }

@@ -6,64 +6,101 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GameOptions {
-    private List<MyButton> buttons;
-    private Game boardGame;
-    private int lastCaseSize = -1;
+  private List<MyButton> buttons;
+  private Game boardGame;
+  private int lastCaseSize = -1;
+  private VoidBoard voidBoard;
+  private GameBoard_State gameBoard_State;
+  private boolean lastPreview = false;
 
-    public GameOptions(Game game) {
-        this.boardGame = game;
-        this.buttons = new ArrayList<>();
+  public GameOptions(Game game, GameBoard_State gameBoard_State) {
+    this.boardGame = game;
+    this.buttons = new ArrayList<>();
+    this.gameBoard_State = gameBoard_State;
+  }
+
+  private void updateButtonsIfNeeded() {
+    int currentCaseSize = boardGame.getcaseSize();
+    int fontsize = currentCaseSize * 2 / 3;
+    if (currentCaseSize != lastCaseSize || lastPreview != gameBoard_State.get_ShowPlayerPreview()) {
+      lastCaseSize = currentCaseSize;
+      lastPreview = gameBoard_State.get_ShowPlayerPreview();
+
+      buttons.clear(); // delete old button
+
+      int positionButtonX = (boardGame.getWidth() - currentCaseSize * 9);
+
+      // redraw all the button
+      buttons.add(new MyButton((boardGame.getWidth() - (currentCaseSize * 3)),
+          currentCaseSize / 2,
+          currentCaseSize * 2,
+          currentCaseSize * 2,
+          "≡", currentCaseSize, () -> boardGame.setState(State.BOARDGAME)));
+
+      buttons.add(new MyButton(positionButtonX,
+          currentCaseSize / 2,
+          currentCaseSize * 6,
+          currentCaseSize * 2,
+          "Resume Game", fontsize, () -> boardGame.setState(State.BOARDGAME)));
+
+      buttons.add(new MyButton(positionButtonX,
+          currentCaseSize / 2 + currentCaseSize * 2,
+          currentCaseSize * 6,
+          currentCaseSize * 2,
+          "New Game", fontsize, () -> boardGame.setState(State.PLAYER_SELECTION)));
+      buttons.add(new MyButton(positionButtonX,
+          currentCaseSize / 2 + currentCaseSize * 4,
+          currentCaseSize * 6,
+          currentCaseSize * 2,
+          "Save", fontsize, () -> boardGame.setState(State.SAVE)));
+      buttons.add(new MyButton(positionButtonX,
+          currentCaseSize / 2 + currentCaseSize * 6,
+          currentCaseSize * 6,
+          currentCaseSize * 2,
+          "Load", fontsize, () -> boardGame.setState(State.LOADING)));
+
+      buttons.add(new MyButton(positionButtonX,
+          currentCaseSize / 2 + currentCaseSize * 8,
+          currentCaseSize * 6,
+          currentCaseSize * 2,
+          gameBoard_State.get_ShowPlayerPreview() ? "Hide Preview" : "Show Preview",
+          fontsize, () -> {
+            gameBoard_State.set_ShowPlayerPreview(!gameBoard_State.get_ShowPlayerPreview());
+          }));
+
+      buttons.add(new MyButton(positionButtonX,
+          currentCaseSize / 2 + currentCaseSize * 10,
+          currentCaseSize * 6,
+          currentCaseSize * 2,
+          "Return to Menu", fontsize, () -> boardGame.setState(State.MAIN_MENU)));
+
+      MyButton temp = new MyButton(0, 0, boardGame.getWidthGame(), boardGame.getHeightGame(), "  ", 0,
+          () -> boardGame.setState(State.BOARDGAME));
+      temp.setDefaultColor(new Color(255, 255, 255, 0));
+      temp.setHoverColor(new Color(255, 255, 255, 0));
+      buttons.add(temp);
     }
+  }
 
-    private void updateButtonsIfNeeded() {
-        int currentCaseSize = boardGame.getcaseSize();
-        int fontsize = 20;
-        if (currentCaseSize != lastCaseSize) {
-            lastCaseSize = currentCaseSize;
-            buttons.clear(); // delete old button
+  public void drawGameOptions(Graphics2D g2d) {
+    updateButtonsIfNeeded();
 
-            int positionButtonX = currentCaseSize * 2 + currentCaseSize/2;
+    this.voidBoard = new VoidBoard(boardGame);
+    String name_P1 = boardGame.getGameFile().player1Name;
+    String name_P2 = boardGame.getGameFile().player2Name;
+    voidBoard.drawVoidBoard(g2d, name_P1, name_P2);
 
-            // redraw all the button
-            buttons.add(new MyButton( currentCaseSize / 2, currentCaseSize / 2, currentCaseSize * 2, currentCaseSize * 2,
-                    "≡", 50, () -> boardGame.setState(State.BOARDGAME)
-            ));
-            buttons.add(new MyButton( positionButtonX, currentCaseSize /2, currentCaseSize * 6, currentCaseSize * 2, "New Game", fontsize,
-                () -> boardGame.setState(State.PLAYER_SELECTION)
-            ));
-            buttons.add(new MyButton( positionButtonX, currentCaseSize /2 + currentCaseSize*2, currentCaseSize * 6, currentCaseSize * 2, "Save", fontsize,
-                () -> boardGame.setState(State.SAVE)
-            ));
-            buttons.add(new MyButton( positionButtonX, currentCaseSize /2 + currentCaseSize*4, currentCaseSize * 6, currentCaseSize * 2, "Load", fontsize,
-                () -> boardGame.setState(State.LOADING)
-            ));
-            //TODO Need to do function to show or not the preview and change the texte "Preview : True" or "Preview : False"
-            buttons.add(new MyButton( positionButtonX, currentCaseSize /2 + currentCaseSize*6, currentCaseSize * 6, currentCaseSize * 2, "Preview", fontsize,
-                null
-            ));
-            buttons.add(new MyButton( positionButtonX, currentCaseSize /2 + currentCaseSize*8, currentCaseSize * 6, currentCaseSize * 2, "Return to Menu", fontsize,
-                () -> boardGame.setState(State.MAIN_MENU)
-            ));
-        }
+    for (MyButton button : buttons) {
+      if (button.getString().equals("≡")) {
+        button.draw_circle(g2d);
+      } else {
+        button.draw(g2d);
+      }
     }
+  }
 
-    public void drawGameOptions(Graphics2D g2d) {
-        updateButtonsIfNeeded();
-
-        g2d.setColor(new Color(0,0,0, 125));
-        g2d.drawRect(0,0,boardGame.getWidth(), boardGame.getHeight());
-
-        for (MyButton button : buttons) {
-            if(button.getString().equals("≡")){
-                button.draw_circle(g2d);
-            }else {
-                button.draw(g2d);
-            }
-        }
-    }
-
-    public List<MyButton> getButtons(){
-        return buttons;
-    }
+  public List<MyButton> getButtons() {
+    return buttons;
+  }
 
 }

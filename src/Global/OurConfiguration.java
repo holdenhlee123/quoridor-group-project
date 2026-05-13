@@ -1,36 +1,72 @@
 package Global;
 
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Properties;
 
 public class OurConfiguration {
-    Properties properties;
-    public static OurConfiguration is_instance = null;
+    private Properties properties;
+    private static OurConfiguration is_instance = null;
 
-    private OurConfiguration(String fileName) throws IOException {
-        properties = new Properties();
-        FileInputStream my_file = new FileInputStream(fileName);
-        properties.load(my_file);
+    // we need the string to write the necessary information in the defaultQuoridor.cfg
+    private static final String DEFAULT_CONFIG_CONTENT =
+        "line=10\n" +
+        "column=10\n" +
+        "new_game=true\n" +
+        "mode_vue=graphique\n" +
+        "preview=true\n"+
+        "skinPawn=Default\n"+
+        "skinWall=Default\n"+
+        "skinTable=Default\n"+
+        "skinBoardPreview=Default\n"+
+        "skinBoardWithoutPreview=Default\n";
+
+    private OurConfiguration(Path configPath) throws IOException {
+        this.properties = new Properties();
+        if (!Files.exists(configPath)) {
+            Files.createFile(configPath);
+            Files.write(configPath, DEFAULT_CONFIG_CONTENT.getBytes());
+        }
+        try (InputStream input = Files.newInputStream(configPath)) {
+            properties.load(input);
+        }
     }
 
     public static OurConfiguration instance() {
-        if (is_instance == null){
-            try{
-                is_instance = new OurConfiguration("./src/default.cfg");
+        if (is_instance == null) {
+            try {
+                Path configPath = Paths.get(System.getProperty("user.home"), "defaultQuoridor.cfg");
+                is_instance = new OurConfiguration(configPath);
             } catch (IOException e) {
-                System.out.println("pas de fichier trouvé");
+                System.err.println("Erreur lors de la création ou de la lecture du fichier de configuration : " + e.getMessage());
+                is_instance = new OurConfiguration();
             }
         }
         return is_instance;
     }
 
-    public String getProperty (String propertyName) {
-        String result = properties.getProperty(propertyName);
-        if ( result == null){
-            result = "";
+    private OurConfiguration() {
+        this.properties = new Properties();
+    }
+
+    public String getProperty(String propertyName) {
+        return properties.getProperty(propertyName, ""); 
+    }
+
+    public static InputStream open(String fileName){
+        try {
+            InputStream result = new FileInputStream("res/" + fileName);
+            return result;
+        } catch (FileNotFoundException e) {
+            System.err.println("ERREUR : impossible de trouver le fichier : res/" + fileName);
+            System.exit(2);
         }
-        return result;
+        return null;
     }
 
 }

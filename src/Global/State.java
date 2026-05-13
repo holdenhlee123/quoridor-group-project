@@ -7,9 +7,9 @@ public enum State {
     SAVE,
     PLAYER_SELECTION,
     BOARDGAME,
-    GAME,
     HELP,
     GAME_OPTIONS,
     GAMEOVER,
     QUIT,
+    BOARDGAME_VIEW
 }
