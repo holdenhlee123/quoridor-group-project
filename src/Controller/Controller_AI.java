@@ -6,7 +6,7 @@ public class Controller_AI{
 
   public static AI MakeAI(int whoIAm, int difficulty) {
     AI ai;
-    assert (difficulty >= 1 && difficulty <= 4);
+    assert (difficulty >= 0 && difficulty <= 4);
     switch (difficulty) {
       case 0:
         ai = new AINaiveWalker();
@@ -16,6 +16,10 @@ public class Controller_AI{
         break;
       case 2:
         ai = new AIRandom();
+        break;
+      case 3:
+        System.out.println("testAI_001");
+        ai = new testAI_001();
         break;
       default:
         ai = new AINaiveWalker();

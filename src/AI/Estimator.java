@@ -89,4 +89,13 @@ public class Estimator{
 		int otherPlayer = ((player == 1) ? 2 : 1);
 		return AStar(state, otherPlayer) - AStar(state, player);
 	}
+
+	public static int estimateDijkstra(QuoridorModele state, int player) {
+		int[][] d = Dijkstra(state, player);
+		if(player == 1){
+			return d[state.getLineP1()][state.getColumnP1()];
+		}else{
+			return d[state.getLineP2()][state.getColumnP2()];
+		}
+	}
 }
