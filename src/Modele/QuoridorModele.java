@@ -327,8 +327,6 @@ public class QuoridorModele implements Cloneable, Serializable {
       }
       cur = par;
     }
-
-    System.err.println("Updated forbidden walls");
   }
 
   // alt for heuristicBFSCanReach

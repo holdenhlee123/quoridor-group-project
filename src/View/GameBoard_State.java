@@ -19,8 +19,9 @@ public class GameBoard_State {
   private BoardGeometry geo;
   private boolean show_player_preview;
 
-  private int last_PlayerMoveLine=-1, last_PlayerMoveCol=-1;
-  private int last_WallPlacementLine=-1, last_WallPlacementCol=-1;
+  private Move last_PlayerMove=null;
+  private WallPlacement last_WallPlaced=null;
+  private boolean show_Feedback=false;
 
   public GameBoard_State(Game game) {
     this.gameBoard = game;
@@ -57,6 +58,7 @@ public class GameBoard_State {
           () -> {
             if (modele != null) {
               modele.undo();
+			  hide_feedback();
               gameBoard.repaint();
             }
           }));
@@ -68,8 +70,10 @@ public class GameBoard_State {
           "REDO",
           geo.caseSize,
           () -> {
-            if (modele != null)
+            if (modele != null){
               modele.redo();
+			  hide_feedback();
+			}
           }));
 
       buttons.add(new MyButton(geo.caseSize * 3,
@@ -148,23 +152,10 @@ public class GameBoard_State {
 
     draw_walls(g2d, modele);
 
+	draw_last_turn_feedback(g2d, geo);
+
     drawValidMoveHighlights(g2d, geo, show_player_preview);
     drawDraggedPawn(g2d, geo);
-
-    // if(last_PlayerMoveLine != -1 && last_PlayerMoveCol != -1){
-	// 	int last_player_line = modele.getActivePlayer() == 1 ? modele.getLineP2() : modele.getLineP1();
-	// 	int last_player_col = modele.getActivePlayer() == 1 ? modele.getColumnP2() : modele.getColumnP1();
-	// 	g2d.setColor(new Color(0, 255, 0, 50));
-	// 	g2d.setStroke(new BasicStroke(10f));
-    //     g2d.drawLine(geo.boardX + getTilePixel(last_player_col, geo.boardSize) + geo.tileSize / 2,
-	// 				 geo.boardY + getTilePixel(last_player_line, geo.boardSize) + geo.tileSize / 2,
-	// 				 geo.boardX + getTilePixel(last_PlayerMoveCol, geo.boardSize) + geo.tileSize / 2,
-	// 				 geo.boardY + getTilePixel(last_PlayerMoveLine, geo.boardSize) + geo.tileSize / 2
-	// 				);
-    // } else if(last_WallPlacementCol != -1 && last_WallPlacementLine != -1){
-	// 	draw_lastWall(g2d, last_WallPlacementLine, last_WallPlacementCol, Color.GREEN);
-	// }
-
 
     for (MyButton button : buttons) {
       if (button.getString().equals("?") || button.getString().equals("≡")) {
@@ -361,33 +352,6 @@ public class GameBoard_State {
       g2d.fillRect(px, py, wallWidth, wallHeight);
   }
 
-  private void draw_lastWall(Graphics2D g2d, int line, int col, Color color){
-    int px, py, wallWidth, wallHeight;
-
-
-      if (line % 2 != 0) {
-        int wallRow = (line + 1) / 2;
-        px = geo.boardX + (((col + 1) * geo.boardSize) + (col * (3 * geo.boardSize))) / 37; // dunno why this formula is
-                            	                                                            // better ;-;
-        py = geo.boardY + ((wallRow * geo.boardSize) + (wallRow * (3 * geo.boardSize))) / 37; // instead of
-                                                                                              // getTilePixel()
-        wallWidth = 2 * ((geo.boardSize * 7) / 37) + geo.margin;
-        wallHeight = geo.margin;
-
-      } else {
-        int wallRow = line / 2;
-
-        px = geo.boardX + (((col + 1) * geo.boardSize) + ((col + 1) * (3 * geo.boardSize))) / 37; // :/
-        py = geo.boardY + getTilePixel(wallRow, geo.boardSize);
-        wallWidth = geo.margin;
-        wallHeight = 2 * (geo.boardSize * 7) / 37 + geo.margin;
-      }
-
-      g2d.setColor(color);
-      g2d.fillRect(px, py, wallWidth, wallHeight);
-  }
-
-
   private int getTilePixel(int index, int boardSize) {
     return ((index + 1) * boardSize) / geo.GRID_DIVISOR + (index * (geo.TILE_RATIO * boardSize)) / geo.GRID_DIVISOR;
   }
@@ -467,17 +431,75 @@ public class GameBoard_State {
     this.show_player_preview = b;
   }
 
-  public void set_lastPlayerMove(Move move){
-    this.last_PlayerMoveLine    = move.getLine();
-    this.last_PlayerMoveCol     = move.getColumn();
-    this.last_WallPlacementLine = -1;
-    this.last_WallPlacementCol  = -1;
-  }
+	public void set_lastPlayerMove(Move previousPosition) {
+		this.last_PlayerMove  = previousPosition;
+		this.last_WallPlaced  = null;
+		this.show_Feedback    = true;
+	}
 
-  public void set_lastWallPlacement(WallPlacement wp){
-    this.last_WallPlacementLine = wp.getLine();
-    this.last_WallPlacementCol  = wp.getColumn();
-    this.last_PlayerMoveLine    = -1;
-    this.last_PlayerMoveCol     = -1;
-  }
+	public void set_lastWallPlaced(WallPlacement wall) {
+		this.last_WallPlaced  = wall;
+		this.last_PlayerMove  = null;
+		this.show_Feedback    = true;
+	}
+
+	public void hide_feedback() {
+		this.show_Feedback = false;
+	}
+
+	private void draw_last_turn_feedback(Graphics2D g2d, BoardGeometry geo) {
+		if (!show_Feedback) return;
+
+		if (last_PlayerMove != null) {
+			QuoridorModele modele = gameBoard.getGameFile().modele;
+			int justMoved = (modele.getActivePlayer() == 1) ? 2 : 1;
+
+			int currentLine = (justMoved == 1) ? modele.getLineP1()   : modele.getLineP2();
+			int currentCol  = (justMoved == 1) ? modele.getColumnP1() : modele.getColumnP2();
+
+			int x1 = geo.boardX + getTilePixel(last_PlayerMove.getColumn(), geo.boardSize) + geo.tileSize / 2;
+			int y1 = geo.boardY + getTilePixel(last_PlayerMove.getLine(),   geo.boardSize) + geo.tileSize / 2;
+
+			int x2 = geo.boardX + getTilePixel(currentCol,  geo.boardSize) + geo.tileSize / 2;
+			int y2 = geo.boardY + getTilePixel(currentLine, geo.boardSize) + geo.tileSize / 2;
+
+			Stroke original = g2d.getStroke();
+			g2d.setStroke(new BasicStroke(geo.tileSize / 5f));
+			g2d.setColor(new Color(0, 255, 0, 75));
+			g2d.drawLine(x1, y1, x2, y2);
+
+			int dotSize = geo.tileSize / 3;
+			g2d.fillOval(x1 - dotSize / 2, y1 - dotSize / 2, dotSize, dotSize);
+			g2d.setStroke(original);
+
+		} else if (last_WallPlaced != null) {
+			int line = last_WallPlaced.getLine();
+			int col   = last_WallPlaced.getColumn();
+
+			int px, py, wallWidth, wallHeight;
+
+			if (line % 2 == 1) { // horizontal
+				int wallRow	= (line - 1) / 2;
+				px			= geo.boardX + (((col + 1) * geo.boardSize) + (col * (geo.TILE_RATIO * geo.boardSize))) / geo.GRID_DIVISOR;
+				py 			= geo.boardY + ((wallRow+1) * geo.boardSize) / geo.GRID_DIVISOR + ((wallRow+1) * (geo.TILE_RATIO * geo.boardSize)) / geo.GRID_DIVISOR;
+				wallWidth  	= 2 * geo.tileSize + geo.margin;
+				wallHeight 	= geo.margin;
+			} else { // vertical
+				int wallRow	= line / 2;
+				px 			= geo.boardX + (((col + 1) * geo.boardSize) + ((col + 1) * (geo.TILE_RATIO * geo.boardSize))) / geo.GRID_DIVISOR;
+				py 			= geo.boardY + getTilePixel(wallRow, geo.boardSize);
+				wallWidth  	= geo.margin;
+				wallHeight 	= 2 * geo.tileSize + geo.margin;
+			}
+
+			g2d.setColor(new Color(170, 255, 170));
+			g2d.fillRect(px, py, wallWidth, wallHeight);
+
+			Stroke original = g2d.getStroke();
+			g2d.setColor(new Color(0, 255, 0, 100));
+			g2d.setStroke(new BasicStroke(2f));
+			g2d.drawRect(px, py, wallWidth, wallHeight);
+			g2d.setStroke(original);
+		}
+	}
 }

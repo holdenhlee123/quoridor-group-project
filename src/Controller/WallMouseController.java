@@ -3,6 +3,8 @@ package Controller;
 import Modele.QuoridorModele;
 import Structures.*;
 import View.Game;
+import View.GameBoard_State;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -13,6 +15,7 @@ public class WallMouseController extends MouseAdapter {
   private Game game;
   private QuoridorModele modele;
   private WallPreview wallPreview;
+  private GameBoard_State gameBoard;
 
   private int boardX, boardY, cellSize = 1;
 
@@ -21,6 +24,7 @@ public class WallMouseController extends MouseAdapter {
     this.wallPreview = wallPreview;
     game.addMouseMotionListener(this);
     game.addMouseListener(this);
+    gameBoard = game.get_GameBoard();
   }
 
   @Override
@@ -34,9 +38,11 @@ public class WallMouseController extends MouseAdapter {
     int mouseX = e.getX() - boardX; // pos relativ with the board
     int mouseY = e.getY() - boardY;
 
-    int dim = modele.getDimension();
-    int boardPixel = dim * cellSize;
-
+    int dim=0, boardPixel=0;
+    if(modele != null){
+      dim = modele.getDimension();
+      boardPixel = dim * cellSize;
+    }
     if (mouseX < 0 || mouseY < 0 || mouseX > boardPixel || mouseY > boardPixel) {
       wallPreview.hide();
       game.repaint();
@@ -133,6 +139,7 @@ public class WallMouseController extends MouseAdapter {
         WallPlacement wall = new WallPlacement(wallPreview.getLine(), wallPreview.getCol());
         if (modele.canPlaceWall(wall.getLine(), wall.getColumn())) {
           modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()));
+          gameBoard.set_lastWallPlaced(wall);
           wallPreview.hide();
           game.repaint();
         }
