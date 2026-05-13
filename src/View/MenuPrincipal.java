@@ -1,9 +1,12 @@
 package View;
 
-import Global.State;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
+
+import Global.State;
 
 public class MenuPrincipal {
   private List<MyButton> buttons;
@@ -43,8 +46,9 @@ public class MenuPrincipal {
   }
 
   public void drawMainMenu(Graphics2D g2d) {
-    // TODO Update the image of the background
     updateButtonsIfNeeded();
+    // TODO Update the image of the background
+    g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
 
     g2d.setColor(Color.BLACK);
     g2d.setFont(new Font("Adwaita Mono", Font.BOLD, gameMenuPrincipal.getcaseSize() * 4));
