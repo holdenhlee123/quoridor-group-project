@@ -157,7 +157,48 @@ public class QuoridorModele implements Cloneable, Serializable {
     if (dL == -2 && dC == 0 && oppUp && tableMur[2 * ligneDep - 1][colonneDep] == 0)
       return tableMur[2 * ligneDep - 3][colonneDep] == 0;
 
-    return canJumpDiagonal(dL, dC, ligneDep, colonneDep, dim, oppUp, oppDown, oppLeft, oppRight);
+    try {
+      // JUMP diagonally DOWN RIGHT
+
+      if (dL == 1 && dC == 1) {
+        if ((colonneDep + 1 >= dim || tableMur[2 * ligneDep][colonneDep + 1] != 0) && oppRight) {
+          return (tableMur[2 * ligneDep + 1][colonneDep + 1] == 0) && (tableMur[2 * ligneDep][colonneDep] == 0);
+        } else if ((2 * ligneDep + 3 >= 2 * dim - 1 || tableMur[2 * ligneDep + 3][colonneDep] != 0) && oppDown) {
+          return (tableMur[2 * ligneDep + 2][colonneDep] == 0) && (tableMur[2 * ligneDep + 1][colonneDep] == 0);
+        }
+      }
+
+      // JUMP diagonally DOWN LEFT
+
+      if (dL == 1 && dC == -1) {
+        if ((colonneDep - 2 < 0 || tableMur[2 * ligneDep][colonneDep - 2] != 0) && oppLeft) {
+          return (tableMur[2 * ligneDep + 1][colonneDep - 1] == 0) && (tableMur[2 * ligneDep][colonneDep - 1] == 0);
+        } else if ((2 * ligneDep + 3 >= 2 * dim - 1 || tableMur[2 * ligneDep + 3][colonneDep] != 0) && oppDown) {
+          return (tableMur[2 * ligneDep + 2][colonneDep - 1] == 0) && (tableMur[2 * ligneDep + 1][colonneDep] == 0);
+        }
+      }
+      // JUMP diagonally UP LEFT
+
+      if (dL == -1 && dC == -1) {
+        if ((colonneDep - 2 < 0 || tableMur[2 * ligneDep][colonneDep - 2] != 0) && oppLeft) {
+          return tableMur[2 * ligneDep - 1][colonneDep - 1] == 0 && (tableMur[2 * ligneDep][colonneDep - 1] == 0);
+        } else if ((2 * ligneDep - 3 < 0 || tableMur[2 * ligneDep - 3][colonneDep] != 0) && oppUp) {
+          return tableMur[2 * ligneDep - 2][colonneDep - 1] == 0 && (tableMur[2 * ligneDep - 1][colonneDep] == 0);
+        }
+      }
+      // JUMP diagonally UP RIGHT
+
+      if (dL == -1 && dC == 1) {
+        if ((colonneDep + 1 >= dim || tableMur[2 * ligneDep][colonneDep + 1] != 0) && oppRight) {
+          return tableMur[2 * ligneDep - 1][colonneDep + 1] == 0 && (tableMur[2 * ligneDep][colonneDep] == 0);
+        } else if ((2 * ligneDep - 3 < 0 || tableMur[2 * ligneDep - 3][colonneDep] != 0) && oppUp) {
+          return tableMur[2 * ligneDep - 2][colonneDep] == 0 && (tableMur[2 * ligneDep - 1][colonneDep] == 0);
+        }
+      }
+    } catch (Exception e) {
+      return false;
+    }
+    return false;
   }
 
   public List<Move> getValidMoves() {
@@ -170,53 +211,13 @@ public class QuoridorModele implements Cloneable, Serializable {
   // From a given line and column (and player), return all moves that the player
   // could hypothetically do from that position
   public List<Move> getValidMovesHypothetical(int ligneDep, int colonneDep, int joueurNum) {
-    // Get opponent's current position
-    int oppLigne, oppCol;
-    if (joueurNum == 1) {
-      oppLigne = lJ2;
-      oppCol = cJ2;
-    } else {
-      oppLigne = lJ1;
-      oppCol = cJ1;
-    }
-
-    // check if the opponent is adjacent in each direction
-    boolean oppRight = (oppLigne == ligneDep && oppCol == colonneDep + 1);
-    boolean oppLeft = (oppLigne == ligneDep && oppCol == colonneDep - 1);
-    boolean oppDown = (oppLigne == ligneDep + 1 && oppCol == colonneDep);
-    boolean oppUp = (oppLigne == ligneDep - 1 && oppCol == colonneDep);
-
-    boolean[] oppDirs = { oppRight, oppLeft, oppDown, oppUp };
-
-    // determine directions to check
-    // order of dirsPion: right, left, down, up
-    List<int[]> checkDirs = new ArrayList<>();
-    for (int i = 0; i < 4; i++) {
-      int[] dir = dirsPion[i];
-      if (!oppDirs[i])
-        checkDirs.add(dirsPion[i]);
-      else { // add jump and diagonal moves to checkDirs if opponent is adjacent
-        int[] jump = { dir[0] * 2, dir[1] * 2 };
-        checkDirs.add(jump);
-
-        int[] ortho = { 1 - Math.abs(dir[0]), 1 - Math.abs(dir[1]) };
-        int[] diag1 = { dir[0] + ortho[0], dir[1] + ortho[1] };
-        int[] diag2 = { dir[0] - ortho[0], dir[1] - ortho[1] };
-        checkDirs.add(diag1);
-        checkDirs.add(diag2);
+    List<Move> validMoves = new ArrayList<>();
+    for (int i = 0; i < dim * 2 - 1; i++) {
+      for (int j = 0; j < dim; j++) {
+        if (validMoveHypothetical(i, j, ligneDep, colonneDep, joueurNum))
+          validMoves.add(new Move(i, j));
       }
     }
-
-    List<Move> validMoves = new ArrayList<>();
-    Iterator<int[]> it = checkDirs.iterator();
-    while (it.hasNext()) {
-      int[] dir = it.next();
-      int ligneDes = ligneDep + dir[0];
-      int colonneDes = colonneDep + dir[1];
-      if (validMoveHypothetical(ligneDes, colonneDes, ligneDep, colonneDep, joueurNum))
-        validMoves.add(new Move(ligneDes, colonneDes));
-    }
-
     return validMoves;
   }
 
@@ -327,6 +328,8 @@ public class QuoridorModele implements Cloneable, Serializable {
       }
       cur = par;
     }
+
+    System.err.println("Updated forbidden walls");
   }
 
   // alt for heuristicBFSCanReach
@@ -541,6 +544,12 @@ public class QuoridorModele implements Cloneable, Serializable {
       return 1;
     else
       return 2;
+  }
+
+  public Turn getLastTurn() {
+    if (undoStack.isEmpty())
+      return null;
+    return undoStack.peek();
   }
 
   @Override
