@@ -159,8 +159,8 @@ public class Game extends JComponent {
       String selectedFile = FileExplorer.getFile(parentFrame);
       try {
         if (selectedFile != null) {
-          System.out.println("Fichier sélectionné : " + selectedFile);
-          gameFile.save(FileExplorer.getFile(parentFrame));
+          System.out.println("DEBUG SAVE Fichier sélectionné : " + selectedFile);
+          gameFile.save(selectedFile);
           setState(State.GAME_OPTIONS);
         }
       } catch (Exception e) {
@@ -221,7 +221,7 @@ public class Game extends JComponent {
     return gameFile;
   }
 
-  public GameBoard_State get_GameBoard(){
+  public GameBoard_State get_GameBoard() {
     return gameBoard;
   }
 
