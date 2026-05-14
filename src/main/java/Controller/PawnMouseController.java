@@ -101,7 +101,6 @@ public class PawnMouseController extends MouseAdapter {
             game.repaint();
         } if (m != null && modele.validTurn(m)){
           modele.playTurn(m);
-          gameBoard.set_lastPlayerMove(new Move(modele.getLineActivePlayer(), modele.getColummActivePlayer()));
           game.playAITurnIfNeeded();
         }
 
@@ -141,7 +140,6 @@ public class PawnMouseController extends MouseAdapter {
 
       if(modele.validTurn(move)){
         modele.playTurn(move);
-        gameBoard.set_lastPlayerMove(new Move(modele.getLineActivePlayer(), modele.getColummActivePlayer()));
         game.playAITurnIfNeeded();
       }
     }
