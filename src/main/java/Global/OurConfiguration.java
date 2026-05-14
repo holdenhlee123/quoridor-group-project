@@ -54,7 +54,7 @@ public class OurConfiguration {
     }
 
     public String getProperty(String propertyName) {
-        return properties.getProperty(propertyName, ""); 
+        return properties.getProperty(propertyName, "");
     }
 
     public static InputStream open(String fileName){
