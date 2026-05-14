@@ -2,12 +2,13 @@ package View;
 
 import Controller.*;
 import Global.*;
-import Structures.Gamefile;
+import Structures.*;
 import java.awt.*;
 import java.awt.MultipleGradientPaint.CycleMethod;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import javax.swing.*;
+import AI.AI;
 
 public class Game extends JComponent {
   private Gamefile gameFile;
@@ -33,6 +34,11 @@ public class Game extends JComponent {
 
   private Timer timerGlow;
   private float glowingState = (float) Math.PI;
+
+  private AI player_AI1;
+  private AI player_AI2;
+  private boolean is_AITurn=false;
+
 
   public Game(JFrame parentFrame) {
     this.parentFrame = parentFrame;
@@ -179,6 +185,7 @@ public class Game extends JComponent {
       this.currentState = newState;
       if ((newState == State.BOARDGAME) && wallController != null) {
         updateWallControllerGeometry();
+        playAITurnIfNeeded();
       }
     }
     repaint();
@@ -215,6 +222,8 @@ public class Game extends JComponent {
 
   public void setGame(Gamefile game) {
     this.gameFile = game;
+    this.player_AI1 = game.p1AICode >= 0 ? Controller_AI.MakeAI(1, game.p1AICode) : null;
+    this.player_AI2 = game.p2AICode >= 0 ? Controller_AI.MakeAI(2, game.p2AICode) : null ;
   }
 
   public Gamefile getGameFile() {
@@ -250,4 +259,50 @@ public class Game extends JComponent {
     g2d.setPaint(new RadialGradientPaint(center, width, center, dist, colors, CycleMethod.NO_CYCLE));
     g2d.fillRect(x - width, y - height, width * 4, height * 4);
   }
+
+  private AI getCurrentAI() {
+    if (gameFile == null || gameFile.modele == null) {
+      return null;
+    }
+    return gameFile.modele.getActivePlayer() == 1 ? player_AI1 : player_AI2;
+  }
+
+  public boolean isCurrentPlayerAI() {
+    return getCurrentAI() != null;
+  }
+
+  public void playAITurnIfNeeded() {
+    if (currentState != State.BOARDGAME || is_AITurn || gameFile.modele.getWinningPlayer() != 0) {
+      return;
+    }
+
+    AI ai = getCurrentAI();
+    if (ai == null) {
+      return;
+    }
+
+    is_AITurn = true;
+
+    Timer aiTimer = new Timer(500, ev -> {
+      ((Timer) ev.getSource()).stop();
+
+      ai.loadState(gameFile.modele);
+      Turn turn = ai.getTurn();
+
+      if (turn != null && gameFile.modele.validTurn(turn)) {
+        gameFile.modele.playTurn(turn);
+      } else {
+        System.out.println("WEIRD MOVE !");
+      }
+
+      is_AITurn = false;
+      repaint();
+      playAITurnIfNeeded(); // useful for AI vs AI
+    });
+
+    aiTimer.setRepeats(false);
+    aiTimer.start();
+  }
+
+
 }

@@ -27,10 +27,10 @@ public class ChoosePlayer_State {
     public ChoosePlayer_State(Game game) {
         this.gameMenuPrincipal = game;
         this.buttons = new ArrayList<>();
-        this.currentCaseSize = game.getcaseSize(); 
+        this.currentCaseSize = game.getcaseSize();
 
         createPlayerSelectionPanel();
-        gameMenuPrincipal.add(mainPanel); 
+        gameMenuPrincipal.add(mainPanel);
         mainPanel.setVisible(false);
     }
 
@@ -40,7 +40,7 @@ public class ChoosePlayer_State {
             lastCaseSize = currentCaseSize;
             buttons.clear();
 
-            buttons.add(new MyButton(0, 0, currentCaseSize * 6, currentCaseSize * 2, "Return to menu", 
+            buttons.add(new MyButton(0, 0, currentCaseSize * 6, currentCaseSize * 2, "Return to menu",
                             20, () -> gameMenuPrincipal.setState(State.MAIN_MENU) ));
 
             updatePanelBounds();
@@ -57,8 +57,8 @@ public class ChoosePlayer_State {
 
     public void drawPlayerSelection(Graphics2D g2d) {
 
-        updateButtonsIfNeeded(); 
-        
+        updateButtonsIfNeeded();
+
         this.voidBoard = new VoidBoard(gameMenuPrincipal);
         voidBoard.drawVoidBoard(g2d, "Player 1", "Player 2");
 
@@ -100,11 +100,12 @@ public class ChoosePlayer_State {
                     player2Name = player2.getText();
                 }
 
-                System.out.println("Le Joueur 1 de nom : " + player1Name + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
-                System.out.println("Le Joueur 2 de nom : " + player2Name + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
+                // System.out.println("Le Joueur 1 de nom : " + player1Name + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
+                // System.out.println("Le Joueur 2 de nom : " + player2Name + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
 
                 gameMenuPrincipal.setGame(new Gamefile(player1Name, player2Name,
-                                            getNumTypePlayer(choicePlayer1.getSelectedItem().toString()), getNumTypePlayer(choicePlayer2.getSelectedItem().toString()),
+                                            getNumTypePlayer(choicePlayer1.getSelectedItem().toString()),
+                                            getNumTypePlayer(choicePlayer2.getSelectedItem().toString()),
                                             true));
 
                 mainPanel.setVisible(false);

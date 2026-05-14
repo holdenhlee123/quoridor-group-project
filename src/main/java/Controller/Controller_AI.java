@@ -2,6 +2,7 @@ package Controller;
 
 import AI.*;
 
+
 public class Controller_AI{
 
   public static AI MakeAI(int whoIAm, int difficulty) {
@@ -9,12 +10,15 @@ public class Controller_AI{
     assert (difficulty >= 0 && difficulty <= 4);
     switch (difficulty) {
       case 0:
+        System.err.println("I'm AI " + whoIAm + " and i use NAIVE WALKER");
         ai = new AINaiveWalker();
         break;
       case 1:
+        System.err.println("I'm AI " + whoIAm + " and i use NEGAMAX algo");
         ai = new AINegamax();
         break;
       case 2:
+        System.err.println("I'm AI " + whoIAm + " and i use RANDOM");
         ai = new AIRandom();
         break;
       case 3:
@@ -22,6 +26,7 @@ public class Controller_AI{
         ai = new testAI_001();
         break;
       default:
+        System.err.println("I'm AI " + whoIAm + " and i use NAIVE WALKER in DEFAULT");
         ai = new AINaiveWalker();
         break;
     }

@@ -6,6 +6,7 @@ import Structures.BoardGeometry;
 import View.Game;
 import View.GameBoard_State;
 import Global.State;
+import AI.AI;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -99,8 +100,9 @@ public class PawnMouseController extends MouseAdapter {
             }
             game.repaint();
         } if (m != null && modele.validTurn(m)){
-			gameBoard.set_lastPlayerMove(new Move(getPawnLine(), getPawnCol()));
-            modele.playTurn(m);
+          modele.playTurn(m);
+          gameBoard.set_lastPlayerMove(new Move(modele.getLineActivePlayer(), modele.getColummActivePlayer()));
+          game.playAITurnIfNeeded();
         }
 
     }
@@ -138,8 +140,9 @@ public class PawnMouseController extends MouseAdapter {
       Move move = new Move(targetLine, targetCol);
 
       if(modele.validTurn(move)){
-		gameBoard.set_lastPlayerMove(new Move(getPawnLine(), getPawnCol()));
-		modele.playTurn(move);
+        modele.playTurn(move);
+        gameBoard.set_lastPlayerMove(new Move(modele.getLineActivePlayer(), modele.getColummActivePlayer()));
+        game.playAITurnIfNeeded();
       }
     }
 
