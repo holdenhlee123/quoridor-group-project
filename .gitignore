@@ -34,3 +34,5 @@ testcase.*
 testcase*
 
 .vscode
+.settings
+target
