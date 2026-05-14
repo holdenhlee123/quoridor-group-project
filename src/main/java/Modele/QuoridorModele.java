@@ -17,6 +17,8 @@ public class QuoridorModele implements Cloneable, Serializable {
   private boolean forbiddenWallsP1[][];
   private boolean forbiddenWallsP2[][];
 
+  private Turn lastTurn=null;
+
   public QuoridorModele() {
     tableMur = new int[17][9];
     nbMursJ1 = 10;
@@ -63,34 +65,6 @@ public class QuoridorModele implements Cloneable, Serializable {
     int currCol = isJoueur1 ? cJ1 : cJ2;
     int joueurNum = isJoueur1 ? 1 : 2;
     return validMoveHypothetical(ligne, colonne, currLigne, currCol, joueurNum);
-  }
-
-  private boolean canJumpDiagonal(
-      int dL, int dC,
-      int ligneDep, int colonneDep, int dim,
-      boolean oppUp, boolean oppDown, boolean oppLeft, boolean oppRight) {
-
-    int colWall = colonneDep + (dC == 1 ? 1 : -2); // wall column for horiz check
-    int colAdj = colonneDep + (dC == 1 ? 1 : -1); // adjacent column
-    int rowWall = 2 * ligneDep + (dL == 1 ? 3 : -3); // wall row for vert check
-
-    boolean oppH = (dC == 1) ? oppRight : oppLeft;
-    boolean oppV = (dL == 1) ? oppDown : oppUp;
-
-    boolean hBlocked = (colWall < 0 || colWall >= dim || tableMur[2 * ligneDep][colWall] != 0);
-    if (hBlocked && oppH) {
-      int r = 2 * ligneDep + dL; // row of the diagonal wall
-      return tableMur[r][colAdj] == 0
-          && tableMur[2 * ligneDep][colonneDep + (dC == 1 ? 0 : -1)] == 0;
-    }
-    boolean vBlocked = (rowWall < 0 || rowWall >= 2 * dim - 1 || tableMur[rowWall][colonneDep] != 0);
-    if (vBlocked && oppV) {
-      int r = 2 * ligneDep + dL * 2; // row of vertical wall
-      return tableMur[r][colonneDep + (dC == 1 ? 0 : -1)] == 0
-          && tableMur[2 * ligneDep + dL][colonneDep] == 0;
-    }
-
-    return false;
   }
 
   public boolean validMoveHypothetical(int ligneDes, int colonneDes, int ligneDep, int colonneDep, int joueurNum) {
@@ -458,8 +432,10 @@ public class QuoridorModele implements Cloneable, Serializable {
     redoStack.clear();
 
     if (t.isMove()) {
+      lastTurn = new Move(getLineActivePlayer(), getColummActivePlayer());
       playMove(t.getLine(), t.getColumn());
     } else if (t.isWallPlacement()) {
+      lastTurn = t;
       placeWall(t.getLine(), t.getColumn());
     }
   }
@@ -547,10 +523,8 @@ public class QuoridorModele implements Cloneable, Serializable {
       return 2;
   }
 
-  public Turn getLastTurn() {
-    if (undoStack.isEmpty())
-      return null;
-    return undoStack.peek();
+  public Turn get_lastTurn(){
+    return lastTurn;
   }
 
   @Override
@@ -650,6 +624,10 @@ public class QuoridorModele implements Cloneable, Serializable {
 
     redo();
     redo();
+  }
+
+  public void clear_lastTurn(){
+    lastTurn=null;
   }
 
 }
