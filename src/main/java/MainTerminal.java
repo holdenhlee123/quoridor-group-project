@@ -83,6 +83,7 @@ public class MainTerminal {
             System.out.println("wall placement " + t.getLine() + ", " + t.getColumn());
           }
         }
+
         long end = System.nanoTime();
         long elapsedNs = end - start;
         double elapsedMs = elapsedNs / 1_000_000.0;
@@ -114,6 +115,7 @@ public class MainTerminal {
         String filename = s.next();
         game = Gamefile.load(filename);
         murs = game.modele.getWalls();
+
       } else if (action.equals("switch")) {
         if (game.modele.getActivePlayer() == 1)
           game.modele.setWhoseTurn(2);

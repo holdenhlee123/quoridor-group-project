@@ -1,5 +1,6 @@
 # Compiled class file
 *.class
+target/
 
 # Log file
 *.log
@@ -22,17 +23,26 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+/bin/
 project
+.project
+
+/test-bin/
 bin/
 .gitignore
 .project
+
 .classpath
 classpath
 .settings/org.eclipse.jdt.core.prefs
 /test-bin/
+
 testcase.*
 testcase*
 
+.vscode/
+
+bin/
 .vscode
 .settings
 target

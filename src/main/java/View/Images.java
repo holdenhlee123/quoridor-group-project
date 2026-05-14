@@ -1,0 +1,68 @@
+package View;
+
+import java.awt.Image;
+import java.io.IOException;
+import java.io.InputStream;
+
+import javax.imageio.ImageIO;
+
+import Global.OurConfiguration;
+
+public final class Images {
+    //public final static Image backgroundCredits = loadImage("background_Credits",true);
+    //public final static Image backgroundSpace = loadImage("Backgroud_Menu",true);
+    public final static Image backgroundMainMenu = loadImage("backgroundMainMenu",true);
+    //public final static Image backgroundParametre = loadImage("Background_Parametre",true);
+
+    public static Image BluePawn = loadImagePawn("BluePawn");
+    public static Image RedPawn = loadImagePawn("RedPawn");
+    public static Image Wall = loadImageWall("Wall");
+
+    public static Image BoardPreview = loadImageBoardPreview("Board_With_Preview");
+    public static Image BoardWithoutPreview = loadImageBoardWithoutPreview("Board_Without_Preview");
+    public static Image background = loadImageTable("Background");
+
+    private static Image loadImagePawn(String name) {
+        return loadImage( TypeSkin.getRepoWithType(TypeSkin.PAWN) + OurConfiguration.instance().getProperty("skinPawn") + "/" + name);
+    }
+    private static Image loadImageWall(String name) {
+        return loadImage( TypeSkin.getRepoWithType(TypeSkin.WALL) + OurConfiguration.instance().getProperty("skinWall") + "/" + name);
+    }
+    private static Image loadImageTable(String name) {
+        return loadImage( TypeSkin.getRepoWithType(TypeSkin.BACKGROUND) + OurConfiguration.instance().getProperty("skinTable") + "/" + name);
+    }
+    private static Image loadImageBoardPreview(String name) {
+        return loadImage( TypeSkin.getRepoWithType(TypeSkin.BOARD_PREVIEW) + OurConfiguration.instance().getProperty("skinBoardPreview") + "/" + name);
+    }
+    private static Image loadImageBoardWithoutPreview(String name) {
+        return loadImage( TypeSkin.getRepoWithType(TypeSkin.BOARD_WITHOUT_PREVIEW) + OurConfiguration.instance().getProperty("skinBoardWithoutPreview") + "/" +name);
+    }
+
+    public static Image loadImage(String path) {
+        return loadImage(path, false);
+    }
+
+    private static Image loadImage(String path, boolean isStatic) {
+        if (isStatic){
+            path = "General/" + path;
+        }
+        InputStream in = OurConfiguration.open("Images/" + path + ".png");
+        try {
+            return ImageIO.read(in);
+        } catch (IOException e) {
+            System.err.println("ERREUR : impossible de charger l'image");
+            System.exit(3);
+        }
+        return null;
+    }
+
+    public static void chooseImage(){
+        BluePawn = loadImagePawn("BluePawn");
+        RedPawn = loadImagePawn("RedPawn");
+        Wall = loadImageWall("Wall");
+
+        BoardPreview = loadImageBoardPreview("Board_With_Preview");
+        BoardWithoutPreview = loadImageBoardWithoutPreview("Board_Without_Preview");
+        background = loadImageTable("Background");
+    }
+}
