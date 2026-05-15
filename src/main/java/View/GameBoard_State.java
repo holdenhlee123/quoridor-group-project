@@ -19,7 +19,6 @@ public class GameBoard_State {
   private BoardGeometry geo;
   private boolean show_player_preview;
 
-  private WallPlacement last_WallPlaced = null;
   private boolean show_Feedback = false;
 
   public GameBoard_State(Game game) {
@@ -56,10 +55,15 @@ public class GameBoard_State {
           geo.caseSize,
           () -> {
             if (modele != null) {
-              modele.undo();
-              modele.clear_lastTurn();;
+              if(gameBoard.getGameFile().p1AICode >= 0 || gameBoard.getGameFile().p2AICode >= 0) {
+                modele.undoAgainstAI(modele.getActivePlayer());
+              } else {
+                modele.undo();
+              }
+              modele.clear_lastTurn();
               gameBoard.repaint();
             }
+
           }));
 
       buttons.add(new MyButton(geo.caseSize * 8 + geo.caseSize / 2,
@@ -70,8 +74,12 @@ public class GameBoard_State {
           geo.caseSize,
           () -> {
             if (modele != null) {
-              modele.redo();
-              modele.clear_lastTurn();;
+              if(gameBoard.getGameFile().p1AICode >= 0 || gameBoard.getGameFile().p2AICode >= 0) {
+                modele.redoAgainstAI(modele.getActivePlayer());
+              } else {
+                modele.redo();
+              }
+              modele.clear_lastTurn();
             }
           }));
 
