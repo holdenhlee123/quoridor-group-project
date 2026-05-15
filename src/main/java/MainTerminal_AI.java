@@ -1,5 +1,5 @@
 import AI.*;
-import Controller.Controller_AI;
+import Controller.AIMaker;
 import Modele.*;
 import Structures.*;
 import java.util.*;
@@ -11,7 +11,7 @@ public class MainTerminal_AI {
     int[][] murs = modele.getWalls();
     Scanner s = new Scanner(System.in);
     boolean AI_turn = false;
-    AI ai = Controller_AI.MakeAI(2, 3);
+    AI ai = AIMaker.MakeAI(2, 3);
     while (true) {
       for (int i = 0; i < modele.getDimension(); i++) {
         // row of squares

@@ -222,8 +222,8 @@ public class Game extends JComponent {
 
   public void setGame(Gamefile game) {
     this.gameFile = game;
-    this.player_AI1 = game.p1AICode >= 0 ? Controller_AI.MakeAI(1, game.p1AICode) : null;
-    this.player_AI2 = game.p2AICode >= 0 ? Controller_AI.MakeAI(2, game.p2AICode) : null ;
+    this.player_AI1 = game.p1AICode >= 0 ? AIMaker.MakeAI(1, game.p1AICode) : null;
+    this.player_AI2 = game.p2AICode >= 0 ? AIMaker.MakeAI(2, game.p2AICode) : null ;
   }
 
   public Gamefile getGameFile() {

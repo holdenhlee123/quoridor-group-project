@@ -3,7 +3,7 @@ package Controller;
 import AI.*;
 
 
-public class Controller_AI{
+public class AIMaker{
 
   public static AI MakeAI(int whoIAm, int difficulty) {
     AI ai;
