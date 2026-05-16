@@ -23,12 +23,12 @@ public class Controller_AI{
 				ai = new AIRandom();
 				break;
 			case 1:
-				System.err.println("I'm AI " + whoIAm + " and i use NEGAMAX algo");
-				ai = new AINegamax();
+				System.err.println("I'm AI " + whoIAm + " and i use NAIVE WALKER algo");
+				ai = new AINaiveWalker();
 				break;
 			case 2:
-				System.err.println("I'm AI " + whoIAm + " and i use NAIVE WALKER");
-				ai = new AINaiveWalker();
+				System.err.println("I'm AI " + whoIAm + " and i am DAVIN");
+				ai = new AI_Davin();
 				break;
 			case 3:
 				System.out.println("testAI_001");
