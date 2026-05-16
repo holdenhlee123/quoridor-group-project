@@ -12,7 +12,7 @@ public class Gamefile implements Serializable {
   private static final long serialVersionUID = 6969;
 
   public Gamefile(String p1Name, String p2Name, int p1code, int p2code, boolean p1GoesFirst) {
-    this.modele = new QuoridorModele();
+    this.modele = new QuoridorModele(p1code != -1, p2code != -1);
     this.player1Name = p1Name;
     this.player2Name = p2Name;
     this.p1AICode = p1code;
