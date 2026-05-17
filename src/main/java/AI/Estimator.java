@@ -52,15 +52,8 @@ public class Estimator{
 		
 		goalLine = (player == 1 ? 0 : dim-1);
 		
-		int pl;
-		int pc;
-		if(player == 1) {
-			pl = state.getLineP1();
-			pc = state.getColumnP1();
-		} else {
-			pl = state.getLineP2();
-			pc = state.getColumnP2();
-		}
+		int pl = (player == 1 ? state.getLineP1() : state.getLineP2());
+		int pc = (player == 1 ? state.getColumnP1() : state.getColumnP2());
 		A[pl][pc] = 0;
 		pq.add(new PriorityPosition(pl, pc, 0, 0));
 		while (!pq.isEmpty()) {
@@ -81,13 +74,30 @@ public class Estimator{
 		}
 		return Integer.MAX_VALUE; //pas de chemin trouvé
 	}
+	
+	public static int distToLine(QuoridorModele state, int player) {
+		int dim = state.getDimension();
 
+		int goalLine = (player == 1 ? 0 : dim-1);
+		int pl = (player == 1 ? state.getLineP1() : state.getLineP2());
+		return Math.abs(goalLine - pl);
+	}
+	
 	public static int estimate(QuoridorModele state, int player) {
-//		int player = state.getActivePlayer();
-		//TODO en théorie le joueur actuel est stocké dans le modèle, alors on peut faire comme ligne precedent ?
 		// Un haut estimation indique que l'état 'state' est mieux pour le joueur 'player'
 		int otherPlayer = ((player == 1) ? 2 : 1);
 		return AStar(state, otherPlayer) - AStar(state, player);
+	}
+
+	public static int estimateTiebreaker(QuoridorModele state, int player) {
+		// Un haut estimation indique que l'état 'state' est mieux pour le joueur 'player'
+		int otherPlayer = ((player == 1) ? 2 : 1);
+		int aStarDiff = AStar(state, otherPlayer) - AStar(state, player);
+		//ajoute de 'tiebreaker' pour prioritiser le minimisation de distance du but
+		int distDiff = distToLine(state, otherPlayer) - distToLine(state, player);
+		int dim = state.getDimension();
+		return (aStarDiff * dim) + distDiff;
+		// ça marche car dim est le valeur la plus haut possible pour distDiff
 	}
 
 	public static int estimateDijkstra(QuoridorModele state, int player) {

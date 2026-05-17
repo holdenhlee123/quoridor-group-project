@@ -41,4 +41,6 @@ public class AITest {
 	public void testUniqueStateCode() {
 		//test to be written
 	}
+	
+	//Test if cloning takes a ton of time vs just moving back and forth on the same state
 }

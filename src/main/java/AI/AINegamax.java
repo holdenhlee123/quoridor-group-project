@@ -30,7 +30,6 @@ public class AINegamax extends AI{
 
 	@Override
 	public Turn getTurn() {	
-		System.out.println("i'm " + playerNum);
 		// Vérification que c'est à l'IA à jouer
 		if(currentState.getActivePlayer() != playerNum) {
 			System.err.println("It is not the AI's turn!");
@@ -47,7 +46,7 @@ public class AINegamax extends AI{
 			return null;
 		}
 	}
-
+	
 	private Turn maxTurn(QuoridorModele state, int player, int depth) {
 		// A partir de l'état 'state',
 		// renvoyer un coup parmi les CHOICES meilleurs coups pour le joueur 'player'
@@ -59,14 +58,16 @@ public class AINegamax extends AI{
 
 		LinkedList<EvaluatedTurn> allOptions = new LinkedList<>();
 
-		//TODO add a massive try/catch for cloning to this whole situation
 		try {
 			for(Turn t : state.getValidTurns()) {
 				QuoridorModele newState;
 				newState = (QuoridorModele) state.clone();
-				// TODO Auto-generated catch block
 				newState.playTurn(t);
 				int value = -maxScoreAvg(newState, otherPlayer, depth - 1);
+				
+				//TODO DELETE
+//				System.out.println("for the turn " + t + "The score is " + value + " for player " + player);
+				
 				// Basé sur le principe de 'somme nulle' on utilise la negation
 				allOptions.add(new EvaluatedTurn(t, value));
 			}
@@ -77,13 +78,31 @@ public class AINegamax extends AI{
 		Collections.reverse(allOptions);
 		// Trié dans l'ordre décroissant
 
-		int nbChoices = Math.min(CHOICES, allOptions.size());
-		Turn[] bestChoices = new Turn[nbChoices];
-		for(int i = 0; i < nbChoices; i++) {
-			// Les meilleurs 'nbChoices' options, car allOptions est décroissant
-			bestChoices[i] = allOptions.remove().turn();
+		int maxChoices = Math.min(CHOICES, allOptions.size());
+		Turn[] bestChoices = new Turn[maxChoices];
+		
+		int bestScore = allOptions.peek().value(); //meilleur score trouvé
+		
+		int nbChoices = 0;
+		for(int i = 0; i < maxChoices; i++) {
+			EvaluatedTurn valuedOption = allOptions.remove();
+			// On ajoute l'option seulement si sa valeur est égal à le meilleur valeur
+			if(valuedOption.value() == bestScore) {
+				bestChoices[i] = valuedOption.turn();
+				//TODO DELETE
+//				System.out.println("[" +player + "] : " + valuedOption);
+				nbChoices++;
+			} else {
+				//TODO DELETE
+//				System.out.println("[" +player + " NEXT BEST] : " + valuedOption);
+				break;
+			}
 		}
 		Turn answer = bestChoices[rand.nextInt(nbChoices)];
+		
+		//TODO DELETE
+//		System.out.println(player + " chooses " + answer);
+		
 		return answer;
 	}
 
@@ -110,7 +129,7 @@ public class AINegamax extends AI{
 //			if(memo.containsKey(code)) {
 //				return memo.get(code);
 //			} else {
-				int val = Estimator.estimate(state, player);	
+				int val = Estimator.estimateTiebreaker(state, player);					
 //				memo.put(code, val);
 				return val;
 //			}
