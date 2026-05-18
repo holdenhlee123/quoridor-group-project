@@ -153,7 +153,6 @@ public class EstimatorTest {
 		int a = Estimator.AStar(state, 1); //this one's fine
 		assertTrue(a != Integer.MAX_VALUE);
 		int b = Estimator.AStar(state, 2);
-		System.out.println("welp shit");
 		assertTrue(b != Integer.MAX_VALUE);
 	}
 	

@@ -59,6 +59,7 @@ public class Estimator{
 		while (!pq.isEmpty()) {
 			
 			//TODO DELETE
+			/*
 			for(int l = 0; l < dim; l++){
 				for(int c = 0; c < dim; c++){
 					System.out.printf("%11d", A[l][c]);
@@ -66,6 +67,7 @@ public class Estimator{
 				System.out.println();
 			}
 			System.out.println();
+			*/
 			
 			PriorityPosition current = pq.poll();
 			List<Move> m = state.getValidMovesHypothetical(current.l, current.c, player);
