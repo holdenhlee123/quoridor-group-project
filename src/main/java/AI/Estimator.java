@@ -8,6 +8,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.PriorityQueue;
 
+import Modele.QuoridorModele;
+import Structures.Move;
+import Structures.PriorityPosition;
+
 public class Estimator{
 
 	protected static int[][] Dijkstra(QuoridorModele state, int player) {
@@ -194,12 +198,13 @@ public class Estimator{
 		// ça marche car dim est le valeur la plus haut possible pour distDiff
 	}
 
-	public static int estimateDijkstra(QuoridorModele state, int player) {
+	public static int estimateM(QuoridorModele state, int player) {
 		int[][] d = Dijkstra(state, player);
 		if(player == 1){
 			return d[state.getLineP1()][state.getColumnP1()];
 		}else{
 			return d[state.getLineP2()][state.getColumnP2()];
 		}
+		// return AStar(state, player);
 	}
 }

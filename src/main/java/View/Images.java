@@ -11,7 +11,7 @@ import Global.OurConfiguration;
 public final class Images {
     //public final static Image backgroundCredits = loadImage("background_Credits",true);
     //public final static Image backgroundSpace = loadImage("Backgroud_Menu",true);
-    public final static Image backgroundMainMenu = loadImage("backgroundMainMenu",true);
+    public final static Image backgroundMainMenu = loadImageMainMenu("backgroundMainMenu");
     //public final static Image backgroundParametre = loadImage("Background_Parametre",true);
 
     public static Image BluePawn = loadImagePawn("BluePawn");
@@ -37,15 +37,11 @@ public final class Images {
     private static Image loadImageBoardWithoutPreview(String name) {
         return loadImage( TypeSkin.getRepoWithType(TypeSkin.BOARD_WITHOUT_PREVIEW) + OurConfiguration.instance().getProperty("skinBoardWithoutPreview") + "/" +name);
     }
-
-    public static Image loadImage(String path) {
-        return loadImage(path, false);
+    private static Image loadImageMainMenu(String name) {
+        return loadImage( TypeSkin.getRepoWithType(TypeSkin.MAIN_MENU) + OurConfiguration.instance().getProperty("mainMenu") + "/" + name);
     }
 
-    private static Image loadImage(String path, boolean isStatic) {
-        if (isStatic){
-            path = "General/" + path;
-        }
+    private static Image loadImage(String path) {
         InputStream in = OurConfiguration.open("Images/" + path + ".png");
         try {
             return ImageIO.read(in);
