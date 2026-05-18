@@ -16,6 +16,7 @@ public class QuoridorModele implements Cloneable, Serializable {
   private Stack<Turn> redoStack = new Stack<>();
   private boolean forbiddenWallsP1[][];
   private boolean forbiddenWallsP2[][];
+  private boolean p1IsAI = false, p2isAI = false;
 
   private Turn lastTurn=null;
 
@@ -69,16 +70,29 @@ static {
     }
 }
 
-  public QuoridorModele(int dim, int nbMurs) {
-    this.dim = dim;
-    tableMur = new int[dim * 2 - 1][dim];
-    nbMursJ1 = nbMurs;
-    nbMursJ2 = nbMurs;
-    lJ1 = dim - 1;
-    cJ1 = dim / 2;
+  public QuoridorModele(boolean isP1AI, boolean isP2AI) {
+    tableMur = new int[17][9];
+    nbMursJ1 = 10;
+    nbMursJ2 = 10;
+    dim = 9;
+    lJ1 = 8;
+    cJ1 = 4;
     lJ2 = 0;
-    cJ2 = dim / 2;
+    cJ2 = 4;
+    forbiddenWallsP1 = new boolean[17][9];
+    forbiddenWallsP2 = new boolean[17][9];
+    p1IsAI = isP1AI;
+    p2isAI = isP2AI;
+    Random r = new Random();
+    this.isJoueur1 = r.nextBoolean();
+
+    for (int i = 1; i < 17; i = i + 2) {
+      forbiddenWallsP1[i][4] = true;
+      forbiddenWallsP2[i][4] = true;
+    }
+
   }
+
 
   public void setWhoseTurn(int WhoseTurnIsIt) {
     if (WhoseTurnIsIt == 1) {
@@ -571,14 +585,14 @@ static {
   }
 
   public boolean canUndo() {
-    return (!undoStack.isEmpty());
+    return !(undoStack.isEmpty() || (isJoueur1 && p1IsAI) || (!isJoueur1 && p2isAI));
   }
 
   public boolean canRedo() {
-    return (!redoStack.isEmpty());
+    return !(redoStack.isEmpty() || (isJoueur1 && p1IsAI) || (!isJoueur1 && p2isAI));
   }
 
-  public void undo() {
+  public void undoSingular() {
     if (undoStack.isEmpty())
       return;
 
@@ -618,11 +632,13 @@ static {
         cJ1 = colonne;
       }
     }
+    updateForbiddenWalls(true, lJ1, cJ1);
+    updateForbiddenWalls(false, lJ2, cJ2);
     isJoueur1 = !isJoueur1;
 
   }
 
-  public void redo() {
+  public void redoSingular() {
     if (redoStack.isEmpty())
       return;
     Turn T = redoStack.pop();
@@ -634,28 +650,23 @@ static {
   }
 
   // In Human-vs-AI, undo two times
-  public void undoAgainstAI(int joueurNum) {
-    if (joueurNum != 1 && joueurNum != 2)
-      return;
-
-    if (undoStack.size() < 2)
-      return;
-
-    undo();
-    undo();
+  public void undo() {
+    if ((isJoueur1 && p2isAI) || (!isJoueur1 && p1IsAI)) {
+      undoSingular();
+      undoSingular();
+    } else
+      undoSingular();
   }
 
   // In Human-vs-AI, redo two times
-  public void redoAgainstAI(int joueurNum) {
-    if (joueurNum != 1 && joueurNum != 2)
-      return;
-
-    if (redoStack.size() < 2)
-      return;
-
-    redo();
-    redo();
+  public void redo() {
+    if ((isJoueur1 && p2isAI) || (!isJoueur1 && p1IsAI)) {
+      redoSingular();
+      redoSingular();
+    } else
+      redoSingular();
   }
+
 
   public void clear_lastTurn(){
     lastTurn=null;
