@@ -16,32 +16,32 @@ public class AI_Davin extends AI{
 	private int negamax(QuoridorModele state, int depth, int alpha, int beta, int color) {
 		int winner = state.getWinningPlayer();
 		if (winner == playerNum) {
-			return -color * (WIN_SCORE);
+			return color * WIN_SCORE;
 		}
 		if (winner == 3 - playerNum) {
-			return color * (WIN_SCORE);
+			return -color * WIN_SCORE;
 		}
 
 		int h_state = state.hash_state();
 		if (depth == 0) {
 			if (hmap.containsKey(h_state)) {
-				return hmap.get(h_state);
+				return color * hmap.get(h_state);
 			}
 			int score = score(state);
 			hmap.put(h_state, score);
-			return score;
+			return color * score;
     	}
 
-		List<Turn> validTurns = state.get_AroundValidTurns();
+		List<Turn> validTurns = state.getValidTurns();
 		if (validTurns.isEmpty()) {
-			return score(state);
+			return color * score(state);
 		}
 
 		int bestScore = Integer.MIN_VALUE;
 		for (Turn turn : validTurns) {
 			state.playTurn(turn);
 			int eval = -negamax(state, depth - 1, -beta, -alpha, -color);
-			state.undo();
+			state.undoSingular();
 
 			bestScore = Math.max(bestScore, eval);
 			alpha = Math.max(alpha, eval);
@@ -52,20 +52,48 @@ public class AI_Davin extends AI{
 		return bestScore;
 	}
 
+	// private int score(QuoridorModele state){
+	// 	// int position_score = Estimator.estimateTiebreaker(state, playerNum);
+	// 	int myDistance = Estimator.estimateM(state, playerNum);
+	// 	int opponentDistance = Estimator.estimateM(state, 3-playerNum);
+	// 	int my_nbWall = 1 == playerNum ? state.getWallNbP1() : state.getWallNbP2();
+	// 	int opp_nbWall = 1 == playerNum ? state.getWallNbP2() : state.getWallNbP1();
+	// 	// return 15 * (position_score) + 4 * (my_nbWall - opp_nbWall);
+	// 	return 	5 * (opponentDistance - myDistance) + 1 * (my_nbWall - opp_nbWall)
+	// 		 	- (20 * myDistance);
+	// }
+
 	private int score(QuoridorModele state){
-		int myDistance = Estimator.estimateTiebreaker(state, playerNum);
-		int opponentDistance = Estimator.estimateTiebreaker(state, 3-playerNum);
-		int my_nbWall = state.getActivePlayer() == playerNum ? state.getWallNbP1() : state.getWallNbP2();
-		int opp_nbWall = state.getActivePlayer() == playerNum ? state.getWallNbP2() : state.getWallNbP1();
-		return 10 * (opponentDistance - myDistance) + 3 * (my_nbWall - opp_nbWall);
+		int myDistance = Estimator.estimateM(state, playerNum);
+		int opponentDistance = Estimator.estimateM(state, 3 - playerNum);
+
+		int myWalls = playerNum == 1 ? state.getWallNbP1() : state.getWallNbP2();
+		int oppWalls = playerNum == 1 ? state.getWallNbP2() : state.getWallNbP1();
+
+		int score = 0;
+
+		score += 20 * opponentDistance;
+		score -= 25 * myDistance;
+
+		score += 3 * (myWalls - oppWalls);
+
+		if (myDistance == 1) {
+			score += 10000;
+		}
+		if (opponentDistance == 1) {
+			score -= 10000;
+		}
+
+		return score;
 	}
+
 
 	@Override
 	public Turn getTurn() {
 		if (currentState == null || currentState.getActivePlayer() != playerNum) {
 			return null;
 		}
-		List<Turn> validTurns = currentState.get_AroundValidTurns();
+		List<Turn> validTurns = currentState.getValidTurns();
 
 		List<Turn> bestTurns = new ArrayList<>();
 		int bestScore = Integer.MIN_VALUE;
@@ -74,8 +102,8 @@ public class AI_Davin extends AI{
 
 		for (Turn turn : validTurns) {
 			currentState.playTurn(turn);
-			int eval = -negamax(currentState, MAX_DEPTH - 1, -beta, -alpha, 1);
-			currentState.undo();
+			int eval = -negamax(currentState, MAX_DEPTH - 1, -beta, -alpha, -1);
+			currentState.undoSingular();
 
 			if (eval >= bestScore) {
 				if(eval == bestScore){
@@ -87,9 +115,11 @@ public class AI_Davin extends AI{
 				}
 			}
 		}
-
+		for(int i=0 ; i < bestTurns.size() ; i++){
+			System.out.println("Player " + playerNum+  " Best turn: " + bestTurns.get(i) + " " + " Score: " + bestScore);
+		}
 		int index = rand.nextInt(bestTurns.size());
-		System.out.println("Player " + playerNum+  " Best turn: " + bestTurns.get(index) + " " + " Score: " + bestScore);
+		// System.out.println("Player " + playerNum+  " Best turn: " + bestTurns.get(index) + " " + " Score: " + bestScore);
 		return bestTurns.get(index);
 	}
 }
