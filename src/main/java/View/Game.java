@@ -35,10 +35,8 @@ public class Game extends JComponent {
   private Timer timerGlow;
   private float glowingState = (float) Math.PI;
 
-  private AI player_AI1;
-  private AI player_AI2;
-  private boolean is_AITurn=false;
-
+  private Controller_AI controller_AI;
+  private boolean aiTurn=false;
 
   public Game(JFrame parentFrame) {
     this.parentFrame = parentFrame;
@@ -260,49 +258,31 @@ public class Game extends JComponent {
     g2d.fillRect(x - width, y - height, width * 4, height * 4);
   }
 
-  private AI getCurrentAI() {
-    if (gameFile == null || gameFile.modele == null) {
-      return null;
-    }
-    return gameFile.modele.getActivePlayer() == 1 ? player_AI1 : player_AI2;
-  }
-
   public boolean isCurrentPlayerAI() {
-    return getCurrentAI() != null;
+    return controller_AI != null && controller_AI.isCurrentPlayerAI(gameFile.modele);
   }
 
   public void playAITurnIfNeeded() {
-    if (currentState != State.BOARDGAME || is_AITurn || gameFile.modele.getWinningPlayer() != 0) {
+    if(controller_AI == null){
       return;
     }
+    aiTurn = true;
 
-    AI ai = getCurrentAI();
-    if (ai == null) {
-      return;
-    }
+    Timer timer = new Timer(500, e -> {
+      ((Timer) e.getSource()).stop();
 
-    is_AITurn = true;
+      controller_AI.playAITurnIfNeeded(gameFile.modele);
+      aiTurn=false;
 
-    Timer aiTimer = new Timer(500, ev -> {
-      ((Timer) ev.getSource()).stop();
-
-      ai.loadState(gameFile.modele);
-      Turn turn = ai.getTurn();
-
-      if (turn != null && gameFile.modele.validTurn(turn)) {
-        gameFile.modele.playTurn(turn);
-      } else {
-        System.out.println("WEIRD MOVE !");
-      }
-
-      is_AITurn = false;
-      repaint();
-      playAITurnIfNeeded(); // useful for AI vs AI
+      playAITurnIfNeeded();
     });
 
-    aiTimer.setRepeats(false);
-    aiTimer.start();
+    timer.setRepeats(false);
+    timer.start();
   }
 
+  public Gamefile get_gamefile(){
+    return gameFile;
+  }
 
 }
