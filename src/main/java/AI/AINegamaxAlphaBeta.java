@@ -42,8 +42,12 @@ public class AINegamaxAlphaBeta extends AI{
 		// Vérification de la validité du coup
 		if(currentState.validTurn(t)) return t;
 		else {
-			System.err.println("Invalid move attempted!");
-			return null;
+			// Si pas valide (rare mais possible due à deuxième tente de AStar),
+			// on renvoie un Move aléatoire.
+			List<Move> options = currentState.getValidMoves();
+			int size = options.size();
+			int index = rand.nextInt(size);
+			return options.get(index);
 		}
 	}
 	
