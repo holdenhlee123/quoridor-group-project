@@ -18,6 +18,7 @@ public class OurConfiguration {
         "new_game=true\n" +
         "mode_vue=graphique\n" +
         "preview=true\n"+
+        "mainMenu=Default\n"+
         "skinPawn=Default\n"+
         "skinWall=Default\n"+
         "skinTable=Default\n"+
@@ -53,7 +54,7 @@ public class OurConfiguration {
     }
 
     public String getProperty(String propertyName) {
-        return properties.getProperty(propertyName, ""); 
+        return properties.getProperty(propertyName, "");
     }
 
     public static InputStream open(String fileName){

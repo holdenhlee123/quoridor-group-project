@@ -5,7 +5,8 @@ public enum TypeSkin {
     WALL,
     BOARD_PREVIEW,
     BOARD_WITHOUT_PREVIEW,
-    BACKGROUND;
+    BACKGROUND,
+    MAIN_MENU;
 
     public static String getRepoWithType(TypeSkin type){
         String result = "";
@@ -20,6 +21,9 @@ public enum TypeSkin {
             case BOARD_WITHOUT_PREVIEW:
             case BACKGROUND:
                 result = "Board";
+                break;
+            case MAIN_MENU:
+                result = "Background";
                 break;
         }
 
