@@ -10,10 +10,6 @@ import Modele.QuoridorModele;
 import Structures.*;
 
 public class AINegamaxAlphaBeta extends AI{
-
-	public int count = 0;
-	public int count2 = 0;	
-	
 	private final int MAXDEPTH = 2;
 	// Profondeur maximal pour la recursion
 	private final int CHOICES = 2;
@@ -21,7 +17,7 @@ public class AINegamaxAlphaBeta extends AI{
 	private final int AVERAGED = 1;
 	// MaxScore rend le moyen des AVERAGED scores les plus hauts (chaque iteration)
 
-	HashMap<String, Integer> memo;
+	HashMap<Integer, Integer> memo = new HashMap<>();
 	// Associe le code (unique) d'un état à le meilleur évaluation trouvé à partir de cet état
 
 	Random rand = new Random();
@@ -62,16 +58,16 @@ public class AINegamaxAlphaBeta extends AI{
 
 		LinkedList<EvaluatedTurn> allOptions = new LinkedList<>();
 
+		int lowerBound = Integer.MIN_VALUE;
+		int upperBound = Integer.MAX_VALUE;
+		
 		try {
 			for(Turn t : state.getValidTurns()) {
 				QuoridorModele newState;
 				newState = (QuoridorModele) state.clone();
 				newState.playTurn(t);
-				int value = -maxScoreAvg(newState, otherPlayer, depth - 1);
-				
-				//TODO DELETE
-//				System.out.println("for the turn " + t + "The score is " + value + " for player " + player);
-				
+				int value = -maxScoreAvg(newState, otherPlayer, -upperBound, -lowerBound, depth);
+																						  //consider deleting this - 1
 				// Basé sur le principe de 'somme nulle' on utilise la negation
 				allOptions.add(new EvaluatedTurn(t, value));
 			}
@@ -93,26 +89,17 @@ public class AINegamaxAlphaBeta extends AI{
 			// On ajoute l'option seulement si sa valeur est égal à le meilleur valeur
 			if(valuedOption.value() == bestScore) {
 				bestChoices[i] = valuedOption.turn();
-				//TODO DELETE
-//				System.out.println("[" +player + "] : " + valuedOption);
 				nbChoices++;
 			} else {
-				//TODO DELETE
-//				System.out.println("[" +player + " NEXT BEST] : " + valuedOption);
 				break;
 			}
 		}
 		Turn answer = bestChoices[rand.nextInt(nbChoices)];
 		
-		//TODO DELETE
-		System.out.println(player + " chooses " + answer);
-		
 		return answer;
 	}
 
-	private int maxScoreAvg(QuoridorModele state, int player, int depth) {
-		count++;
-		
+	private int maxScoreAvg(QuoridorModele state, int player, int lowerBound, int upperBound, int depth) {
 		// A partir de l'état 'state',
 		// renvoyer la meilleure valeur possible pour 'player' (le joueur dont c'est le tour)
 		// après 'depth' coups 
@@ -120,7 +107,9 @@ public class AINegamaxAlphaBeta extends AI{
 		
 		int otherPlayer = ((player == 1) ? 2 : 1);
 
-//		String code = getStateCode(state);
+//		int code = state.hash_state();
+		//TODO Test if memoisation is really any faster
+		//TODO Same for alpha beta (although, surely)
 
 		int winner = state.getWinningPlayer();
 		if(winner == player) {
@@ -139,18 +128,32 @@ public class AINegamaxAlphaBeta extends AI{
 //			}
 		} else {
 			LinkedList<Integer> values = new LinkedList<>();
-			count2++;
 			try {
+				int bestSoFar = Integer.MIN_VALUE;
+				
 				for(Turn t : state.getValidTurns()) {
 					QuoridorModele newState = (QuoridorModele) state.clone();
 					newState.playTurn(t);
-					int value = -maxScoreAvg(newState, otherPlayer, depth - 1);
+					int value = -maxScoreAvg(newState, otherPlayer, -upperBound, -lowerBound, depth - 1);
 					// Basé sur le principe de 'somme nulle' on utilise la negation
 					values.add(value);
+					
+					//alpha-beta
+					bestSoFar = Math.max(bestSoFar, value); 
+					lowerBound = Math.max(lowerBound, bestSoFar); 
+						//cet position est preuvé mieux
+					if(lowerBound >= upperBound) 
+						//l'adversaire (selon ce profondeur) ne lasserai cet joueur ici, il y a un meilleur option pour l'adversaire
+						break;
 				}
 			} catch (CloneNotSupportedException e) {
 				e.printStackTrace();
 			}
+			
+			//renvoyer le moyen des AVERAGED meilleurs coups.
+			//NOTE: car c'est forcement <= a le max possible
+			//cet valeur vas peut-être décroisse le 'pruning' (moins efficace)
+			
 			Collections.sort(values);
 			Collections.reverse(values);
 			// Trié dans l'ordre décroissant
@@ -168,36 +171,5 @@ public class AINegamaxAlphaBeta extends AI{
 //			memo.put(code, answer);
 			return answer;
 		}
-	}
-
-	public String getStateCode(QuoridorModele state) {
-		// (ce fonction suppose que il y a deux joueurs,
-		// que chaque joueur commence avec 10 murs,
-		// et que le position d'un joueur peut être stocké (x, x)
-		// et d'un mur (x, xx)
-		
-		String code = "";
-		// Joueur dont c'est le tour
-		code += state.getActivePlayer();
-		// Position des joueurs
-		code += String.valueOf(state.getLineP1()) + String.valueOf(state.getColumnP1());
-		code += String.valueOf(state.getLineP2()) + String.valueOf(state.getColumnP2());
-		// Nombre des murs restant pour chaque joueur
-		code += String.format("%02d", state.getWallNbP1());
-		code += String.format("%02d", state.getWallNbP2());
-		// Position des murs
-		int[][] walls = state.getWalls();
-		String wallsCode = "";
-		for(int i = 0; i < walls.length; i++) {
-			for(int j = 0; j < walls[0].length; j++) {
-				//plus efficace si on ignore quel joueur a placé le mur (moins calculs redondants)
-				if(walls[i][j] != 0) {
-					code += String.valueOf(i) + String.format("%02d", j);
-				}
-			}
-		}
-		//(don't need to left justify because no info after wall positions)
-
-		return code;
 	}
 }

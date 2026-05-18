@@ -27,13 +27,10 @@ public class AITest {
 	
 	@Test
 	public void testNegamaxFirstTurnValid() {
-		AINegamax ai = new AINegamax();
+		AINegamaxAlphaBeta ai = new AINegamaxAlphaBeta();
 		ai.loadState(modele);
 		ai.setNumPlayer(1);
 		Turn t = ai.getTurn();
-		System.out.println(t);
-		System.out.println(ai.count);
-		System.out.println(ai.count2);
 		assertTrue(modele.validTurn(t));
 	}
 

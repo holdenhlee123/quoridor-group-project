@@ -1,5 +1,6 @@
 package AI;
 
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -68,10 +69,7 @@ public class AINegamax extends AI{
 				newState = (QuoridorModele) state.clone();
 				newState.playTurn(t);
 				int value = -maxScoreAvg(newState, otherPlayer, depth - 1);
-				
-				//TODO DELETE
-//				System.out.println("for the turn " + t + "The score is " + value + " for player " + player);
-				
+								
 				// Basé sur le principe de 'somme nulle' on utilise la negation
 				allOptions.add(new EvaluatedTurn(t, value));
 			}
@@ -93,19 +91,12 @@ public class AINegamax extends AI{
 			// On ajoute l'option seulement si sa valeur est égal à le meilleur valeur
 			if(valuedOption.value() == bestScore) {
 				bestChoices[i] = valuedOption.turn();
-				//TODO DELETE
-//				System.out.println("[" +player + "] : " + valuedOption);
 				nbChoices++;
 			} else {
-				//TODO DELETE
-//				System.out.println("[" +player + " NEXT BEST] : " + valuedOption);
 				break;
 			}
 		}
 		Turn answer = bestChoices[rand.nextInt(nbChoices)];
-		
-		//TODO DELETE
-		System.out.println(player + " chooses " + answer);
 		
 		return answer;
 	}
