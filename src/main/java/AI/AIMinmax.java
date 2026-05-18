@@ -1,11 +1,15 @@
 package AI;
 
-import Modele.QuoridorModele;
-import Structures.*;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
-public abstract class AI_Mengxin extends AI{
+import Modele.QuoridorModele;
+import Structures.Turn;
+
+public abstract class AIMinmax extends AI{
 	int MAX_DEPTH = 2; // profondeur maximale de recherche
+	int forgetDepth = 1;
 
 	protected int minmax(QuoridorModele state, int depth, int abScore, boolean adversary) {
 		if (depth == 0) {
@@ -16,6 +20,9 @@ public abstract class AI_Mengxin extends AI{
 		if(adversary) {
 			int score = Integer.MIN_VALUE;
 			for (Turn turn : validTurns) {
+				/*if(turn.isWallPlacement()&&forget(depth)) {
+					continue;
+				}*/
 				state.playTurn(turn);
 				score = Math.max(score, minmax(state, depth-1, score, false));
 				state.undo();
@@ -44,28 +51,35 @@ public abstract class AI_Mengxin extends AI{
 	}
 
 	protected int score(QuoridorModele state) {
-		return Estimator.estimateDijkstra(state, playerNum)-Estimator.estimateDijkstra(state, 3-playerNum);
+		return Estimator.estimateM(state, playerNum)-Estimator.estimateM(state, 3-playerNum);
 	}
 
 	protected void setDepth(int depth) {
 		this.MAX_DEPTH = depth;
 	}
 
+	protected boolean forget(int depth){
+		return (new Random().nextInt()%depth > (forgetDepth));
+	}
+
 	@Override
 	public Turn getTurn() {
 		List<Turn> validTurns = currentState.getValidTurns();
-		Turn bestTurn = null;
+		List<Turn> bestTurns = new ArrayList<>();
 		int bestScore = Integer.MAX_VALUE;// le score est le nombre de coups pour gagner, on veut le minimiser
 		for (Turn turn : validTurns) {
 			currentState.playTurn(turn);
 			int temp = minmax(currentState, MAX_DEPTH, bestScore, true);
-			if(temp < bestScore) {
+			if(temp == bestScore) {
+				bestTurns.add(turn);
+			}else if(temp < bestScore) {
 				bestScore = temp;
-				bestTurn = turn;
+				bestTurns.clear();
+				bestTurns.add(turn);
 			}
-			System.out.println("Turn: " + turn.getLine() + " " + turn.getColumn() + " Score: " + temp);
+			//System.out.println("Turn: " + turn.getLine() + " " + turn.getColumn() + " Score: " + temp);
 			currentState.undo();
 		}
-		return bestTurn;
+		return bestTurns.get(new Random().nextInt(bestTurns.size()));
 	}
 }
