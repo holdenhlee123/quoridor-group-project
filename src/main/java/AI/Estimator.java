@@ -57,7 +57,18 @@ public class Estimator{
 		A[pl][pc] = 0;
 		pq.add(new PriorityPosition(pl, pc, 0, 0));
 		while (!pq.isEmpty()) {
+			
+			//TODO DELETE
+			for(int l = 0; l < dim; l++){
+				for(int c = 0; c < dim; c++){
+					System.out.printf("%11d", A[l][c]);
+				}
+				System.out.println();
+			}
+			System.out.println();
+			
 			PriorityPosition current = pq.poll();
+			List<Move> m = state.getValidMovesHypothetical(current.l, current.c, player);
 			for (Move move : state.getValidMovesHypothetical(current.l, current.c, player)) {
 				int newDist = current.distance + 1;
 				int heuristic = Math.abs(goalLine - move.getLine());

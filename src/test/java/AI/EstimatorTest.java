@@ -150,9 +150,10 @@ public class EstimatorTest {
 		state.playTurn(new Move(1, 4)); //p2
 		//the above pattern of 4 moves was repeated indefinitely, neither found a path
 		printBoardState(state);
-		int a = Estimator.AStar(state, 1);
+		int a = Estimator.AStar(state, 1); //this one's fine
 		assertTrue(a != Integer.MAX_VALUE);
 		int b = Estimator.AStar(state, 2);
+		System.out.println("welp shit");
 		assertTrue(b != Integer.MAX_VALUE);
 	}
 	
