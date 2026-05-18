@@ -680,8 +680,8 @@ static {
 
     for (int i = 0; i < dim * 2 - 1; i++) {
       for (int j = 0; j < dim; j++) {
-        if((i <= currLigne*2+2 && i >= currLigne*2-2 && j >= currCol-1 && j <= currCol+1) ||
-            (i <= oppLine*2+2 && i >= oppLine*2-2 && j >= oppCol-1 && j <= oppCol+1)){
+        if((i <= currLigne*2+3 && i >= currLigne*2-3 && j >= currCol-1 && j <= currCol+1) ||
+            (i <= oppLine*2+3 && i >= oppLine*2-3 && j >= oppCol-1 && j <= oppCol+1)){
           WallPlacement w = new WallPlacement(i, j);
           if (validTurn(w)){
             validTurns.add(w);
