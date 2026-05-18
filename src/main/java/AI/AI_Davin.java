@@ -53,8 +53,8 @@ public class AI_Davin extends AI{
 	}
 
 	private int score(QuoridorModele state){
-		int myDistance = Estimator.estimateDijkstra(state, playerNum);
-		int opponentDistance = Estimator.estimateDijkstra(state, 3-playerNum);
+		int myDistance = Estimator.estimate(state, playerNum);
+		int opponentDistance = Estimator.estimate(state, 3-playerNum);
 		int my_nbWall = state.getActivePlayer() == playerNum ? state.getWallNbP1() : state.getWallNbP2();
 		int opp_nbWall = state.getActivePlayer() == playerNum ? state.getWallNbP2() : state.getWallNbP1();
 		return 10 * (opponentDistance - myDistance) + 3 * (my_nbWall - opp_nbWall);

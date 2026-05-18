@@ -9,7 +9,7 @@ public class AIMaker{
 	private AI player_AI1;
 	private AI player_AI2;
 
-	public Controller_AI(Gamefile gamefile){
+	public AIMaker(Gamefile gamefile){
 		this.player_AI1 = gamefile.p1AICode >= 0 ? MakeAI(1, gamefile.p1AICode) : null;
 		this.player_AI2 = gamefile.p2AICode >= 0 ? MakeAI(2, gamefile.p2AICode) : null;
 	}
