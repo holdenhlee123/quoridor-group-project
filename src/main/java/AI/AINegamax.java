@@ -42,8 +42,12 @@ public class AINegamax extends AI{
 		// Vérification de la validité du coup
 		if(currentState.validTurn(t)) return t;
 		else {
-			System.err.println("Invalid move attempted!");
-			return null;
+			// Si pas valide (rare mais possible due à deuxième tente de AStar),
+			// on renvoie un Move aléatoire.
+			List<Move> options = currentState.getValidMoves();
+			int size = options.size();
+			int index = rand.nextInt(size);
+			return options.get(index);
 		}
 	}
 	
@@ -101,7 +105,7 @@ public class AINegamax extends AI{
 		Turn answer = bestChoices[rand.nextInt(nbChoices)];
 		
 		//TODO DELETE
-//		System.out.println(player + " chooses " + answer);
+		System.out.println(player + " chooses " + answer);
 		
 		return answer;
 	}
