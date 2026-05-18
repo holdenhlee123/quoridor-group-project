@@ -23,8 +23,8 @@ public class AIMaker{
 				ai = new AIRandom();
 				break;
 			case 1:
-				System.err.println("I'm AI " + whoIAm + " and i use NAIVE WALKER algo");
-				ai = new AINaiveWalker();
+				System.err.println("I'm AI " + whoIAm + " and i use nega algo");
+				ai = new AINegamax();
 				break;
 			case 2:
 				System.err.println("I'm AI " + whoIAm + " and i am DAVIN");

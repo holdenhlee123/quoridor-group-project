@@ -41,19 +41,19 @@ public class Estimator{
 		}
 		return Dijkstra;
 	}
-	
+
 	protected static int AStar(QuoridorModele state, int player) {
 		int dim = state.getDimension();
 		int goalLine;
 		PriorityQueue<PriorityPosition> pq = new PriorityQueue<>();
-		
+
 		int A[][] = new int[dim][dim];
 		for(int l = 0; l < dim; l++){
 			Arrays.fill(A[l], Integer.MAX_VALUE);
 		}
-		
+
 		goalLine = (player == 1 ? 0 : dim-1);
-		
+
 		int pl = (player == 1 ? state.getLineP1() : state.getLineP2());
 		int pc = (player == 1 ? state.getColumnP1() : state.getColumnP2());
 		A[pl][pc] = 0;
@@ -76,7 +76,7 @@ public class Estimator{
 		}
 		return Integer.MAX_VALUE; //pas de chemin trouvé
 	}
-	
+
 	public static int distToLine(QuoridorModele state, int player) {
 		int dim = state.getDimension();
 
@@ -84,7 +84,7 @@ public class Estimator{
 		int pl = (player == 1 ? state.getLineP1() : state.getLineP2());
 		return Math.abs(goalLine - pl);
 	}
-	
+
 	public static int estimate(QuoridorModele state, int player) {
 		// Un haut estimation indique que l'état 'state' est mieux pour le joueur 'player'
 		int otherPlayer = ((player == 1) ? 2 : 1);
@@ -103,12 +103,12 @@ public class Estimator{
 	}
 
 	public static int estimateM(QuoridorModele state, int player) {
-		/*int[][] d = Dijkstra(state, player);
+		int[][] d = Dijkstra(state, player);
 		if(player == 1){
 			return d[state.getLineP1()][state.getColumnP1()];
 		}else{
 			return d[state.getLineP2()][state.getColumnP2()];
-		}*/
-		return AStar(state, player);
+		}
+		// return AStar(state, player);
 	}
 }

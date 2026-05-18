@@ -8,7 +8,7 @@ import Structures.*;
 
 public class AI_Davin extends AI{
 	Random rand = new Random();
-	private static final int MAX_DEPTH = 2;
+	private static final int MAX_DEPTH = 4;
 	private static final int WIN_SCORE = 1_000_000;
 
 	private HashMap<Integer, Integer> hmap = new HashMap<>();
@@ -53,8 +53,8 @@ public class AI_Davin extends AI{
 	}
 
 	private int score(QuoridorModele state){
-		int myDistance = Estimator.estimate(state, playerNum);
-		int opponentDistance = Estimator.estimate(state, 3-playerNum);
+		int myDistance = Estimator.estimateTiebreaker(state, playerNum);
+		int opponentDistance = Estimator.estimateTiebreaker(state, 3-playerNum);
 		int my_nbWall = state.getActivePlayer() == playerNum ? state.getWallNbP1() : state.getWallNbP2();
 		int opp_nbWall = state.getActivePlayer() == playerNum ? state.getWallNbP2() : state.getWallNbP1();
 		return 10 * (opponentDistance - myDistance) + 3 * (my_nbWall - opp_nbWall);
