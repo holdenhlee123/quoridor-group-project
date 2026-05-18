@@ -1,8 +1,18 @@
 package Modele;
 
-import java.util.*;
-import java.io.*;
-import Structures.*;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+import java.util.Random;
+import java.util.Stack;
+
+import Structures.Move;
+import Structures.Turn;
+import Structures.WallPlacement;
 
 public class QuoridorModele implements Cloneable, Serializable {
   private int tableMur[][];
@@ -147,7 +157,7 @@ public class QuoridorModele implements Cloneable, Serializable {
       // JUMP diagonally DOWN RIGHT
 
       if (dL == 1 && dC == 1) {
-        if ((colonneDep + 1 >= dim || tableMur[2 * ligneDep][colonneDep + 1] != 0) && oppRight) {
+        if ((colonneDep + 2 >= dim || tableMur[2 * ligneDep][colonneDep + 1] != 0) && oppRight) {
           return (tableMur[2 * ligneDep + 1][colonneDep + 1] == 0) && (tableMur[2 * ligneDep][colonneDep] == 0);
         } else if ((2 * ligneDep + 3 >= 2 * dim - 1 || tableMur[2 * ligneDep + 3][colonneDep] != 0) && oppDown) {
           return (tableMur[2 * ligneDep + 2][colonneDep] == 0) && (tableMur[2 * ligneDep + 1][colonneDep] == 0);
@@ -175,7 +185,7 @@ public class QuoridorModele implements Cloneable, Serializable {
       // JUMP diagonally UP RIGHT
 
       if (dL == -1 && dC == 1) {
-        if ((colonneDep + 1 >= dim || tableMur[2 * ligneDep][colonneDep + 1] != 0) && oppRight) {
+        if ((colonneDep + 2 >= dim || tableMur[2 * ligneDep][colonneDep + 1] != 0) && oppRight) {
           return tableMur[2 * ligneDep - 1][colonneDep + 1] == 0 && (tableMur[2 * ligneDep][colonneDep] == 0);
         } else if ((2 * ligneDep - 3 < 0 || tableMur[2 * ligneDep - 3][colonneDep] != 0) && oppUp) {
           return tableMur[2 * ligneDep - 2][colonneDep] == 0 && (tableMur[2 * ligneDep - 1][colonneDep] == 0);
