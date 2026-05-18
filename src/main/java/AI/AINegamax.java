@@ -101,7 +101,7 @@ public class AINegamax extends AI{
 		Turn answer = bestChoices[rand.nextInt(nbChoices)];
 		
 		//TODO DELETE
-//		System.out.println(player + " chooses " + answer);
+		System.out.println(player + " chooses " + answer);
 		
 		return answer;
 	}
