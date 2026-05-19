@@ -23,7 +23,9 @@ public class OurConfiguration {
         "skinWall=Default\n"+
         "skinTable=Default\n"+
         "skinBoardPreview=Default\n"+
-        "skinBoardWithoutPreview=Default\n";
+        "skinBoardWithoutPreview=Default\n"+
+        "skinButton=Default\n"+
+        "skinPlayerBoard=Default\n";
 
     private OurConfiguration(Path configPath) throws IOException {
         this.properties = new Properties();
@@ -61,7 +63,7 @@ public class OurConfiguration {
         InputStream result = OurConfiguration.class.getClassLoader().getResourceAsStream(fileName);
         if (result == null) {
             System.err.println("ERREUR : impossible de trouver le fichier : " + fileName);
-            System.exit(2);
+           //System.exit(2);
         }
         return result;
     }
