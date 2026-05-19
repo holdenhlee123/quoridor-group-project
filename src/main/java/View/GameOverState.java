@@ -4,12 +4,10 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
-import java.io.ObjectInputStream.GetField;
 import java.util.ArrayList;
 import java.util.List;
 
 import Global.State;
-import java.awt.Graphics;
 
 public class GameOverState {
   private final List<MyButton> buttons;
@@ -40,7 +38,6 @@ public class GameOverState {
           currentCaseSize * 8,
           currentCaseSize * 2,
           "View Game", fontsize, () -> boardGame.setState(State.BOARDGAME_VIEW)));
-
       buttons.add(new MyButton(positionButtonX,
           lastHeight / 3 + currentCaseSize * 2,
           currentCaseSize * 8,
@@ -68,31 +65,31 @@ public class GameOverState {
     DrawMessageVictory(g2d);
     updateButtonsIfNeeded();
     // TODO DRAW LAST CONFIGURATION OF GAME
+
     for (MyButton button : buttons) {
-      if (button.getString().equals("≡")) {
-        button.draw_circle(g2d);
-      } else {
-        button.draw(g2d);
-      }
+      button.draw(g2d);
     }
   }
 
   private void DrawMessageVictory(Graphics2D g2d) {
     int winner = boardGame.getGameFile().modele.getWinningPlayer();
+    // draw color of the winner
+    String player = boardGame.getGameFile().player2Name;
+    g2d.setColor(new Color(255, 0, 0, 80));
+    if (winner == 1) {
+      player = boardGame.getGameFile().player1Name;
+      g2d.setColor(new Color(0, 0, 255, 80));
+    } else {
+    }
+    g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
     // draw message of victory
     g2d.setColor(Color.BLACK);
     g2d.setFont(new Font("Adwaita Mono", Font.BOLD, boardGame.getcaseSize() * 2));
-    String message = "Player " + winner + " has won!";
+    String message = player + " has won!";
     FontMetrics fontMetrics = g2d.getFontMetrics();
     int messageLargeur = fontMetrics.stringWidth(message);
     g2d.drawString(message, (boardGame.getWidth() - messageLargeur) / 2, boardGame.getHeight() / 4);
-    // draw color of the winner
-    if (winner == 1) {
-      g2d.setColor(new Color(0, 0, 255, 80));
-    } else {
-      g2d.setColor(new Color(255, 0, 0, 80));
-    }
-    g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
+    
   }
 
   public List<MyButton> getButtons() {
