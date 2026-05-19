@@ -107,12 +107,11 @@ public class GameBoard_State {
 	}
 
 	private void updatePreviewIfNeeded() {
-	wallPreview = gameBoard.wallpreview;
+		wallPreview = gameBoard.wallpreview;
 	}
 
 	public void drawGameBoard(Graphics2D g2d) {
 	modele = gameBoard.getGameFile().modele;
-
 	if (modele.getWinningPlayer() != 0) {
 		gameBoard.setState(State.GAMEOVER);
 	}
@@ -242,7 +241,7 @@ public class GameBoard_State {
 	g2d.setStroke(originalStroke);
 	}
 
-	private void draw_remaining_walls(Graphics2D g2d, int remaining_walls, int posX, int posY, int rectWidth,
+	public void draw_remaining_walls(Graphics2D g2d, int remaining_walls, int posX, int posY, int rectWidth,
 		int rectHeight) {
 
 	Stroke origin = g2d.getStroke();
@@ -319,7 +318,7 @@ public class GameBoard_State {
 	g2d.setStroke(original);
 	}
 
-	private void draw_player(Graphics2D g2d, int line, int col, Color color) {
+	public void draw_player(Graphics2D g2d, int line, int col, Color color) {
 	if (line < 0 || line > 8 || col < 0 || col > 8) {
 		return; // invalid position
 	}
@@ -335,7 +334,7 @@ public class GameBoard_State {
 
 	}
 
-	private void draw_walls(Graphics2D g2d, QuoridorModele modele) {
+	public void draw_walls(Graphics2D g2d, QuoridorModele modele) {
 	int[][] grid = modele.getWalls();
 	boolean[][] wallSecondPart = new boolean[modele.getDimension() * 2 - 1][modele.getDimension()];
 
@@ -376,7 +375,7 @@ public class GameBoard_State {
 	g2d.drawImage(Images.Wall, px, py, wallWidth, wallHeight, null);
 	}
 
-	private int getTilePixel(int index, int boardSize) {
+	public int getTilePixel(int index, int boardSize) {
 	return (((index + 1) * boardSize) + (index * (geo.TILE_RATIO * boardSize))) / geo.GRID_DIVISOR;
 	}
 
@@ -465,7 +464,7 @@ public class GameBoard_State {
 	this.show_Feedback = false;
 	}
 
-	private void draw_last_turn_feedback(Graphics2D g2d, BoardGeometry geo) {
+	public void draw_last_turn_feedback(Graphics2D g2d, BoardGeometry geo) {
 		if (!show_Feedback)
 			return;
 
