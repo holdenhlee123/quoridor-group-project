@@ -1,13 +1,25 @@
 package View;
 
-import Controller.*;
-import Global.*;
-import Structures.Gamefile;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.MultipleGradientPaint.CycleMethod;
+import java.awt.RadialGradientPaint;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
-import javax.swing.*;
+
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+
+import Controller.Keyboard;
+import Controller.Mouse;
+import Controller.PawnMouseController;
+import Controller.WallMouseController;
+import Controller.WallPreview;
+import Global.State;
+import Structures.Gamefile;
 
 public class Game extends JComponent {
   private Gamefile gameFile;
@@ -28,6 +40,7 @@ public class Game extends JComponent {
   private GameOptions gameOptions;
   private HelpState gameHelp;
   private GameOverState gameOver;
+  private GameBoardView gameBoardView;
   private Mouse mouseListener;
   private Keyboard keyboardListener;
 
@@ -77,6 +90,8 @@ public class Game extends JComponent {
     gameHelp = new HelpState(this);
 
     gameOver = new GameOverState(this);
+
+    gameBoardView = new GameBoardView(this, gameBoard);
   }
 
   @Override
@@ -126,6 +141,14 @@ public class Game extends JComponent {
       case GAMEOVER:
         mouseListener.setButtons(gameOver.getButtons());
         gameOver.drawGameOver(g2d);
+        break;
+      case BOARDGAME_VIEW :
+        gameHelp.setVisible(false);
+        mouseListener.setButtons(gameBoardView.getButtons());
+
+        // TODO
+        gameBoardView.DrawViewBoard(g2d);
+
         break;
       case QUIT:
         System.exit(1);

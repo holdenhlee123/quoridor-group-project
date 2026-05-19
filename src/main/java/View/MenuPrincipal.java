@@ -27,6 +27,8 @@ public class MenuPrincipal {
     int buttonYSoThatItIsBelowTheTitle = gameMenuPrincipal.getHeight()* 4/10;
     if (currentCaseSize != lastCaseSize || lastHeight != gameMenuPrincipal.getHeight() || lastWidth != gameMenuPrincipal.getWidth()) {
       lastCaseSize = currentCaseSize;
+      lastHeight = gameMenuPrincipal.getHeight();
+      lastWidth = gameMenuPrincipal.getWidth();
       buttons.clear(); // delete old button
 
       // redraw all the button
@@ -53,12 +55,12 @@ public class MenuPrincipal {
     updateButtonsIfNeeded();
     // TODO Update the image of the background
     g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
-
+    
     g2d.setColor(Color.BLACK);
     g2d.setFont(new Font("Adwaita Mono", Font.BOLD, gameMenuPrincipal.getcaseSize() * 4));
     //int titleWidth = g2d.getFontMetrics().stringWidth("Quoridor");
     //g2d.drawString("Quoridor", (gameMenuPrincipal.getWidth() - titleWidth) / 2, gameMenuPrincipal.getcaseSize() * 4);
-
+    
     for (MyButton button : buttons) {
       button.draw(g2d);
     }
