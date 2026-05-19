@@ -134,15 +134,13 @@ public class WallMouseController extends MouseAdapter {
 				WallPlacement wall = new WallPlacement(wallPreview.getLine(), wallPreview.getCol());
 				if (modele.canPlaceWall(wall.getLine(), wall.getColumn())) {
 					modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()));
-					gameBoard.set_lastWallPlaced(wall);
 					wallPreview.hide();
 					game.repaint();
-				} else {
-					System.err.println("NON PAS DE MUR !");
 				}
 			}
 		}
 	}
+
 
 	public void set_modele(QuoridorModele mod) {
 		this.modele = mod;

@@ -35,7 +35,7 @@ public class Keyboard extends KeyAdapter{
                 }
                 if (e.isControlDown()){
                     model.undo();
-                    gameBoard_State.hide_feedback();
+                    model.clear_lastTurn();
                 }
                 break;
             case KeyEvent.VK_Y:
@@ -44,7 +44,7 @@ public class Keyboard extends KeyAdapter{
                 }
                 if (e.isControlDown()){
                     model.redo();
-                    gameBoard_State.hide_feedback();
+                    model.clear_lastTurn();
                 }
                 break;
             case KeyEvent.VK_S:
@@ -99,7 +99,7 @@ public class Keyboard extends KeyAdapter{
                 }
                 game.setState(State.GAMEOVER);
                 break;
-            default : 
+            default :
                 break;
         }
     }

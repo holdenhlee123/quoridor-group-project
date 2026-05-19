@@ -15,6 +15,7 @@ import Global.State;
 import Modele.QuoridorModele;
 import Structures.BoardGeometry;
 import Structures.Move;
+import Structures.Turn;
 import Structures.WallPlacement;
 
 public class GameBoard_State {
@@ -28,8 +29,6 @@ public class GameBoard_State {
 	private BoardGeometry geo;
 	private boolean show_player_preview;
 
-	private Move last_PlayerMove = null;
-	private WallPlacement last_WallPlaced = null;
 	private boolean show_Feedback = false;
 
 	public GameBoard_State(Game game) {
@@ -69,7 +68,7 @@ public class GameBoard_State {
 			() -> {
 			if (modele != null) {
 				modele.undo();
-				hide_feedback();
+				modele.clear_lastTurn();
 				gameBoard.repaint();
 			}
 			}
@@ -84,7 +83,7 @@ public class GameBoard_State {
 			() -> {
 			if (modele != null) {
 				modele.redo();
-				hide_feedback();
+				modele.clear_lastTurn();
 			}
 			}
 		));
@@ -448,35 +447,24 @@ public class GameBoard_State {
 	this.show_player_preview = b;
 	}
 
-	public void set_lastPlayerMove(Move previousPosition) {
-	this.last_PlayerMove = previousPosition;
-	this.last_WallPlaced = null;
-	this.show_Feedback = true;
-	}
-
-	public void set_lastWallPlaced(WallPlacement wall) {
-	this.last_WallPlaced = wall;
-	this.last_PlayerMove = null;
-	this.show_Feedback = true;
-	}
-
 	public void hide_feedback() {
 	this.show_Feedback = false;
 	}
 
 	public void draw_last_turn_feedback(Graphics2D g2d, BoardGeometry geo) {
-		if (!show_Feedback)
+		if (!show_Feedback && modele.getLastTurn()==null)
 			return;
 
-		if (last_PlayerMove != null) {
+		Turn lastTurn = modele.getLastTurn();
+    	if (lastTurn.isMove()) {
 			QuoridorModele modele = gameBoard.getGameFile().modele;
-			int justMoved = (modele.getActivePlayer() == 1) ? 2 : 1;
+			int preview_onPlayer = (modele.getActivePlayer() == 1 ? 2 : 1);
 
-			int currentLine = (justMoved == 1) ? modele.getLineP1() : modele.getLineP2();
-			int currentCol = (justMoved == 1) ? modele.getColumnP1() : modele.getColumnP2();
+			int currentLine = (preview_onPlayer == 1) ? modele.getLineP1() : modele.getLineP2();
+			int currentCol = (preview_onPlayer == 1) ? modele.getColumnP1() : modele.getColumnP2();
 
-			int x1 = geo.boardX + getTilePixel(last_PlayerMove.getColumn(), geo.boardSize) + geo.tileSize / 2;
-			int y1 = geo.boardY + getTilePixel(last_PlayerMove.getLine(), geo.boardSize) + geo.tileSize / 2;
+			int x1 = geo.boardX + getTilePixel(lastTurn.getColumn(), geo.boardSize) + geo.tileSize / 2;
+			int y1 = geo.boardY + getTilePixel(lastTurn.getLine(), geo.boardSize) + geo.tileSize / 2;
 
 			int x2 = geo.boardX + getTilePixel(currentCol, geo.boardSize) + geo.tileSize / 2;
 			int y2 = geo.boardY + getTilePixel(currentLine, geo.boardSize) + geo.tileSize / 2;
@@ -490,9 +478,9 @@ public class GameBoard_State {
 			g2d.fillOval(x1 - dotSize / 2, y1 - dotSize / 2, dotSize, dotSize);
 			g2d.setStroke(original);
 
-		} else if (last_WallPlaced != null) {
-			int line = last_WallPlaced.getLine();
-			int col = last_WallPlaced.getColumn();
+		} else {
+			int line = lastTurn.getLine();
+			int col = lastTurn.getColumn();
 
 			int px, py, wallWidth, wallHeight;
 
