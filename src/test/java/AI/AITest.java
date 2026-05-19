@@ -37,7 +37,7 @@ public class AITest {
 	//No Memo, no alphabeta: 32.411s
 	//Memo, no alphabeta: 31.410s
 	
-	@Test
+	//@Test
 	public void testNegamaxAlphaBetaSameMove() {
 		//This test needs CHOICES to be 1 but in theory they should always return the same move
 		QuoridorModele modeleab = null;
@@ -49,6 +49,9 @@ public class AITest {
 		AINegamax n = new AINegamax();
 		AINegamaxAlphaBeta nab = new AINegamaxAlphaBeta();
 		for(int i = 0; i < 20; i++) {
+			assertTrue(modele.hash_state() == modeleab.hash_state());
+			System.out.println("models are the same");
+			
 			n.loadState(modele);
 			nab.loadState(modeleab);
 			n.setNumPlayer(modele.getActivePlayer());

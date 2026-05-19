@@ -10,7 +10,7 @@ import Modele.QuoridorModele;
 import Structures.*;
 
 public class AINegamaxAlphaBeta extends AI{
-	private final int MAXDEPTH = 2;
+	private final int MAXDEPTH = 3;
 	// Profondeur maximal pour la recursion
 	private final int CHOICES = 1;
 	// maxTurn va choisir aléatoirement entre le meilleur CHOICES coups
@@ -64,8 +64,9 @@ public class AINegamaxAlphaBeta extends AI{
 				QuoridorModele newState;
 				newState = (QuoridorModele) state.clone();
 				newState.playTurn(t);
-				int value = -maxScoreAvg(newState, otherPlayer, Integer.MIN_VALUE, Integer.MAX_VALUE, depth - 1);
+				int value = -maxScoreAvg(newState, otherPlayer, Integer.MIN_VALUE+1, Integer.MAX_VALUE, depth - 1);
 																						  //consider deleting this - 1
+																//+1 car -MIN_VALUE = MIN_VALUE sinon (overflow(?))
 				// Basé sur le principe de 'somme nulle' on utilise la negation
 				
 				allOptions.add(new EvaluatedTurn(t, value));
@@ -126,7 +127,7 @@ public class AINegamaxAlphaBeta extends AI{
 		} else {
 			LinkedList<Integer> values = new LinkedList<>();
 			try {
-				int bestSoFar = Integer.MIN_VALUE;
+				int bestSoFar = Integer.MIN_VALUE+1;
 				
 				for(Turn t : state.getValidTurns()) {
 					QuoridorModele newState = (QuoridorModele) state.clone();
