@@ -22,6 +22,9 @@ public final class Images {
     public static Image BoardWithoutPreview = loadImageBoardWithoutPreview("Board_Without_Preview");
     public static Image background = loadImageTable("Background");
 
+    public static Image PlayerNameBoard = loadImagePlayerNameBoard("PlayerNameBoard");
+    public static Image Button = loadImageButton("Button");
+
     private static Image loadImagePawn(String name) {
         return loadImage( TypeSkin.getRepoWithType(TypeSkin.PAWN) + OurConfiguration.instance().getProperty("skinPawn") + "/" + name);
     }
@@ -39,6 +42,24 @@ public final class Images {
     }
     private static Image loadImageMainMenu(String name) {
         return loadImage( TypeSkin.getRepoWithType(TypeSkin.MAIN_MENU) + OurConfiguration.instance().getProperty("mainMenu") + "/" + name);
+    }
+    private static Image loadImageButton(String name) {
+        try {
+        String path = TypeSkin.getRepoWithType(TypeSkin.BUTTON) + OurConfiguration.instance().getProperty("skinButton") + "/" + name;
+        InputStream in = OurConfiguration.open("Images/" + path + ".png");
+        return ImageIO.read(in); }
+        catch (Exception e ){
+            return null;
+        }
+    }
+    private static Image loadImagePlayerNameBoard(String name) {
+        try {
+       String path = TypeSkin.getRepoWithType(TypeSkin.BUTTON) + OurConfiguration.instance().getProperty("PLayerNameBoard") + "/" + name;
+        InputStream in = OurConfiguration.open("Images/" + path + ".png");
+        return ImageIO.read(in);}
+        catch (Exception e){
+            return null;
+        }
     }
 
     private static Image loadImage(String path) {
@@ -60,5 +81,7 @@ public final class Images {
         BoardPreview = loadImageBoardPreview("Board_With_Preview");
         BoardWithoutPreview = loadImageBoardWithoutPreview("Board_Without_Preview");
         background = loadImageTable("Background");
+        PlayerNameBoard = loadImagePlayerNameBoard("PlayerNameBoard");
+        Button = loadImageButton("Button");
     }
 }
