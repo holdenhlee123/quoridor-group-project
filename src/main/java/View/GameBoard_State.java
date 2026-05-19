@@ -302,12 +302,18 @@ public class GameBoard_State {
 		wallWidth = geo.margin;
 		wallHeight = (geo.boardSize * 7) / 37;
 	}
+	Color color;
+	if(wallPreview.get_PreviewCanPlace()){
+		color = new Color(255, 255, 0, 128); // YELLOW
+	} else {
+		color = new Color(255, 0, 0, 128); // RED
+	}
+	g2d.setColor(color);
 
-	g2d.setColor(new Color(255, 255, 0, 150)); // yellow
 	g2d.fillRect(px, py, wallWidth, wallHeight);
 
 	Stroke original = g2d.getStroke();
-	g2d.setColor(new Color(220, 180, 0, 230));
+	g2d.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 230));
 	g2d.setStroke(new BasicStroke(2f));
 	g2d.drawRect(px, py, wallWidth, wallHeight);
 	g2d.setStroke(original);

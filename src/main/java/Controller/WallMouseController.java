@@ -68,9 +68,12 @@ public class WallMouseController extends MouseAdapter {
 
 			int wallCol = Math.max(0, Math.min(col, dim - 2));
 
-			if (ligne >= 1 && ligne < dim * 2 - 1
-					&& modele.canPlaceWall(ligne, wallCol)) {
-				wallPreview.update(ligne, wallCol, WallPreview.Orientation.HORIZONTAL);
+			if (ligne >= 1 && ligne < dim * 2 - 1) {
+				if(modele.canPlaceWall(ligne, wallCol)){
+					wallPreview.update(ligne, wallCol, WallPreview.Orientation.HORIZONTAL, true);
+				}else{
+					wallPreview.update(ligne, wallCol, WallPreview.Orientation.HORIZONTAL, false);
+				}
 			} else {
 				wallPreview.hide();
 			}
@@ -82,17 +85,18 @@ public class WallMouseController extends MouseAdapter {
 
 			wallCol = Math.max(0, Math.min(wallCol, dim - 1));
 
-			if (ligne >= 0 && ligne < dim * 2 - 2
-					&& modele.canPlaceWall(ligne, wallCol)) {
-				wallPreview.update(ligne, wallCol, WallPreview.Orientation.VERTICAL);
+			if (ligne >= 0 && ligne < dim * 2 - 2) {
+				if(modele.canPlaceWall(ligne, wallCol)){
+					wallPreview.update(ligne, wallCol, WallPreview.Orientation.VERTICAL, true);
+				}else{
+					wallPreview.update(ligne, wallCol, WallPreview.Orientation.VERTICAL, false);
+				}
 			} else {
 				wallPreview.hide();
 			}
-
 		} else {
 			wallPreview.hide();
 		}
-
 		game.repaint();
 	}
 
@@ -133,6 +137,8 @@ public class WallMouseController extends MouseAdapter {
 					gameBoard.set_lastWallPlaced(wall);
 					wallPreview.hide();
 					game.repaint();
+				} else {
+					System.err.println("NON PAS DE MUR !");
 				}
 			}
 		}
