@@ -57,7 +57,7 @@ public class GameBoardView {
 			() -> {
 			if (modele != null) {
 				modele.undo();
-				board.hide_feedback();
+				modele.clear_lastTurn();
 				gameBoard.repaint();
 			}
 			}
@@ -72,7 +72,7 @@ public class GameBoardView {
 			() -> {
 			if (modele != null) {
 				modele.redo();
-				board.hide_feedback();
+				modele.clear_lastTurn();
 			}
 			}
 		));
