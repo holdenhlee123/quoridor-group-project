@@ -27,13 +27,44 @@ public class AITest {
 	
 	@Test
 	public void testNegamaxFirstTurnValid() {
-		AINegamaxAlphaBeta ai = new AINegamaxAlphaBeta();
+		AINegamax ai = new AINegamax();
 		ai.loadState(modele);
 		ai.setNumPlayer(1);
 		Turn t = ai.getTurn();
 		assertTrue(modele.validTurn(t));
 	}
-
+	//(depth 3)
+	//No Memo, no alphabeta: 32.411s
+	//Memo, no alphabeta: 31.410s
+	
+	@Test
+	public void testNegamaxAlphaBetaSameMove() {
+		//This test needs CHOICES to be 1 but in theory they should always return the same move
+		QuoridorModele modeleab = null;
+		try {
+			modeleab = modele.clone();
+		} catch (CloneNotSupportedException e) {
+			fail("cloning failed");
+		}
+		AINegamax n = new AINegamax();
+		AINegamaxAlphaBeta nab = new AINegamaxAlphaBeta();
+		for(int i = 0; i < 20; i++) {
+			n.loadState(modele);
+			nab.loadState(modeleab);
+			n.setNumPlayer(modele.getActivePlayer());
+			nab.setNumPlayer(modeleab.getActivePlayer());
+			
+			Turn nTurn = n.getTurn();
+			System.out.println("negamax does " + nTurn);
+			Turn nabTurn = nab.getTurn();
+			System.out.println("negamax AB does " + nabTurn);
+			assertTrue(nTurn.equals(nabTurn));
+			
+			modele.playTurn(nTurn);
+			modeleab.playTurn(nabTurn);
+		}
+	}
+	
 	@Test
 	public void testUniqueStateCode() {
 		//test to be written

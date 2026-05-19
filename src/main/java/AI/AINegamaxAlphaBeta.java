@@ -12,7 +12,7 @@ import Structures.*;
 public class AINegamaxAlphaBeta extends AI{
 	private final int MAXDEPTH = 2;
 	// Profondeur maximal pour la recursion
-	private final int CHOICES = 2;
+	private final int CHOICES = 1;
 	// maxTurn va choisir aléatoirement entre le meilleur CHOICES coups
 	private final int AVERAGED = 1;
 	// MaxScore rend le moyen des AVERAGED scores les plus hauts (chaque iteration)
@@ -38,6 +38,7 @@ public class AINegamaxAlphaBeta extends AI{
 		// Vérification de la validité du coup
 		if(currentState.validTurn(t)) return t;
 		else {
+			System.err.println("Illegal turn attempted!"); //TODO DELETE
 			// Si pas valide (rare mais possible due à deuxième tente de AStar),
 			// on renvoie un Move aléatoire.
 			List<Move> options = currentState.getValidMoves();
@@ -57,19 +58,22 @@ public class AINegamaxAlphaBeta extends AI{
 		int otherPlayer = ((player == 1) ? 2 : 1);
 
 		LinkedList<EvaluatedTurn> allOptions = new LinkedList<>();
-
-		int lowerBound = Integer.MIN_VALUE;
-		int upperBound = Integer.MAX_VALUE;
 		
 		try {
 			for(Turn t : state.getValidTurns()) {
 				QuoridorModele newState;
 				newState = (QuoridorModele) state.clone();
 				newState.playTurn(t);
-				int value = -maxScoreAvg(newState, otherPlayer, -upperBound, -lowerBound, depth);
+				int value = -maxScoreAvg(newState, otherPlayer, Integer.MIN_VALUE, Integer.MAX_VALUE, depth - 1);
 																						  //consider deleting this - 1
 				// Basé sur le principe de 'somme nulle' on utilise la negation
+				
 				allOptions.add(new EvaluatedTurn(t, value));
+				
+				//TODO DELETE
+//				System.out.println("[AB] " + new EvaluatedTurn(t, value));
+				
+				//Note: pas de alpha beta ici, ça changerait rien
 			}
 		} catch (CloneNotSupportedException e) {
 			e.printStackTrace();
@@ -107,25 +111,18 @@ public class AINegamaxAlphaBeta extends AI{
 		
 		int otherPlayer = ((player == 1) ? 2 : 1);
 
-//		int code = state.hash_state();
+		int code = state.hash_state();
 		//TODO Test if memoisation is really any faster
 		//TODO Same for alpha beta (although, surely)
-
-		int winner = state.getWinningPlayer();
-		if(winner == player) {
-			return Integer.MAX_VALUE;
-		}
-		else if(winner == otherPlayer) {
-			return -Integer.MAX_VALUE;
-		}
-		else if(depth == 0) {
-//			if(memo.containsKey(code)) {
-//				return memo.get(code);
-//			} else {
+		
+		if(state.getWinningPlayer() != 0 || depth == 0) {
+			if(memo.containsKey(code)) {
+				return memo.get(code);
+			} else {
 				int val = Estimator.estimateTiebreaker(state, player);					
-//				memo.put(code, val);
+				memo.put(code, val);
 				return val;
-//			}
+			}
 		} else {
 			LinkedList<Integer> values = new LinkedList<>();
 			try {
@@ -142,7 +139,7 @@ public class AINegamaxAlphaBeta extends AI{
 					bestSoFar = Math.max(bestSoFar, value); 
 					lowerBound = Math.max(lowerBound, bestSoFar); 
 						//cet position est preuvé mieux
-					if(lowerBound >= upperBound) 
+					if(lowerBound > upperBound)  //TODO 'should' be >=
 						//l'adversaire (selon ce profondeur) ne lasserai cet joueur ici, il y a un meilleur option pour l'adversaire
 						break;
 				}
@@ -168,7 +165,7 @@ public class AINegamaxAlphaBeta extends AI{
 				count++;
 			}
 			int answer = sum / count;
-//			memo.put(code, answer);
+			memo.put(code, answer);
 			return answer;
 		}
 	}

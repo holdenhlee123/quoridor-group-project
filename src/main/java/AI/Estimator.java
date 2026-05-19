@@ -140,6 +140,7 @@ public class Estimator{
 			if (ligneDes < 0 || colonneDes < 0 || ligneDes >= dim || colonneDes >= dim)
 				continue;
 
+			// Walls check
 			// RIGHT
 			if (dL == 0 && dC == 1)
 				if(tableMur[2 * ligneDep][colonneDep] == 0)
@@ -172,7 +173,21 @@ public class Estimator{
 
 	public static int estimate(QuoridorModele state, int player) {
 		// Un haut estimation indique que l'état 'state' est mieux pour le joueur 'player'
+		
 		int otherPlayer = ((player == 1) ? 2 : 1);
+		
+		// on ajoute un numéro très haut (ou bas) pour les jeux qui sont fini
+		// (mais parmi les jeux comme ça, il faut quand même préferer les chemins les plus courts, juste au cas où)
+		int gameOverModifier = 0;
+		
+		int winner = state.getWinningPlayer();
+		if(winner == player) {
+			gameOverModifier = 100000;
+		}
+		else if(winner == otherPlayer) {
+			gameOverModifier = -100000;
+		}
+		
 		int otherDist = AStar(state, otherPlayer);
 		int thisDist = AStar(state, player);
 		
@@ -182,7 +197,7 @@ public class Estimator{
 		if (thisDist == Integer.MAX_VALUE)
 			thisDist = lonelyAStar(state, player);
 		
-		return otherDist - thisDist;
+		return (otherDist - thisDist) + gameOverModifier;
 	}
 
 	public static int estimateTiebreaker(QuoridorModele state, int player) {
