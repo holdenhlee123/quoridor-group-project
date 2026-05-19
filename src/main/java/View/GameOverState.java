@@ -15,10 +15,18 @@ public class GameOverState {
   private int lastCaseSize = -1;
   private int lastWidth = -1;
   private int lastHeight = -1;
+  private GameBoardView gameBoard;
+  private boolean firstTime = true;
+  private String player;
+  private Color colorWinner;
 
   public GameOverState(Game game) {
     this.boardGame = game;
     this.buttons = new ArrayList<>();
+  }
+
+  public void setGameBoard(GameBoardView gameBoardView){
+    this.gameBoard = gameBoardView;
   }
 
   private void updateButtonsIfNeeded() {
@@ -62,25 +70,28 @@ public class GameOverState {
   }
 
   public void drawGameOver(Graphics2D g2d) {
-    DrawMessageVictory(g2d);
     updateButtonsIfNeeded();
-    // TODO DRAW LAST CONFIGURATION OF GAME
-
+    gameBoard.DrawViewBoard(g2d);
+    DrawMessageVictory(g2d);
     for (MyButton button : buttons) {
       button.draw(g2d);
     }
+    firstTime = true;
   }
 
   private void DrawMessageVictory(Graphics2D g2d) {
     int winner = boardGame.getGameFile().modele.getWinningPlayer();
     // draw color of the winner
-    String player = boardGame.getGameFile().player2Name;
-    g2d.setColor(new Color(255, 0, 0, 80));
-    if (winner == 1) {
-      player = boardGame.getGameFile().player1Name;
-      g2d.setColor(new Color(0, 0, 255, 80));
-    } else {
+    if(firstTime){
+      player = boardGame.getGameFile().player2Name;
+      colorWinner = new Color(255, 0, 0, 80);
+      if (winner == 1) {
+        player = boardGame.getGameFile().player1Name;
+        colorWinner = new Color(0, 0, 255, 80);
+      }
+      firstTime = false;
     }
+    g2d.setColor(colorWinner);
     g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
     // draw message of victory
     g2d.setColor(Color.BLACK);
