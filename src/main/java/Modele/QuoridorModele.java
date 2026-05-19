@@ -28,6 +28,8 @@ public class QuoridorModele implements Cloneable, Serializable {
   private boolean forbiddenWallsP2[][];
   private boolean p1IsAI = false, p2isAI = false;
 
+  private Turn lastTurn;
+
   public QuoridorModele() {
     tableMur = new int[17][9];
     nbMursJ1 = 10;
@@ -452,8 +454,10 @@ public class QuoridorModele implements Cloneable, Serializable {
     redoStack.clear();
 
     if (t.isMove()) {
+      lastTurn = new Move(getLineActivePlayer(), getColummActivePlayer());
       playMove(t.getLine(), t.getColumn());
     } else if (t.isWallPlacement()) {
+      lastTurn = t;
       placeWall(t.getLine(), t.getColumn());
     }
   }
@@ -542,9 +546,7 @@ public class QuoridorModele implements Cloneable, Serializable {
   }
 
   public Turn getLastTurn() {
-    if (undoStack.isEmpty())
-      return null;
-    return undoStack.peek();
+    return lastTurn;
   }
 
   @Override
@@ -643,4 +645,7 @@ public class QuoridorModele implements Cloneable, Serializable {
       redoSingular();
   }
 
+  public void clear_lastTurn(){
+    this.lastTurn=null;
+  }
 }
