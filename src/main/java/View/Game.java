@@ -140,15 +140,13 @@ public class Game extends JComponent {
         break;
       case GAMEOVER:
         mouseListener.setButtons(gameOver.getButtons());
+        gameOver.setGameBoard(gameBoardView);
         gameOver.drawGameOver(g2d);
         break;
       case BOARDGAME_VIEW :
         gameHelp.setVisible(false);
         mouseListener.setButtons(gameBoardView.getButtons());
-
-        // TODO
         gameBoardView.DrawViewBoard(g2d);
-
         break;
       case QUIT:
         System.exit(1);
