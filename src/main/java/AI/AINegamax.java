@@ -17,7 +17,7 @@ public class AINegamax extends AI{
 	
 	private final int MAXDEPTH = 3;
 	// Profondeur maximal pour la recursion
-	private final int CHOICES = 1;
+	private final int CHOICES = 2;
 	// maxTurn va choisir aléatoirement entre le meilleur CHOICES coups
 	private final int AVERAGED = 1;
 	// MaxScore rend le moyen des AVERAGED scores les plus hauts (chaque iteration)

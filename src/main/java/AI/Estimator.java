@@ -212,6 +212,8 @@ public class Estimator{
 		
 		// ça marche car dim est le valeur la plus haut possible pour distDiff
 	}
+	
+	//TODO add a bonus for having more walls than the opponent
 
 	public static int estimateM(QuoridorModele state, int player) {
 		int[][] d = Dijkstra(state, player);

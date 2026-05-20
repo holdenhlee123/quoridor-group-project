@@ -27,7 +27,7 @@ public class AITest {
 	
 	@Test
 	public void testNegamaxFirstTurnValid() {
-		AINegamax ai = new AINegamax();
+		AINegamaxAlphaBeta ai = new AINegamaxAlphaBeta();
 		ai.loadState(modele);
 		ai.setNumPlayer(1);
 		Turn t = ai.getTurn();
@@ -36,6 +36,8 @@ public class AITest {
 	//(depth 3)
 	//No Memo, no alphabeta: 32.411s
 	//Memo, no alphabeta: 31.410s
+	//No Memo, alphabeta: 2.436s
+	//Memo and alphabeta: 2.109s
 	
 	//@Test
 	public void testNegamaxAlphaBetaSameMove() {
