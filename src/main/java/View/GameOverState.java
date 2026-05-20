@@ -74,7 +74,7 @@ public class GameOverState {
     gameBoard.DrawViewBoard(g2d);
     DrawMessageVictory(g2d);
     for (MyButton button : buttons) {
-      button.draw(g2d);
+      button.draw(g2d,false);
     }
     firstTime = true;
   }

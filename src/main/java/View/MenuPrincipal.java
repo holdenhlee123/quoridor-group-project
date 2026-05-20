@@ -62,7 +62,7 @@ public class MenuPrincipal {
     //g2d.drawString("Quoridor", (gameMenuPrincipal.getWidth() - titleWidth) / 2, gameMenuPrincipal.getcaseSize() * 4);
     
     for (MyButton button : buttons) {
-      button.draw(g2d);
+      button.draw(g2d,false);
     }
   }
 

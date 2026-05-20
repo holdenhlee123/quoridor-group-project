@@ -25,7 +25,8 @@ public class OurConfiguration {
         "skinBoardPreview=Default\n"+
         "skinBoardWithoutPreview=Default\n"+
         "skinButton=Default\n"+
-        "skinPlayerBoard=Default\n";
+        "skinPlayerBoard=Default\n"+
+        "skinButton=Default\n";
 
     private OurConfiguration(Path configPath) throws IOException {
         this.properties = new Properties();

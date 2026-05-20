@@ -1,9 +1,12 @@
 package View;
 
-import Global.State;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
+
+import Global.State;
 
 public class Credits_State {
   private List<MyButton> buttons;
@@ -42,7 +45,7 @@ public class Credits_State {
     drawName(g2d, "Ayham DLIKAN", 1, 18);
     drawName(g2d, "Game made by Mirko MARCHESI", 1, 20);
     for (MyButton button : buttons) {
-      button.draw(g2d);
+      button.draw(g2d,false);
     }
 
   }

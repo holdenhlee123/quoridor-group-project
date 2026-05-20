@@ -150,7 +150,7 @@ public class GameBoardView {
             if (button.getString().equals("?") || button.getString().equals("≡")) {
             button.draw_circle(g2d);
             } else {
-            button.draw(g2d);
+            button.draw(g2d,false);
             }
         }
     }

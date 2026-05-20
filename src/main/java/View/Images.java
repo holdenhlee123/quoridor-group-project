@@ -23,7 +23,8 @@ public final class Images {
     public static Image background = loadImageTable("Background");
 
     public static Image PlayerNameBoard = loadImagePlayerNameBoard("PlayerNameBoard");
-    public static Image Button = loadImageButton("Button");
+    public static Image ButtonON = loadImageButton("ButtonON");
+    public static Image ButtonOFF = loadImageButton("ButtonOFF");
 
     private static Image loadImagePawn(String name) {
         return loadImage( TypeSkin.getRepoWithType(TypeSkin.PAWN) + OurConfiguration.instance().getProperty("skinPawn") + "/" + name);
@@ -54,10 +55,12 @@ public final class Images {
     }
     private static Image loadImagePlayerNameBoard(String name) {
         try {
-       String path = TypeSkin.getRepoWithType(TypeSkin.BUTTON) + OurConfiguration.instance().getProperty("PLayerNameBoard") + "/" + name;
+            System.err.println("Load imageplayerboard");
+       String path = TypeSkin.getRepoWithType(TypeSkin.PLAYER_NAME_BOARD) + OurConfiguration.instance().getProperty("skinPlayerBoard") + "/" + name;
         InputStream in = OurConfiguration.open("Images/" + path + ".png");
         return ImageIO.read(in);}
         catch (Exception e){
+            System.err.println("Failed to load ImagePlayerBoard");
             return null;
         }
     }
@@ -82,6 +85,7 @@ public final class Images {
         BoardWithoutPreview = loadImageBoardWithoutPreview("Board_Without_Preview");
         background = loadImageTable("Background");
         PlayerNameBoard = loadImagePlayerNameBoard("PlayerNameBoard");
-        Button = loadImageButton("Button");
+        ButtonON = loadImageButton("ButtonON");
+        ButtonOFF = loadImageButton("ButtonOFF");
     }
 }

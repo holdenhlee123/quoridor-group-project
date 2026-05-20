@@ -1,8 +1,9 @@
 package View;
 
-import Structures.BoardGeometry;
 import java.awt.Color;
 import java.awt.Graphics2D;
+
+import Structures.BoardGeometry;
 
 public class VoidBoard {
   private Game board;
@@ -17,7 +18,9 @@ public class VoidBoard {
 
   public void drawVoidBoard(Graphics2D g2d, String nameP1, String nameP2) {
     temp.updateGeometryIfNeeded();
+    g2d.drawImage(Images.background, 0,0,board.getWidth(),board.getHeight(), null);
     temp.drawBoard(g2d, geo.boardX, geo.boardY, geo.boardSize, geo.boardSize);
+    
 
     int rectWidth = geo.caseSize * 12;
     int rectHeight = geo.caseSize * 3;

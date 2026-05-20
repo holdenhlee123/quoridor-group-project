@@ -16,7 +16,6 @@ import Modele.QuoridorModele;
 import Structures.BoardGeometry;
 import Structures.Move;
 import Structures.Turn;
-import Structures.WallPlacement;
 
 public class GameBoard_State {
 	private List<MyButton> buttons;
@@ -177,24 +176,24 @@ public class GameBoard_State {
 		if (button.getString().equals("?") || button.getString().equals("≡")) {
 		button.draw_circle(g2d);
 		} else {
-		button.draw(g2d);
+		button.draw(g2d,false);
 		}
 	}
 	}
 
 	public void drawBoard(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight) {
 
-	g2d.drawImage(Images.BoardWithoutPreview, posX, posY, rectWidth, rectHeight, null);
+	g2d.drawImage(Images.BoardWithoutPreview, posX-4, posY-4, rectWidth+4, rectHeight+4, null);
 
 	g2d.setColor(new Color(242, 186, 82));
 	Stroke original = g2d.getStroke();
-	g2d.setStroke(new BasicStroke((geo.caseSize / 4)));
-	g2d.drawRect(posX, posY, rectWidth, rectHeight);
+	// g2d.setStroke(new BasicStroke((geo.caseSize / 4)));
+	// g2d.drawRect(posX, posY, rectWidth, rectHeight);
 
 	g2d.setStroke(original);
 
 	Color origin = g2d.getColor();
-	g2d.setColor(Color.WHITE);
+	g2d.setColor(new Color(255,255,255,80));
 	for (int line = 0; line < 9; line++) {
 		for (int column = 0; column < 9; column++) {
 		g2d.fillRect((posX + getTilePixel(column, geo.boardSize)),
@@ -208,19 +207,24 @@ public class GameBoard_State {
 
 	public void draw_player_name(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight, Color color,
 		String name) {
-	Color originColor = g2d.getColor();
-	Font originFont = g2d.getFont();
-	Stroke originalStroke = g2d.getStroke();
-	g2d.setStroke(new BasicStroke(5f));
-	g2d.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 128));
-	g2d.fillRect(posX, posY, rectWidth, rectHeight);
-	g2d.setColor(color);
-	g2d.drawRect(posX, posY, rectWidth, rectHeight);
 
-	g2d.setFont(new Font("Adwaita Mono", Font.BOLD, rectHeight / 3));
-	FontMetrics fm = g2d.getFontMetrics();
-	int padding = rectWidth / 20, maxW = rectWidth / 2;
-
+		Color originColor = g2d.getColor();
+		Font originFont = g2d.getFont();
+		Stroke originalStroke = g2d.getStroke();
+	if (Images.PlayerNameBoard == null){
+		
+		g2d.setStroke(new BasicStroke(5f));
+		g2d.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 128));
+		g2d.fillRect(posX, posY, rectWidth, rectHeight);
+		g2d.setColor(color);
+		g2d.drawRect(posX, posY, rectWidth, rectHeight);
+	}
+	else {
+		g2d.drawImage(Images.PlayerNameBoard, posX,posY, rectWidth, rectHeight,null);
+	}
+		g2d.setFont(new Font("Adwaita Mono", Font.BOLD, rectHeight / 3));
+		FontMetrics fm = g2d.getFontMetrics();
+		int padding = rectWidth / 20, maxW = rectWidth / 2;
 	// build wrapped lines
 	List<String> lines = new ArrayList<>();
 	for (String word : name.split(" ")) {

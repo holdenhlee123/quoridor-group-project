@@ -65,7 +65,7 @@ public class ChoosePlayer_State {
         mainPanel.setVisible(true);
 
         for (MyButton button : buttons) {
-            button.draw(g2d);
+            button.draw(g2d,false);
         }
     }
 
