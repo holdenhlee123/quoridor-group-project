@@ -40,6 +40,7 @@ public class Game extends JComponent {
   private GameOptions gameOptions;
   private HelpState gameHelp;
   private GameOverState gameOver;
+  private OptionsState options;
   private GameBoardView gameBoardView;
   private Mouse mouseListener;
   private Keyboard keyboardListener;
@@ -92,6 +93,8 @@ public class Game extends JComponent {
     gameOver = new GameOverState(this);
 
     gameBoardView = new GameBoardView(this, gameBoard);
+
+    options = new OptionsState(this);
   }
 
   @Override
@@ -118,6 +121,10 @@ public class Game extends JComponent {
         mouseListener.setButtons(gameOptions.getButtons());
         gameOptions.drawGameOptions(g2d);
         break;
+      case OPTIONS:
+        mouseListener.setButtons(options.getButtons());
+        options.drawOptions(g2d);
+        break;
       case CREDITS:
         mouseListener.setButtons(credit.getButtons());
         credit.drawCredits(g2d);
@@ -143,7 +150,7 @@ public class Game extends JComponent {
         gameOver.setGameBoard(gameBoardView);
         gameOver.drawGameOver(g2d);
         break;
-      case BOARDGAME_VIEW :
+      case BOARDGAME_VIEW:
         gameHelp.setVisible(false);
         mouseListener.setButtons(gameBoardView.getButtons());
         gameBoardView.DrawViewBoard(g2d);
