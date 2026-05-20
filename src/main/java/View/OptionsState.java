@@ -34,7 +34,8 @@ public class OptionsState {
     buttons.clear(); // delete old button
 
     // redraw the button
-    buttons.add(new MyButton(0, 0, currentCaseSize * 6, currentCaseSize * 2, "Return to menu", 20,
+    buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
+        (gameMenuPrincipal.getHeight() - currentCaseSize * 2) / 2 + currentCaseSize * 3, currentCaseSize * 6, currentCaseSize * 2, "Return", currentCaseSize * 6 / 10,
         () -> gameMenuPrincipal.setState(State.MAIN_MENU)));
     buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
         (gameMenuPrincipal.getHeight() - currentCaseSize * 2) / 2, currentCaseSize * 6, currentCaseSize * 2,
