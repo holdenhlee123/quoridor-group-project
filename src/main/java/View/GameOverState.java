@@ -76,7 +76,6 @@ public class GameOverState {
     for (MyButton button : buttons) {
       button.draw(g2d,false);
     }
-    firstTime = true;
   }
 
   private void DrawMessageVictory(Graphics2D g2d) {
