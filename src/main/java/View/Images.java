@@ -19,12 +19,14 @@ public final class Images {
   public static Image BluePawn = loadImagePawn("BluePawn");
   public static Image RedPawn = loadImagePawn("RedPawn");
   public static Image Wall = loadImageWall("Wall");
+  public static Image WallVertical = loadImageWallVertical("WallVertical");
 
   public static Image BoardPreview = loadImageBoardPreview("Board_With_Preview");
   public static Image BoardWithoutPreview = loadImageBoardWithoutPreview("Board_Without_Preview");
   public static Image background = loadImageTable("Background");
 
   public static Image PlayerNameBoard = loadImagePlayerNameBoard("PlayerNameBoard");
+  public static Image PlayerNameBoardActive = loadImagePlayerNameBoard("PLayerNameBoardActive");
   public static Image ButtonON = loadImageButton("ButtonON");
   public static Image ButtonOFF = loadImageButton("ButtonOFF");
 
@@ -69,6 +71,17 @@ public final class Images {
     }
   }
 
+  private static Image loadImageWallVertical(String name) {
+    try {
+      String path = TypeSkin.getRepoWithType(TypeSkin.WALL) + OurConfiguration.instance().getProperty("skinWall")
+          + "/" + name;
+      InputStream in = OurConfiguration.open("Images/" + path + ".png");
+      return ImageIO.read(in);
+    } catch (Exception e) {
+      return null;
+    }
+  }
+
   private static Image loadImagePlayerNameBoard(String name) {
     try {
       System.out.print("loading" + TypeSkin.getRepoWithType(TypeSkin.MAIN_MENU)
@@ -99,12 +112,14 @@ public final class Images {
     BluePawn = loadImagePawn("BluePawn");
     RedPawn = loadImagePawn("RedPawn");
     Wall = loadImageWall("Wall");
+    WallVertical = loadImageWallVertical("WallVertical");
 
     backgroundMainMenu = loadImageMainMenu("backgroundMainMenu");
     BoardPreview = loadImageBoardPreview("Board_With_Preview");
     BoardWithoutPreview = loadImageBoardWithoutPreview("Board_Without_Preview");
     background = loadImageTable("Background");
     PlayerNameBoard = loadImagePlayerNameBoard("PlayerNameBoard");
+    PlayerNameBoardActive = loadImagePlayerNameBoard("PLayerNameBoardActive");
     ButtonON = loadImageButton("ButtonON");
     ButtonOFF = loadImageButton("ButtonOFF");
   }

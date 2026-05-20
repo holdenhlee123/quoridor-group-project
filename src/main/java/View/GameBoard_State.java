@@ -131,7 +131,7 @@ public class GameBoard_State {
 
 	String name_P1 = gameBoard.getGameFile().player1Name;
 	String name_P2 = gameBoard.getGameFile().player2Name;
-	draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1);
+	draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1, modele.getActivePlayer() == 1);
 	posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize / 10);
 	posY = posY + (rectHeight / 3);
 
@@ -140,7 +140,7 @@ public class GameBoard_State {
 
 	posX = geo.caseSize * 2;
 	posY = geo.caseSize * 2;
-	draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2);
+	draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2, modele.getActivePlayer() ==2 );
 
 	posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize / 10);
 	posY += (rectHeight / 3);
@@ -183,7 +183,7 @@ public class GameBoard_State {
 
 	public void drawBoard(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight) {
 
-	g2d.drawImage(Images.BoardWithoutPreview, posX-4, posY-4, rectWidth+4, rectHeight+4, null);
+	g2d.drawImage(Images.BoardWithoutPreview, posX-8, posY-8, rectWidth+16, rectHeight+16, null);
 
 	g2d.setColor(new Color(242, 186, 82));
 	Stroke original = g2d.getStroke();
@@ -194,37 +194,42 @@ public class GameBoard_State {
 
 	Color origin = g2d.getColor();
 	g2d.setColor(new Color(255,255,255,80));
-	for (int line = 0; line < 9; line++) {
-		for (int column = 0; column < 9; column++) {
-		g2d.fillRect((posX + getTilePixel(column, geo.boardSize)),
-			(posY + getTilePixel(line, geo.boardSize)),
-			geo.tileSize, geo.tileSize);
-		}
-	}
+	// for (int line = 0; line < 9; line++) {
+	// 	for (int column = 0; column < 9; column++) {
+	// 	g2d.fillRect((posX + getTilePixel(column, geo.boardSize)),
+	// 		(posY + getTilePixel(line, geo.boardSize)),
+	// 		geo.tileSize, geo.tileSize);
+	// 	}
+	// }
 
 	g2d.setColor(origin);
 	}
 
 	public void draw_player_name(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight, Color color,
-		String name) {
+		String name, boolean isActivePLayer) {
 
 		Color originColor = g2d.getColor();
 		Font originFont = g2d.getFont();
 		Stroke originalStroke = g2d.getStroke();
-	if (Images.PlayerNameBoard == null){
-		
+	
+	if (isActivePLayer && Images.PlayerNameBoardActive != null ){
+		g2d.drawImage(Images.PlayerNameBoardActive, posX,posY, rectWidth, rectHeight,null);
+	}
+	else if (Images.PlayerNameBoard != null){
+		g2d.drawImage(Images.PlayerNameBoard, posX,posY, rectWidth, rectHeight,null);
+	}
+	else {
 		g2d.setStroke(new BasicStroke(5f));
 		g2d.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 128));
 		g2d.fillRect(posX, posY, rectWidth, rectHeight);
 		g2d.setColor(color);
-		g2d.drawRect(posX, posY, rectWidth, rectHeight);
-	}
-	else {
-		g2d.drawImage(Images.PlayerNameBoard, posX,posY, rectWidth, rectHeight,null);
-	}
+		g2d.drawRect(posX, posY, rectWidth, rectHeight);}
+	
+	
 		g2d.setFont(new Font("Adwaita Mono", Font.BOLD, rectHeight / 3));
 		FontMetrics fm = g2d.getFontMetrics();
 		int padding = rectWidth / 20, maxW = rectWidth / 2;
+		
 	// build wrapped lines
 	List<String> lines = new ArrayList<>();
 	for (String word : name.split(" ")) {
@@ -362,7 +367,8 @@ public class GameBoard_State {
 																							// getTilePixel()
 		wallWidth = ((geo.boardSize * 7) / 37);
 		wallHeight = geo.margin;
-
+		
+		
 	} else {
 		int wallRow = line / 2;
 
@@ -371,11 +377,18 @@ public class GameBoard_State {
 		py = geo.boardY + getTilePixel(wallRow, geo.boardSize);
 		wallWidth = geo.margin;
 		wallHeight = (geo.boardSize * 7) / 37;
+		if (Images.WallVertical != null){
+			g2d.drawImage(Images.WallVertical, px, py, wallWidth, wallHeight, null);
+			return;
+		}
 	}
+	if (Images.Wall != null){
+			g2d.drawImage(Images.Wall, px, py, wallWidth, wallHeight, null);
+			return;
+		}
+	g2d.setColor(color);
+	g2d.fillRect(px, py, wallWidth, wallHeight);
 
-	//g2d.setColor(color);
-	//g2d.fillRect(px, py, wallWidth, wallHeight);
-	g2d.drawImage(Images.Wall, px, py, wallWidth, wallHeight, null);
 	}
 
 	public int getTilePixel(int index, int boardSize) {

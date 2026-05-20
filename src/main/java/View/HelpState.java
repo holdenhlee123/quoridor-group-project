@@ -65,7 +65,7 @@ public class HelpState {
       if (button.getString().equals("?")) {
         button.draw_circle(g2d);
       } else {
-        button.draw(g2d,false);
+        button.draw(g2d,true);
       }
     }
   }
