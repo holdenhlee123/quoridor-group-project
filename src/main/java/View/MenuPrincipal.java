@@ -22,7 +22,7 @@ public class MenuPrincipal {
 
   private void updateButtonsIfNeeded() {
     int currentCaseSize = gameMenuPrincipal.getcaseSize();
-    int fontsize = 20;
+    int fontsize = currentCaseSize*6/10;
     int buttonXSoThatItIsAtTheMiddle = (gameMenuPrincipal.getWidth() - (currentCaseSize * 6)) / 2;
     int buttonYSoThatItIsBelowTheTitle = gameMenuPrincipal.getHeight() * 4 / 10;
     if (currentCaseSize != lastCaseSize || lastHeight != gameMenuPrincipal.getHeight()
@@ -44,11 +44,11 @@ public class MenuPrincipal {
       // TODO need to change GAME_OPTION to OPTION because is not the same state !
       buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle, buttonYSoThatItIsBelowTheTitle + currentCaseSize * 10 / 2,
           currentCaseSize * 6, currentCaseSize * 2,
-          "Option", fontsize,
+          "Options", fontsize,
           () -> gameMenuPrincipal.setState(State.OPTIONS)));
       buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle, buttonYSoThatItIsBelowTheTitle + currentCaseSize * 15 / 2,
           currentCaseSize * 6, currentCaseSize * 2,
-          "Credit", fontsize,
+          "Credits", fontsize,
           () -> gameMenuPrincipal.setState(State.CREDITS)));
       buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle, buttonYSoThatItIsBelowTheTitle + currentCaseSize * 20 / 2,
           currentCaseSize * 6, currentCaseSize * 2,
@@ -62,7 +62,7 @@ public class MenuPrincipal {
     // TODO Update the image of the background
     g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
 
-    g2d.setColor(Color.BLACK);
+    g2d.setColor(Color.WHITE);
     g2d.setFont(new Font("Adwaita Mono", Font.BOLD, gameMenuPrincipal.getcaseSize() * 4));
     // int titleWidth = g2d.getFontMetrics().stringWidth("Quoridor");
     // g2d.drawString("Quoridor", (gameMenuPrincipal.getWidth() - titleWidth) / 2,

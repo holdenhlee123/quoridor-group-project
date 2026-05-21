@@ -31,10 +31,11 @@ public class Credits_State {
   }
 
   public void drawCredits(Graphics2D g2d) {
+     g2d.drawImage(Images.background, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
     updateButtonsIfNeeded();
 
-    g2d.setColor(Color.BLACK);
-    drawName(g2d, "Credit", 4, 4);
+    g2d.setColor(Color.WHITE);
+    drawName(g2d, "Credits", 4, 4);
 
     drawName(g2d, "Tutor : Kouds HALITIM", 1, 6);
     drawName(g2d, "Esmeralda MAGNIN", 1, 8);

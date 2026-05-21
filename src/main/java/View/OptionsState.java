@@ -1,7 +1,5 @@
 package View;
 
-import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +34,8 @@ public class OptionsState {
     buttons.clear(); // delete old button
 
     // redraw the button
-    buttons.add(new MyButton(0, 0, currentCaseSize * 6, currentCaseSize * 2, "Return to menu", 20,
+    buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
+        (gameMenuPrincipal.getHeight() - currentCaseSize * 2) / 2 + currentCaseSize * 3, currentCaseSize * 6, currentCaseSize * 2, "Return", currentCaseSize * 6 / 10,
         () -> gameMenuPrincipal.setState(State.MAIN_MENU)));
     buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
         (gameMenuPrincipal.getHeight() - currentCaseSize * 2) / 2, currentCaseSize * 6, currentCaseSize * 2,
@@ -49,6 +48,7 @@ public class OptionsState {
   }
 
   public void drawOptions(Graphics2D g2d) {
+     g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
     updateButtonsIfNeeded();
     for (MyButton button : buttons) {
       button.draw(g2d, false);

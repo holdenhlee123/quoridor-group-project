@@ -113,7 +113,7 @@ public class GameBoardView {
 
         String name_P1 = gameBoard.getGameFile().player1Name;
         String name_P2 = gameBoard.getGameFile().player2Name;
-        board.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1);
+        board.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1,false);
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize / 10);
         posY = posY + (rectHeight / 3);
 
@@ -121,7 +121,7 @@ public class GameBoardView {
 
         posX = geo.caseSize * 2;
         posY = geo.caseSize * 2;
-        board.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2);
+        board.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2, false);
 
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize / 10);
         posY += (rectHeight / 3);
