@@ -193,14 +193,23 @@ public class GameBoard_State {
 		g2d.setStroke(original);
 
 	Color origin = g2d.getColor();
-	g2d.setColor(new Color(255,255,255,80));
-	// for (int line = 0; line < 9; line++) {
-	// 	for (int column = 0; column < 9; column++) {
-	// 	g2d.fillRect((posX + getTilePixel(column, geo.boardSize)),
-	// 		(posY + getTilePixel(line, geo.boardSize)),
-	// 		geo.tileSize, geo.tileSize);
-	// 	}
-	// }
+	
+	if (modele != null && modele.getActivePlayer() == 1 ){
+		g2d.setColor(new Color(0,0,255,80));
+		for (int column = 0; column < 9; column++) {
+		g2d.fillRect((posX + getTilePixel(column, geo.boardSize)),
+			(posY + getTilePixel(0, geo.boardSize)),
+			geo.tileSize, geo.tileSize);
+		}
+	}
+	else if (modele != null &&modele.getActivePlayer() == 2 ){
+		g2d.setColor(new Color(255,0,0,80));
+		for (int column = 0; column < 9; column++) {
+		g2d.fillRect((posX + getTilePixel(column, geo.boardSize)),
+			(posY + getTilePixel(8, geo.boardSize)),
+			geo.tileSize, geo.tileSize);
+		}
+	}
 
 		g2d.setColor(origin);
 	}
