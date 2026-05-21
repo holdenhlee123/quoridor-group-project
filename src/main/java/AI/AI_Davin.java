@@ -1,9 +1,12 @@
 package AI;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Random;
 
 import Modele.QuoridorModele;
-import Structures.*;
+import Structures.Turn;
 
 
 public class AI_Davin extends AI{
@@ -54,8 +57,8 @@ public class AI_Davin extends AI{
 
 	// private int score(QuoridorModele state){
 	// 	// int position_score = Estimator.estimateTiebreaker(state, playerNum);
-	// 	int myDistance = Estimator.estimateM(state, playerNum);
-	// 	int opponentDistance = Estimator.estimateM(state, 3-playerNum);
+	// 	int myDistance = Estimator.estimateAstar(state, playerNum);
+	// 	int opponentDistance = Estimator.estimateAstar(state, 3-playerNum);
 	// 	int my_nbWall = 1 == playerNum ? state.getWallNbP1() : state.getWallNbP2();
 	// 	int opp_nbWall = 1 == playerNum ? state.getWallNbP2() : state.getWallNbP1();
 	// 	// return 15 * (position_score) + 4 * (my_nbWall - opp_nbWall);
@@ -64,8 +67,8 @@ public class AI_Davin extends AI{
 	// }
 
 	private int score(QuoridorModele state){
-		int myDistance = Estimator.estimateM(state, playerNum);
-		int opponentDistance = Estimator.estimateM(state, 3 - playerNum);
+		int myDistance = Estimator.estimateAstar(state, playerNum);
+		int opponentDistance = Estimator.estimateAstar(state, 3 - playerNum);
 
 		int myWalls = playerNum == 1 ? state.getWallNbP1() : state.getWallNbP2();
 		int oppWalls = playerNum == 1 ? state.getWallNbP2() : state.getWallNbP1();

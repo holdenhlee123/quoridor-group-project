@@ -27,10 +27,10 @@ public class AIMaker{
 				ai = new AINegamax();
 				break;
 			case 2:
-//				System.err.println("I'm AI " + whoIAm + " and i use nega AB algo");
-//				ai = new AINegamaxAlphaBeta();
-				System.err.println("I'm AI " + whoIAm + " and i am DAVIN");
-				ai = new AI_Davin();
+				System.err.println("I'm AI " + whoIAm + " and i use nega AB algo");
+				ai = new AINegamaxAlphaBeta();
+//				System.err.println("I'm AI " + whoIAm + " and i am DAVIN");
+//				ai = new AI_Davin();
 				break;
 			case 3:
 				System.out.println("testAI_001");
