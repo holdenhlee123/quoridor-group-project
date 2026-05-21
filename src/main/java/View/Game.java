@@ -206,17 +206,8 @@ public class Game extends JComponent {
     } else {
       this.currentState = newState;
       if ((newState == State.BOARDGAME) && wallController != null) {
-        updateWallControllerGeometry();
       }
     }
-    repaint();
-  }
-
-  private void updateWallControllerGeometry() {
-    int rectWidth = caseSize * 21;
-    int boardX = (getWidth() / 2) - (rectWidth / 5);
-    int boardY = caseSize / 2;
-    wallController.updateGeometry(boardX, boardY, caseSize);
   }
 
   private void initBasicValue() {
