@@ -81,8 +81,8 @@ public class GameBoardView {
 			gameBoard.getHeight() / 2 + geo.caseSize * 3,
 			geo.caseSize * 10,
 			geo.caseSize * 3,
-			"HINT", geo.caseSize * 2, () -> {
-				System.out.println("To the direction of victory!!!! ");
+			"Return", geo.caseSize * 3/2, () -> {
+				gameBoard.setState(State.GAMEOVER);
 			}
 		));
 
@@ -113,7 +113,7 @@ public class GameBoardView {
 
         String name_P1 = gameBoard.getGameFile().player1Name;
         String name_P2 = gameBoard.getGameFile().player2Name;
-        board.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1,false);
+        board.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1,false,true);
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize / 10);
         posY = posY + (rectHeight / 3);
 
@@ -121,7 +121,7 @@ public class GameBoardView {
 
         posX = geo.caseSize * 2;
         posY = geo.caseSize * 2;
-        board.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2, false);
+        board.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2, false,false);
 
         posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize / 10);
         posY += (rectHeight / 3);
@@ -138,9 +138,9 @@ public class GameBoardView {
         }
         gameBoard.drawGlow(g2d, playerX + geo.tileSize / 4, playerY + geo.tileSize / 4, geo.tileSize, geo.tileSize, 0.5f);
 
-        board.draw_player(g2d, modele.getLineP1(), modele.getColumnP1(), Color.BLUE);
+        board.draw_player(g2d, modele.getLineP1(), modele.getColumnP1(), Color.BLUE, true);
 
-        board.draw_player(g2d, modele.getLineP2(), modele.getColumnP2(), Color.RED);
+        board.draw_player(g2d, modele.getLineP2(), modele.getColumnP2(), Color.RED,false);
 
         board.draw_walls(g2d, modele);
 

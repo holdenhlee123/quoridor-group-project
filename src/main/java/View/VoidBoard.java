@@ -27,10 +27,10 @@ public class VoidBoard {
     int posX = (geo.caseSize * 2);
     int posY = board.getHeight() - geo.caseSize * 4;
 
-    temp.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, nameP1,false);
+    temp.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, nameP1,false,true);
     posX = geo.caseSize * 2;
     posY = geo.caseSize * 2;
-    temp.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, nameP2,false);
+    temp.draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, nameP2,false,false);
 
     g2d.setColor(new Color(0, 0, 0, 75));
     g2d.fillRect(0, 0, board.getWidth(), board.getHeight());

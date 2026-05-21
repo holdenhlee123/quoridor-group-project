@@ -26,6 +26,7 @@ public final class Images {
   public static Image background = loadImageTable("Background");
 
   public static Image PlayerNameBoard = loadImagePlayerNameBoard("PlayerNameBoard");
+  public static Image PlayerNameBoardOpp = loadImagePlayerNameBoard("PlayerNameBoardOpp");
   public static Image PlayerNameBoardActive = loadImagePlayerNameBoard("PLayerNameBoardActive");
   public static Image ButtonON = loadImageButton("ButtonON");
   public static Image ButtonOFF = loadImageButton("ButtonOFF");
@@ -119,6 +120,7 @@ public final class Images {
     BoardWithoutPreview = loadImageBoardWithoutPreview("Board_Without_Preview");
     background = loadImageTable("Background");
     PlayerNameBoard = loadImagePlayerNameBoard("PlayerNameBoard");
+    PlayerNameBoardOpp = loadImagePlayerNameBoard("PlayerNameBoardOpp");
     PlayerNameBoardActive = loadImagePlayerNameBoard("PLayerNameBoardActive");
     ButtonON = loadImageButton("ButtonON");
     ButtonOFF = loadImageButton("ButtonOFF");

@@ -31,12 +31,12 @@ public class GameOverState {
 
   private void updateButtonsIfNeeded() {
     int currentCaseSize = boardGame.getcaseSize();
-    int fontsize = 20;
+    int fontsize = currentCaseSize *6/10;
     if (currentCaseSize != lastCaseSize || boardGame.getHeight() != lastHeight || boardGame.getWidth() != lastWidth) {
       lastCaseSize = currentCaseSize;
       lastWidth = boardGame.getWidth();
       lastHeight = boardGame.getHeight();
-      fontsize = currentCaseSize;
+      fontsize = currentCaseSize *6/10;
       buttons.clear(); // delete old button
 
       int positionButtonX = boardGame.getWidth() / 2 - currentCaseSize * 4;
@@ -93,7 +93,7 @@ public class GameOverState {
     g2d.setColor(colorWinner);
     g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
     // draw message of victory
-    g2d.setColor(Color.BLACK);
+    g2d.setColor(Color.WHITE);
     g2d.setFont(new Font("Adwaita Mono", Font.BOLD, boardGame.getcaseSize() * 2));
     String message = player + " has won!";
     FontMetrics fontMetrics = g2d.getFontMetrics();

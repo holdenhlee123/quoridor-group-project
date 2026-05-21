@@ -131,8 +131,8 @@ public class GameBoard_State {
 
 	String name_P1 = gameBoard.getGameFile().player1Name;
 	String name_P2 = gameBoard.getGameFile().player2Name;
-	draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1, modele.getActivePlayer() == 1);
-	posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize / 10);
+	draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.BLUE, name_P1, modele.getActivePlayer() == 1, true);
+	posX = posX + (rectWidth / 2 + geo.caseSize / 10);
 	posY = posY + (rectHeight / 3);
 
 	draw_remaining_walls(g2d, modele.getWallNbP1(), posX, posY, rectWidth,
@@ -140,9 +140,9 @@ public class GameBoard_State {
 
 	posX = geo.caseSize * 2;
 	posY = geo.caseSize * 2;
-	draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2, modele.getActivePlayer() ==2 );
+	draw_player_name(g2d, posX, posY, rectWidth, rectHeight, Color.RED, name_P2, modele.getActivePlayer() ==2, false);
 
-	posX = posX + (rectWidth / 2 + geo.caseSize + geo.caseSize / 10);
+	posX = posX + (rectWidth / 2 +geo.caseSize / 10);
 	posY += (rectHeight / 3);
 
 	draw_remaining_walls(g2d, modele.getWallNbP2(), posX, posY, rectWidth,
@@ -161,9 +161,9 @@ public class GameBoard_State {
 	}
 	gameBoard.drawGlow(g2d, playerX + geo.tileSize / 4, playerY + geo.tileSize / 4, geo.tileSize, geo.tileSize, 0.5f);
 
-	draw_player(g2d, modele.getLineP1(), modele.getColumnP1(), Color.BLUE);
+	draw_player(g2d, modele.getLineP1(), modele.getColumnP1(), Color.BLUE,true);
 
-	draw_player(g2d, modele.getLineP2(), modele.getColumnP2(), Color.RED);
+	draw_player(g2d, modele.getLineP2(), modele.getColumnP2(), Color.RED,false);
 
 	draw_walls(g2d, modele);
 
@@ -206,31 +206,39 @@ public class GameBoard_State {
 	}
 
 	public void draw_player_name(Graphics2D g2d, int posX, int posY, int rectWidth, int rectHeight, Color color,
-		String name, boolean isActivePLayer) {
+		String name, boolean isActivePLayer, boolean isPlayer1) {
 
 		Color originColor = g2d.getColor();
 		Font originFont = g2d.getFont();
 		Stroke originalStroke = g2d.getStroke();
-	
-	if (isActivePLayer && Images.PlayerNameBoardActive != null ){
+		if (isActivePLayer && Images.PlayerNameBoardActive != null ){
 		g2d.drawImage(Images.PlayerNameBoardActive, posX,posY, rectWidth, rectHeight,null);
+		}
+	if (isPlayer1 && Images.PlayerNameBoard != null){
+		g2d.drawImage(Images.PlayerNameBoard, posX, posY, rectWidth,rectHeight,null);
 	}
-	else if (Images.PlayerNameBoard != null){
-		g2d.drawImage(Images.PlayerNameBoard, posX,posY, rectWidth, rectHeight,null);
+	else if (!isPlayer1){
+		if (Images.PlayerNameBoardOpp != null){
+			g2d.drawImage(Images.PlayerNameBoardOpp, posX, posY, rectWidth,rectHeight,null);
+		}
+		else if(Images.PlayerNameBoard != null){
+		g2d.drawImage(Images.PlayerNameBoard, posX, posY, rectWidth,rectHeight,null);
+		}
 	}
 	else {
 		g2d.setStroke(new BasicStroke(5f));
 		g2d.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 128));
 		g2d.fillRect(posX, posY, rectWidth, rectHeight);
 		g2d.setColor(color);
-		g2d.drawRect(posX, posY, rectWidth, rectHeight);}
+		g2d.drawRect(posX, posY, rectWidth, rectHeight);
+	}
 	
 	
 		g2d.setFont(new Font("Adwaita Mono", Font.BOLD, rectHeight / 3));
 		FontMetrics fm = g2d.getFontMetrics();
-		int padding = rectWidth / 20, maxW = rectWidth / 2;
+		int padding = rectWidth / 8, maxW = rectWidth*3 / 8;
 		
-	// build wrapped lines
+
 	List<String> lines = new ArrayList<>();
 	for (String word : name.split(" ")) {
 		if (lines.isEmpty() || fm.stringWidth(lines.get(lines.size() - 1) + " " + word) > maxW)
@@ -242,7 +250,7 @@ public class GameBoard_State {
 	g2d.setColor(Color.WHITE);
 	int startY = posY + (rectHeight - fm.getHeight() * lines.size()) / 2 + fm.getAscent();
 	for (int i = 0; i < lines.size(); i++)
-		g2d.drawString(lines.get(i), posX + padding, startY + i * fm.getHeight());
+		g2d.drawString(lines.get(i), posX + padding, startY + i * (fm.getHeight()*2/3));
 
 	g2d.setColor(originColor);
 	g2d.setFont(originFont);
@@ -269,7 +277,7 @@ public class GameBoard_State {
 
 	g2d.drawRect(posX + (geo.caseSize), posY + (geo.caseSize / 2), wallH, wallW);
 
-	g2d.setColor(Color.BLACK); //
+	g2d.setColor(Color.WHITE); //
 	g2d.drawLine(posX + wallW + (geo.caseSize / 10), posY + wallH + (geo.caseSize / 10), // line between walls
 		posX + (geo.caseSize), posY - geo.caseSize / 10); //
 
@@ -326,15 +334,24 @@ public class GameBoard_State {
 	g2d.setStroke(original);
 	}
 
-	public void draw_player(Graphics2D g2d, int line, int col, Color color) {
+	public void draw_player(Graphics2D g2d, int line, int col, Color color, boolean isPlayer1) {
 	if (line < 0 || line > 8 || col < 0 || col > 8) {
 		return; // invalid position
+	}
+	int posX = geo.boardX + getTilePixel(col, geo.boardSize);
+	int posY = geo.boardY + getTilePixel(line, geo.boardSize);
+	if (isPlayer1 && Images.BluePawn != null){
+		g2d.drawImage(Images.BluePawn, posX, posY , geo.tileSize,geo.tileSize, null);
+		return;
+	}
+	else if (!isPlayer1 && Images.RedPawn != null){
+		g2d.drawImage(Images.RedPawn, posX, posY , geo.tileSize,geo.tileSize, null);
+		return;
 	}
 
 	Color original = g2d.getColor();
 
-	int posX = geo.boardX + getTilePixel(col, geo.boardSize);
-	int posY = geo.boardY + getTilePixel(line, geo.boardSize);
+	
 
 	g2d.setColor(color);
 	g2d.fillOval(posX, posY, geo.tileSize, geo.tileSize);
@@ -429,11 +446,18 @@ public class GameBoard_State {
 
 	// Draw pawn following the mouse
 	int size = geo.tileSize;
+	if (activePlayer ==1 && Images.BluePawn != null){
+		g2d.drawImage(Images.BluePawn, pc.getDragPixelX()-size/2, pc.getDragPixelY()-size/2, size,size,null);
+	}
+	else if (activePlayer ==2 && Images.RedPawn != null){
+		g2d.drawImage(Images.RedPawn, pc.getDragPixelX()-size/2, pc.getDragPixelY()-size/2, size,size,null);
+	}
+	else {
 	g2d.setColor(pawnColor);
 	g2d.fillOval(pc.getDragPixelX() - size / 2,
 		pc.getDragPixelY() - size / 2,
 		size, size);
-
+	}
 	}
 
 	private void drawValidMoveHighlights(Graphics2D g2d, BoardGeometry geo, boolean show_preview) {
@@ -442,7 +466,7 @@ public class GameBoard_State {
 		return;
 
 	Color originalPlayer = (modele.getActivePlayer() == 1) ? new Color(153, 153, 255) : new Color(255, 153, 153);
-	draw_player(g2d, pc.getPawnLine(), pc.getPawnCol(), originalPlayer);
+	draw_player(g2d, pc.getPawnLine(), pc.getPawnCol(), originalPlayer, modele.getActivePlayer() ==1);
 
 	if (show_preview) {
 		for (Move m : modele.getValidMoves())
