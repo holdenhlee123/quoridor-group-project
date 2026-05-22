@@ -1,8 +1,5 @@
 package AI;
 
-import Modele.*;
-import Structures.*;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -215,7 +212,7 @@ public class Estimator{
 	
 	//TODO add a bonus for having more walls than the opponent
 
-	public static int estimateM(QuoridorModele state, int player) {
+	public static int estimateAstar(QuoridorModele state, int player) {
 		int[][] d = Dijkstra(state, player);
 		if(player == 1){
 			return d[state.getLineP1()][state.getColumnP1()];
@@ -223,5 +220,21 @@ public class Estimator{
 			return d[state.getLineP2()][state.getColumnP2()];
 		}
 		// return AStar(state, player);
+	}
+
+	public static int estimateDijkstra(QuoridorModele state, int player) {
+		int v1,v2;
+		int[][] d = Dijkstra(state, player);
+		if(player == 1){
+			v1 = d[state.getLineP1()][state.getColumnP1()];
+			d = Dijkstra(state, 3-player);
+			v2 = d[state.getLineP2()][state.getColumnP2()];
+			return v1-v2;
+		}else{
+			v1 = d[state.getLineP2()][state.getColumnP2()];
+			d = Dijkstra(state, 3-player);
+			v2 = d[state.getLineP1()][state.getColumnP1()];
+			return v1-v2;
+		}
 	}
 }
