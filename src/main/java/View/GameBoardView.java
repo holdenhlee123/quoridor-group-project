@@ -16,6 +16,7 @@ public class GameBoardView {
   private Game gameBoard;
   private BoardGeometry geo;
   private GameBoard_State board;
+  private Color lastfontColor = Color.WHITE;
 
   int lastCaseSize = -1;
   int lastWidth = -1;
@@ -28,10 +29,11 @@ public class GameBoardView {
   }
 
   private void updateButtonsIfNeeded() {
-    if (geo.caseSize != lastCaseSize || lastWidth != gameBoard.getWidth() || lastHeight != gameBoard.getHeight()) {
+    if (geo.caseSize != lastCaseSize || lastWidth != gameBoard.getWidth() || lastHeight != gameBoard.getHeight() || lastfontColor!= OurConfiguration.FontColor()) {
       lastCaseSize = geo.caseSize;
       lastWidth = gameBoard.getWidth();
       lastHeight = gameBoard.getHeight();
+      lastfontColor = OurConfiguration.FontColor();
       buttons.clear(); // delete old button
 
       buttons.add(new MyButton((gameBoard.getWidth() - (geo.caseSize * 5 / 2)),

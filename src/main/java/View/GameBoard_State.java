@@ -33,6 +33,7 @@ public class GameBoard_State {
 
   private boolean show_Feedback = false;
   private boolean differentiatePlayersWalls = false;
+  private Color lastFontColor = Color.WHITE;
 
   public GameBoard_State(Game game) {
     this.gameBoard = game;
@@ -42,10 +43,11 @@ public class GameBoard_State {
 
   private void updateButtonsIfNeeded() {
 
-    if (geo.caseSize != lastCaseSize || lastWidth != gameBoard.getWidth() || lastHeight != gameBoard.getHeight()) {
+    if (geo.caseSize != lastCaseSize || lastWidth != gameBoard.getWidth() || lastHeight != gameBoard.getHeight() || lastFontColor != OurConfiguration.FontColor()) {
       lastCaseSize = geo.caseSize;
       lastWidth = gameBoard.getWidth();
       lastHeight = gameBoard.getHeight();
+      lastFontColor = OurConfiguration.FontColor();
       buttons.clear(); // delete old button
 
       buttons.add(new MyButton(gameBoard.getWidth() - (geo.caseSize * 5 / 2),
