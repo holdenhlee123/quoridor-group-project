@@ -1,7 +1,9 @@
 package View;
 
+import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Composite;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
@@ -30,6 +32,7 @@ public class GameBoard_State {
   private boolean show_player_preview;
 
   private boolean show_Feedback = false;
+  private boolean differentiatePlayersWalls = false;
 
   public GameBoard_State(Game game) {
     this.gameBoard = game;
@@ -361,13 +364,24 @@ public class GameBoard_State {
     for (int i = 0; i < modele.getDimension() * 2 - 1; i++) {
       for (int j = 0; j < modele.getDimension(); j++) {
         if (grid[i][j] != 0 && !wallSecondPart[i][j]) {
-          draw_oneWall(g2d, i, j, new Color(220, 180, 0), wallSecondPart);
+          draw_oneWall(g2d, i, j, new Color(220, 180, 0), wallSecondPart,true);
+          if (differentiatePlayersWalls){
+            Composite original = g2d.getComposite();
+            g2d.setComposite(AlphaComposite.SrcAtop);
+            if (grid[i][j] == 1){
+              draw_oneWall(g2d, i, j, new Color(0,0,255,155), wallSecondPart,false);
+            }
+            else if (grid[i][j] == 2){
+              draw_oneWall(g2d, i, j, new Color(255,0,0,155), wallSecondPart,false);
+            }
+            g2d.setComposite(original);
+          }
         }
       }
     }
   }
 
-  private void draw_oneWall(Graphics2D g2d, int line, int col, Color color, boolean[][] wallSecondPart) {
+  private void draw_oneWall(Graphics2D g2d, int line, int col, Color color, boolean[][] wallSecondPart, boolean useImage) {
     int px, py, wallWidth, wallHeight;
 
     if (line % 2 != 0) {
@@ -388,12 +402,12 @@ public class GameBoard_State {
       py = geo.boardY + getTilePixel(wallRow, geo.boardSize);
       wallWidth = geo.margin;
       wallHeight = (geo.boardSize * 7) / 37;
-      if (Images.WallVertical != null) {
+      if (useImage && Images.WallVertical != null) {
         g2d.drawImage(Images.WallVertical, px, py, wallWidth, wallHeight, null);
         return;
       }
     }
-    if (Images.Wall != null) {
+    if (useImage && Images.Wall != null) {
       g2d.drawImage(Images.Wall, px, py, wallWidth, wallHeight, null);
       return;
     }
@@ -482,6 +496,14 @@ public class GameBoard_State {
 
   public void hide_feedback() {
     this.show_Feedback = false;
+  }
+
+  public boolean getDifferentiateWalls(){
+    return differentiatePlayersWalls;
+  }
+
+  public void setDifferentiateWalls(boolean differentiateWalls){
+    differentiatePlayersWalls = differentiateWalls;
   }
 
   public void draw_last_turn_feedback(Graphics2D g2d, BoardGeometry geo) {

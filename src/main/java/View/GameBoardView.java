@@ -5,8 +5,8 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
-import Global.State;
 import Global.OurConfiguration;
+import Global.State;
 import Modele.QuoridorModele;
 import Structures.BoardGeometry;
 

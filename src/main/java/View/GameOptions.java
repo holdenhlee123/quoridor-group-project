@@ -13,7 +13,7 @@ public class GameOptions {
   private int lastCaseSize = -1;
   private VoidBoard voidBoard;
   private GameBoard_State gameBoard_State;
-  private boolean lastPreview = false;
+  private boolean anyButtonPressed = false;
 
   public GameOptions(Game game, GameBoard_State gameBoard_State) {
     this.boardGame = game;
@@ -24,9 +24,9 @@ public class GameOptions {
   private void updateButtonsIfNeeded() {
     int currentCaseSize = boardGame.getcaseSize();
     int fontsize = currentCaseSize * 2 / 3;
-    if (currentCaseSize != lastCaseSize || lastPreview != gameBoard_State.get_ShowPlayerPreview()) {
+    if (currentCaseSize != lastCaseSize || anyButtonPressed) {
       lastCaseSize = currentCaseSize;
-      lastPreview = gameBoard_State.get_ShowPlayerPreview();
+      anyButtonPressed =  false;
 
       buttons.clear(); // delete old button
 
@@ -56,10 +56,6 @@ public class GameOptions {
               boardGame.setState(State.BOARDGAME);
             }
           }));
-          
-          
-          
-
       buttons.add(new MyButton(positionButtonX,
           currentCaseSize / 2 + currentCaseSize * 2,
           currentCaseSize * 6,
@@ -83,10 +79,21 @@ public class GameOptions {
           gameBoard_State.get_ShowPlayerPreview() ? "Hide Preview" : "Show Preview",
           fontsize, () -> {
             gameBoard_State.set_ShowPlayerPreview(!gameBoard_State.get_ShowPlayerPreview());
+            anyButtonPressed = true;
           }));
 
       buttons.add(new MyButton(positionButtonX,
           currentCaseSize / 2 + currentCaseSize * 10,
+          currentCaseSize * 6,
+          currentCaseSize * 2,
+          gameBoard_State.getDifferentiateWalls() ? "Hide Walls Color" : "Show Walls Color",
+          fontsize, () -> {
+            gameBoard_State.setDifferentiateWalls(!gameBoard_State.getDifferentiateWalls());
+            anyButtonPressed = true;
+          }));
+
+      buttons.add(new MyButton(positionButtonX,
+          currentCaseSize / 2 + currentCaseSize * 12,
           currentCaseSize * 6,
           currentCaseSize * 2,
           "Return to Menu", fontsize, () -> boardGame.setState(State.MAIN_MENU)));
