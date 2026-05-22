@@ -1,6 +1,5 @@
 package View;
 
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,7 +50,7 @@ public class OptionsState {
   public void drawOptions(Graphics2D g2d) {
      g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
     updateButtonsIfNeeded();
-    g2d.setColor(Color.WHITE);
+    g2d.setColor(OurConfiguration.FontColor());
     for (MyButton button : buttons) {
       button.draw(g2d, false);
     }

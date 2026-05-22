@@ -1,18 +1,22 @@
 package Global;
 
+import java.awt.Color;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Properties;
 
 import View.Images;
 
 public class OurConfiguration {
   private Properties properties;
   private static OurConfiguration is_instance = null;
-  private static final List<String> Skins = Arrays.asList("Default", "Gaufre");
+  private static final List<String> Skins = Arrays.asList("Default", "Gaufre","prototype");
+  private static final boolean WhiteFont[] = {true, true, false};
   private static int skinNum = 0;
 
   private static String SKIN_CONFIG;
@@ -70,6 +74,9 @@ public class OurConfiguration {
       System.err.println("Failed to updateConfig");
     }
     Images.chooseImage();
+  }
+  public static Color FontColor(){
+    return WhiteFont[skinNum]? Color.WHITE : Color.BLACK;
   }
 
   public static OurConfiguration instance() {
