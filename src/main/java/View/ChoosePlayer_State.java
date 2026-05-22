@@ -42,7 +42,18 @@ public class ChoosePlayer_State {
 
             buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
         (gameMenuPrincipal.getHeight() - currentCaseSize * 6) + currentCaseSize * 3, currentCaseSize * 6, currentCaseSize * 2, "Return", currentCaseSize * 6 / 10,
-        () -> gameMenuPrincipal.setState(State.MAIN_MENU)));
+        () -> //gameMenuPrincipal.setState(State.MAIN_MENU)));
+            {
+            if(gameMenuPrincipal.getGameFile() == null ){
+              gameMenuPrincipal.setState(State.MAIN_MENU);
+            } else {
+                if(gameMenuPrincipal.getGameFile().modele.getWinningPlayer() != 0 ){
+                    gameMenuPrincipal.setState(State.GAMEOVER);
+                } else {
+                    gameMenuPrincipal.setState(State.GAME_OPTIONS);
+                }
+            }
+          }));
 
             updatePanelBounds();
         }

@@ -118,6 +118,7 @@ public class Game extends JComponent {
         // handle in the setState with handle___State()
         break;
       case GAME_OPTIONS:
+        choiceMenu.setVisible(false);
         mouseListener.setButtons(gameOptions.getButtons());
         gameOptions.drawGameOptions(g2d);
         break;
@@ -146,6 +147,7 @@ public class Game extends JComponent {
         gameBoard.drawGameBoard(g2d);
         break;
       case GAMEOVER:
+        choiceMenu.setVisible(false);
         mouseListener.setButtons(gameOver.getButtons());
         gameOver.setGameBoard(gameBoardView);
         gameOver.drawGameOver(g2d);
