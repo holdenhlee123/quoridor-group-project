@@ -14,6 +14,8 @@ public class ChoosePlayer_State {
     private Game gameMenuPrincipal;
     private VoidBoard voidBoard;
     private int lastCaseSize = -1;
+    private int lastHeight = -1;
+  private int lastWidth = -1;
     private int currentCaseSize;
     private String player1Name, player2Name;
 
@@ -36,8 +38,11 @@ public class ChoosePlayer_State {
 
     private void updateButtonsIfNeeded() {
         currentCaseSize = gameMenuPrincipal.getcaseSize();
-        if (currentCaseSize != lastCaseSize) {
-            lastCaseSize = currentCaseSize;
+        if (lastCaseSize != gameMenuPrincipal.getcaseSize() || lastWidth != gameMenuPrincipal.getWidth()
+        || lastHeight != gameMenuPrincipal.getHeight()) {
+      lastCaseSize = gameMenuPrincipal.getcaseSize();
+      lastWidth = gameMenuPrincipal.getWidth();
+      lastHeight = gameMenuPrincipal.getHeight();
             buttons.clear();
 
             buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
@@ -75,7 +80,7 @@ public class ChoosePlayer_State {
         voidBoard.drawVoidBoard(g2d, "Player 1", "Player 2");
 
         mainPanel.setVisible(true);
-        g2d.setColor(Color.WHITE);
+        g2d.setColor(OurConfiguration.FontColor());
         for (MyButton button : buttons) {
             button.draw(g2d,false);
         }

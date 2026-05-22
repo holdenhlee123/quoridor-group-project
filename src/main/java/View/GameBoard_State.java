@@ -11,6 +11,7 @@ import java.util.List;
 
 import Controller.PawnMouseController;
 import Controller.WallPreview;
+import Global.OurConfiguration;
 import Global.State;
 import Modele.QuoridorModele;
 import Structures.BoardGeometry;
@@ -244,7 +245,7 @@ public class GameBoard_State {
         lines.set(lines.size() - 1, lines.get(lines.size() - 1) + " " + word);
     }
 
-    g2d.setColor(Color.WHITE);
+    g2d.setColor(OurConfiguration.FontColor());
     int startY = posY + (rectHeight - fm.getHeight() * lines.size()) / 2 + fm.getAscent();
     for (int i = 0; i < lines.size(); i++)
       g2d.drawString(lines.get(i), posX + padding, startY + i * (fm.getHeight() * 2 / 3));
@@ -274,7 +275,7 @@ public class GameBoard_State {
 
     g2d.drawRect(posX + (geo.caseSize), posY + (geo.caseSize / 2), wallH, wallW);
 
-    g2d.setColor(Color.WHITE); //
+    g2d.setColor(OurConfiguration.FontColor()); //
     g2d.drawLine(posX + wallW + (geo.caseSize / 10), posY + wallH + (geo.caseSize / 10), // line between walls
         posX + (geo.caseSize), posY - geo.caseSize / 10); //
 
