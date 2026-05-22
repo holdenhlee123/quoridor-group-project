@@ -33,12 +33,6 @@ public class GameBoardView {
       lastHeight = gameBoard.getHeight();
       buttons.clear(); // delete old button
 
-      buttons.add(new MyButton(gameBoard.getWidth() - (geo.caseSize * 5 / 2),
-          (gameBoard.getHeight() - (geo.caseSize * 5 / 2)),
-          geo.caseSize * 2,
-          geo.caseSize * 2,
-          "?", geo.caseSize, () -> gameBoard.setState(State.HELP)));
-
       buttons.add(new MyButton((gameBoard.getWidth() - (geo.caseSize * 5 / 2)),
           geo.caseSize / 2,
           geo.caseSize * 2,
@@ -142,7 +136,7 @@ public class GameBoardView {
     board.draw_last_turn_feedback(g2d, geo);
 
     for (MyButton button : buttons) {
-      if (button.getString().equals("?") || button.getString().equals("≡")) {
+      if (button.getString().equals("≡")) {
         button.draw_circle(g2d);
       } else {
         button.draw(g2d, false);

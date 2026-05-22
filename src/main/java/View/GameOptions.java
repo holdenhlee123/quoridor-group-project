@@ -37,13 +37,28 @@ public class GameOptions {
           currentCaseSize / 2,
           currentCaseSize * 2,
           currentCaseSize * 2,
-          "≡", currentCaseSize, () -> boardGame.setState(State.BOARDGAME)));
+          "≡", currentCaseSize, () -> {
+            if(boardGame.getGameFile().modele.getWinningPlayer() != 0 ){
+              boardGame.setState(State.BOARDGAME_VIEW);
+            } else {
+              boardGame.setState(State.BOARDGAME);
+            }
+          }));
 
       buttons.add(new MyButton(positionButtonX,
           currentCaseSize / 2,
           currentCaseSize * 6,
           currentCaseSize * 2,
-          "Resume Game", fontsize, () -> boardGame.setState(State.BOARDGAME)));
+          "Resume Game", fontsize, () -> {
+            if(boardGame.getGameFile().modele.getWinningPlayer() != 0 ){
+              boardGame.setState(State.BOARDGAME_VIEW);
+            } else {
+              boardGame.setState(State.BOARDGAME);
+            }
+          }));
+          
+          
+          
 
       buttons.add(new MyButton(positionButtonX,
           currentCaseSize / 2 + currentCaseSize * 2,
