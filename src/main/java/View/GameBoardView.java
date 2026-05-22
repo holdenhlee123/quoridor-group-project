@@ -85,7 +85,7 @@ public class GameBoardView {
   }
 
   public void updateGeometryIfNeeded() {
-    System.out.println("Updated geometry, width =" + gameBoard.getWidth());
+    board.updateGeometryIfNeeded();
     geo = new BoardGeometry(gameBoard.getcaseSize(), gameBoard.getWidth(), gameBoard.getHeight());
   }
 
