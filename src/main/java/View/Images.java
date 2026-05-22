@@ -27,7 +27,7 @@ public final class Images {
 
   public static Image PlayerNameBoard = loadImagePlayerNameBoard("PlayerNameBoard");
   public static Image PlayerNameBoardOpp = loadImagePlayerNameBoard("PlayerNameBoardOpp");
-  public static Image PlayerNameBoardActive = loadImagePlayerNameBoard("PLayerNameBoardActive");
+  public static Image PlayerNameBoardActive = loadImagePlayerNameBoard("PlayerNameBoardActive");
   public static Image ButtonON = loadImageButton("ButtonON");
   public static Image ButtonOFF = loadImageButton("ButtonOFF");
 
@@ -121,7 +121,7 @@ public final class Images {
     background = loadImageTable("Background");
     PlayerNameBoard = loadImagePlayerNameBoard("PlayerNameBoard");
     PlayerNameBoardOpp = loadImagePlayerNameBoard("PlayerNameBoardOpp");
-    PlayerNameBoardActive = loadImagePlayerNameBoard("PLayerNameBoardActive");
+    PlayerNameBoardActive = loadImagePlayerNameBoard("PlayerNameBoardActive");
     ButtonON = loadImageButton("ButtonON");
     ButtonOFF = loadImageButton("ButtonOFF");
   }
