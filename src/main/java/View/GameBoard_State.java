@@ -88,7 +88,7 @@ public class GameBoard_State {
           gameBoard.getHeight() / 2 + geo.caseSize * 3,
           geo.caseSize * 10,
           geo.caseSize * 3,
-          "HINT", geo.caseSize * 2, () -> {
+          "HINT", geo.caseSize * 3 / 2, () -> {
             System.out.println("TO the direction of victory!!!! ");
           }));
 
@@ -165,7 +165,7 @@ public class GameBoard_State {
 
     drawValidMoveHighlights(g2d, geo, show_player_preview);
     drawDraggedPawn(g2d, geo);
-
+    g2d.setColor(OurConfiguration.FontColor());
     for (MyButton button : buttons) {
       if (button.getString().equals("?") || button.getString().equals("≡")) {
         button.draw_circle(g2d);

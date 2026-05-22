@@ -26,18 +26,18 @@ public class GameOverState {
     this.buttons = new ArrayList<>();
   }
 
-  public void setGameBoard(GameBoardView gameBoardView){
+  public void setGameBoard(GameBoardView gameBoardView) {
     this.gameBoard = gameBoardView;
   }
 
   private void updateButtonsIfNeeded() {
     int currentCaseSize = boardGame.getcaseSize();
-    int fontsize = currentCaseSize *6/10;
+    int fontsize = currentCaseSize * 6 / 10;
     if (currentCaseSize != lastCaseSize || boardGame.getHeight() != lastHeight || boardGame.getWidth() != lastWidth) {
       lastCaseSize = currentCaseSize;
       lastWidth = boardGame.getWidth();
       lastHeight = boardGame.getHeight();
-      fontsize = currentCaseSize *6/10;
+      fontsize = currentCaseSize * 6 / 10;
       buttons.clear(); // delete old button
 
       int positionButtonX = boardGame.getWidth() / 2 - currentCaseSize * 4;
@@ -75,14 +75,14 @@ public class GameOverState {
     gameBoard.DrawViewBoard(g2d);
     DrawMessageVictory(g2d);
     for (MyButton button : buttons) {
-      button.draw(g2d,false);
+      button.draw(g2d, false);
     }
   }
 
   private void DrawMessageVictory(Graphics2D g2d) {
     int winner = boardGame.getGameFile().modele.getWinningPlayer();
     // draw color of the winner
-    if(firstTime){
+    if (firstTime) {
       player = boardGame.getGameFile().player2Name;
       colorWinner = new Color(255, 0, 0, 80);
       if (winner == 1) {
@@ -94,13 +94,13 @@ public class GameOverState {
     g2d.setColor(colorWinner);
     g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
     // draw message of victory
-    g2d.setColor(OurConfiguration.FontColor());
+    g2d.setColor(Color.WHITE);
     g2d.setFont(new Font("Adwaita Mono", Font.BOLD, boardGame.getcaseSize() * 2));
     String message = player + " has won!";
     FontMetrics fontMetrics = g2d.getFontMetrics();
     int messageLargeur = fontMetrics.stringWidth(message);
     g2d.drawString(message, (boardGame.getWidth() - messageLargeur) / 2, boardGame.getHeight() / 4);
-    
+
   }
 
   public List<MyButton> getButtons() {

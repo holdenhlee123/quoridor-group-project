@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import Global.State;
+import Global.OurConfiguration;
 import Modele.QuoridorModele;
 import Structures.BoardGeometry;
 
@@ -135,6 +136,7 @@ public class GameBoardView {
 
     board.draw_last_turn_feedback(g2d, geo);
 
+    g2d.setColor(OurConfiguration.FontColor());
     for (MyButton button : buttons) {
       if (button.getString().equals("≡")) {
         button.draw_circle(g2d);
