@@ -1,9 +1,11 @@
 package View;
 
-import Global.State;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
+
+import Global.State;
 
 public class GameOptions {
   private List<MyButton> buttons;
@@ -94,7 +96,7 @@ public class GameOptions {
       if (button.getString().equals("≡")) {
         button.draw_circle(g2d);
       } else {
-        button.draw(g2d);
+        button.draw(g2d,true);
       }
     }
   }

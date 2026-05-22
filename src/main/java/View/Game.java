@@ -1,13 +1,25 @@
 package View;
 
-import Controller.*;
-import Global.*;
-import Structures.Gamefile;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.MultipleGradientPaint.CycleMethod;
+import java.awt.RadialGradientPaint;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
-import javax.swing.*;
+
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+
+import Controller.Keyboard;
+import Controller.Mouse;
+import Controller.PawnMouseController;
+import Controller.WallMouseController;
+import Controller.WallPreview;
+import Global.State;
+import Structures.Gamefile;
 
 public class Game extends JComponent {
   private Gamefile gameFile;
@@ -28,6 +40,8 @@ public class Game extends JComponent {
   private GameOptions gameOptions;
   private HelpState gameHelp;
   private GameOverState gameOver;
+  private OptionsState options;
+  private GameBoardView gameBoardView;
   private Mouse mouseListener;
   private Keyboard keyboardListener;
 
@@ -77,6 +91,10 @@ public class Game extends JComponent {
     gameHelp = new HelpState(this);
 
     gameOver = new GameOverState(this);
+
+    gameBoardView = new GameBoardView(this, gameBoard);
+
+    options = new OptionsState(this);
   }
 
   @Override
@@ -103,6 +121,10 @@ public class Game extends JComponent {
         mouseListener.setButtons(gameOptions.getButtons());
         gameOptions.drawGameOptions(g2d);
         break;
+      case OPTIONS:
+        mouseListener.setButtons(options.getButtons());
+        options.drawOptions(g2d);
+        break;
       case CREDITS:
         mouseListener.setButtons(credit.getButtons());
         credit.drawCredits(g2d);
@@ -125,7 +147,13 @@ public class Game extends JComponent {
         break;
       case GAMEOVER:
         mouseListener.setButtons(gameOver.getButtons());
+        gameOver.setGameBoard(gameBoardView);
         gameOver.drawGameOver(g2d);
+        break;
+      case BOARDGAME_VIEW:
+        gameHelp.setVisible(false);
+        mouseListener.setButtons(gameBoardView.getButtons());
+        gameBoardView.DrawViewBoard(g2d);
         break;
       case QUIT:
         System.exit(1);
@@ -178,17 +206,8 @@ public class Game extends JComponent {
     } else {
       this.currentState = newState;
       if ((newState == State.BOARDGAME) && wallController != null) {
-        updateWallControllerGeometry();
       }
     }
-    repaint();
-  }
-
-  private void updateWallControllerGeometry() {
-    int rectWidth = caseSize * 21;
-    int boardX = (getWidth() / 2) - (rectWidth / 5);
-    int boardY = caseSize / 2;
-    wallController.updateGeometry(boardX, boardY, caseSize);
   }
 
   private void initBasicValue() {

@@ -1,12 +1,16 @@
 package View;
 
-import Global.State;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
+
 import javax.swing.JEditorPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+
+import Global.State;
 
 public class HelpState {
 
@@ -61,7 +65,7 @@ public class HelpState {
       if (button.getString().equals("?")) {
         button.draw_circle(g2d);
       } else {
-        button.draw(g2d);
+        button.draw(g2d,true);
       }
     }
   }
