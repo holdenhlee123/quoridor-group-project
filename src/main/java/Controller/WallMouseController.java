@@ -131,7 +131,7 @@ public class WallMouseController extends MouseAdapter {
         if (modele.canPlaceWall(wall.getLine(), wall.getColumn())) {
           modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()));
           wallPreview.hide();
-          game.playAITurnIfNeeded();
+          game.doAITurnIfNeeded();
           game.repaint();
         }
       }

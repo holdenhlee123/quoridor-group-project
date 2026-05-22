@@ -30,7 +30,7 @@ public class AINegamax extends AI{
 	/*I think AI shouldn't have player number, should just give the best turn for current player. to be discussed*/
 
 	@Override
-	public Turn getTurn() {	
+	public Turn getTurn() throws InterruptedException {	
 		// Vérification que c'est à l'IA à jouer
 		if(currentState.getActivePlayer() != playerNum) {
 			System.err.println("It is not the AI's turn!");
@@ -53,7 +53,7 @@ public class AINegamax extends AI{
 		}
 	}
 	
-	private Turn maxTurn(QuoridorModele state, int player, int depth) {
+	private Turn maxTurn(QuoridorModele state, int player, int depth) throws InterruptedException {
 		// A partir de l'état 'state',
 		// renvoyer un coup parmi les CHOICES meilleurs coups pour le joueur 'player'
 		// en cherchant 'depth' coups dans l'avenir
@@ -106,13 +106,15 @@ public class AINegamax extends AI{
 		return answer;
 	}
 
-	private int maxScoreAvg(QuoridorModele state, int player, int depth) {
+	private int maxScoreAvg(QuoridorModele state, int player, int depth) throws InterruptedException {
 		count++;
 		
 		// A partir de l'état 'state',
 		// renvoyer la meilleure valeur possible pour 'player' (le joueur dont c'est le tour)
 		// après 'depth' coups 
 		// en supposant que chaque joueur fait le meilleur coup pour lui-même (avec negamax)
+		
+		if (Thread.interrupted()) throw new InterruptedException();
 		
 		int otherPlayer = ((player == 1) ? 2 : 1);
 

@@ -8,7 +8,6 @@ import java.awt.MultipleGradientPaint.CycleMethod;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import javax.swing.*;
-import AI.AI;
 
 public class Game extends JComponent {
   private Gamefile gameFile;
@@ -35,8 +34,8 @@ public class Game extends JComponent {
   private Timer timerGlow;
   private float glowingState = (float) Math.PI;
 
-  private AIMaker controller_AI;
-  private boolean aiTurn=false;
+  private AIMaker aiMaker;
+  private AIController aiControl;
 
   public Game(JFrame parentFrame) {
     this.parentFrame = parentFrame;
@@ -81,6 +80,8 @@ public class Game extends JComponent {
     gameHelp = new HelpState(this);
 
     gameOver = new GameOverState(this);
+    
+    aiControl = new AIController(this);
   }
 
   @Override
@@ -181,15 +182,18 @@ public class Game extends JComponent {
       handleSavingState();
     } else {
       this.currentState = newState;
+      if(newState == State.GAME_OPTIONS && aiControl != null) {
+    	aiControl.pauseTurnTimer();
+      }
       if ((newState == State.BOARDGAME) && wallController != null) {
         updateWallControllerGeometry();
-        playAITurnIfNeeded();
+        doAITurnIfNeeded();
       }
     }
     repaint();
   }
 
-  private void updateWallControllerGeometry() {
+private void updateWallControllerGeometry() {
     int rectWidth = caseSize * 21;
     int boardX = (getWidth() / 2) - (rectWidth / 5);
     int boardY = caseSize / 2;
@@ -220,7 +224,7 @@ public class Game extends JComponent {
 
   public void setGame(Gamefile game) {
     this.gameFile = game;
-    this.controller_AI = new AIMaker(game);
+    this.aiMaker = new AIMaker(game);
   }
 
   public Gamefile getGameFile() {
@@ -258,26 +262,25 @@ public class Game extends JComponent {
   }
 
   public boolean isCurrentPlayerAI() {
-    return controller_AI != null && controller_AI.isCurrentPlayerAI(gameFile.modele);
+    return aiMaker != null && aiMaker.isCurrentPlayerAI(gameFile.modele);
   }
 
-  public void playAITurnIfNeeded() {
-    if(controller_AI == null){
+  public void doAITurnIfNeeded() {
+    if(aiControl == null || aiMaker == null || !aiMaker.isCurrentPlayerAI(gameFile.modele)){
       return;
     }
-    aiTurn = true;
-
-    Timer timer = new Timer(500, e -> {
-      ((Timer) e.getSource()).stop();
-
-      controller_AI.playAITurnIfNeeded(gameFile.modele);
-      aiTurn=false;
-
-      playAITurnIfNeeded();
-    });
-
-    timer.setRepeats(false);
-    timer.start();
+    aiControl.requestTurnIfNecessary(gameFile.modele, aiMaker.getCurrentAI(gameFile.modele));
+  }
+  
+  public void playAITurn(Turn t) {
+	if (gameFile.modele.validTurn(t)) {
+	  gameFile.modele.playTurn(t);
+	  if(aiMaker.isCurrentPlayerAI(gameFile.modele)) {
+		doAITurnIfNeeded();	
+	  }
+	} else {
+	  System.err.println("Invalid move attempted by AICalculator");
+	}
   }
 
   public Gamefile get_gamefile(){

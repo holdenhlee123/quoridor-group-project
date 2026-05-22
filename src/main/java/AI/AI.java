@@ -16,7 +16,7 @@ public abstract class AI {
 		}
 	}
 	
-	public Turn getTurn() {
+	public Turn getTurn() throws InterruptedException {
 		System.err.println("getTurn() non implémenté");
 		return null;
 	}
