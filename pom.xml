@@ -57,6 +57,9 @@
                 <version>3.7.1</version>
 
                 <configuration>
+
+                    <appendAssemblyId>false</appendAssemblyId>
+
                     <archive>
                         <manifest>
                             <mainClass>Main</mainClass>
