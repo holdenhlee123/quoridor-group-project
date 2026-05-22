@@ -13,13 +13,12 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
-import Controller.Keyboard;
-import Controller.Mouse;
-import Controller.PawnMouseController;
-import Controller.WallMouseController;
-import Controller.WallPreview;
-import Global.State;
-import Structures.Gamefile;
+import Controller.*;
+import Structures.*;
+
+import Global.*;
+
+import AI.AI;
 
 public class Game extends JComponent {
   private Gamefile gameFile;
@@ -47,6 +46,9 @@ public class Game extends JComponent {
 
   private Timer timerGlow;
   private float glowingState = (float) Math.PI;
+
+  private AIMaker controller_AI;
+  private boolean aiTurn=false;
 
   public Game(JFrame parentFrame) {
     this.parentFrame = parentFrame;
@@ -206,6 +208,7 @@ public class Game extends JComponent {
     } else {
       this.currentState = newState;
       if ((newState == State.BOARDGAME) && wallController != null) {
+        playAITurnIfNeeded();
       }
     }
   }
@@ -234,6 +237,7 @@ public class Game extends JComponent {
 
   public void setGame(Gamefile game) {
     this.gameFile = game;
+    this.controller_AI = new AIMaker(game);
   }
 
   public Gamefile getGameFile() {
@@ -269,4 +273,33 @@ public class Game extends JComponent {
     g2d.setPaint(new RadialGradientPaint(center, width, center, dist, colors, CycleMethod.NO_CYCLE));
     g2d.fillRect(x - width, y - height, width * 4, height * 4);
   }
+
+  public boolean isCurrentPlayerAI() {
+    return controller_AI != null && controller_AI.isCurrentPlayerAI(gameFile.modele);
+  }
+
+  public void playAITurnIfNeeded() {
+    if(controller_AI == null){
+      return;
+    }
+    aiTurn = true;
+
+    Timer timer = new Timer(500, e -> {
+      ((Timer) e.getSource()).stop();
+
+      controller_AI.playAITurnIfNeeded(gameFile.modele);
+      aiTurn=false;
+
+      playAITurnIfNeeded();
+    });
+
+    timer.setRepeats(false);
+    timer.start();
+  }
+
+  public Gamefile get_gamefile(){
+    return gameFile;
+  }
+
+
 }

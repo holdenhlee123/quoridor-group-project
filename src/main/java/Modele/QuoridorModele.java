@@ -28,7 +28,19 @@ public class QuoridorModele implements Cloneable, Serializable {
   private boolean forbiddenWallsP2[][];
   private boolean p1IsAI = false, p2isAI = false;
 
-  private Turn lastTurn;
+  private Turn lastTurn=null;
+
+  private static final Random rand = new Random(67);
+
+  private static final long[][] P1_POSITION_HASH = new long[9][9];
+  private static final long[][] P2_POSITION_HASH = new long[9][9];
+
+  private static final long[] P1_WALL_COUNT_HASH = new long[11];
+  private static final long[] P2_WALL_COUNT_HASH = new long[11];
+
+  private static final long[][] WALL_HASH = new long[17][9];
+
+  private static final long ACTIVE_PLAYER_HASH = rand.nextLong();
 
   public QuoridorModele() {
     tableMur = new int[17][9];
@@ -70,8 +82,27 @@ public class QuoridorModele implements Cloneable, Serializable {
       forbiddenWallsP1[i][4] = true;
       forbiddenWallsP2[i][4] = true;
     }
-
   }
+
+static {
+  for(int i = 0; i < 9; i++) {
+        for(int j = 0; j < 9; j++) {
+            P1_POSITION_HASH[i][j] = rand.nextLong();
+            P2_POSITION_HASH[i][j] = rand.nextLong();
+        }
+    }
+
+    for(int i = 0; i < 17; i++) {
+        for(int j = 0; j < 9; j++) {
+            WALL_HASH[i][j] = rand.nextLong();
+        }
+    }
+
+    for(int i = 0; i <= 10; i++) {
+        P1_WALL_COUNT_HASH[i] = rand.nextLong();
+        P2_WALL_COUNT_HASH[i] = rand.nextLong();
+    }
+}
 
   public void setWhoseTurn(int WhoseTurnIsIt) {
     if (WhoseTurnIsIt == 1) {
@@ -328,7 +359,7 @@ public class QuoridorModele implements Cloneable, Serializable {
       }
       cur = par;
     }
-
+    // System.err.println("FORBIDEN WALLS UPUDATED");
   }
 
   // alt for heuristicBFSCanReach
@@ -457,8 +488,10 @@ public class QuoridorModele implements Cloneable, Serializable {
 
     if (t.isMove()) {
       lastTurn = new Move(getLineActivePlayer(), getColummActivePlayer());
+      lastTurn = new Move(getLineActivePlayer(), getColummActivePlayer());
       playMove(t.getLine(), t.getColumn());
     } else if (t.isWallPlacement()) {
+      lastTurn = t;
       lastTurn = t;
       placeWall(t.getLine(), t.getColumn());
     }
@@ -547,7 +580,7 @@ public class QuoridorModele implements Cloneable, Serializable {
       return 2;
   }
 
-  public Turn getLastTurn() {
+  public Turn get_last_turn(){
     return lastTurn;
   }
 
@@ -564,7 +597,6 @@ public class QuoridorModele implements Cloneable, Serializable {
   }
 
   public boolean canUndo() {
-
     return !(undoStack.isEmpty() || (isJoueur1 && p1IsAI) || (!isJoueur1 && p2isAI));
   }
 
@@ -614,6 +646,8 @@ public class QuoridorModele implements Cloneable, Serializable {
     }
     updateForbiddenWalls(true, lJ1, cJ1);
     updateForbiddenWalls(false, lJ2, cJ2);
+    updateForbiddenWalls(true, lJ1, cJ1);
+    updateForbiddenWalls(false, lJ2, cJ2);
     isJoueur1 = !isJoueur1;
 
   }
@@ -645,6 +679,61 @@ public class QuoridorModele implements Cloneable, Serializable {
       redoSingular();
     } else
       redoSingular();
+  }
+
+
+  //same as getValidTurns but we delete some useless wall that are not near the players
+  public List<Turn> get_AroundValidTurns(){
+    List<Turn> validTurns = new ArrayList<>();
+
+    // add valid moves
+    int currLigne = isJoueur1 ? lJ1 : lJ2;
+    int currCol = isJoueur1 ? cJ1 : cJ2;
+    int joueurNum = isJoueur1 ? 1 : 2;
+    List<Move> validMoves = getValidMovesHypothetical(currLigne, currCol, joueurNum);
+    Iterator<Move> it = validMoves.iterator();
+    while (it.hasNext())
+      validTurns.add(it.next());
+
+    // add valid wall placements
+    int oppLine = isJoueur1 ? lJ2 : lJ1;
+    int oppCol = isJoueur1 ? cJ2 : cJ1;
+
+    for (int i = 0; i < dim * 2 - 1; i++) {
+      for (int j = 0; j < dim; j++) {
+        if((i <= currLigne*2+3 && i >= currLigne*2-3 && j >= currCol-1 && j <= currCol+1) ||
+            (i <= oppLine*2+3 && i >= oppLine*2-3 && j >= oppCol-1 && j <= oppCol+1)){
+          WallPlacement w = new WallPlacement(i, j);
+          if (validTurn(w)){
+            validTurns.add(w);
+          }
+        }
+      }
+    }
+    return validTurns;
+
+  }
+
+  public int hash_state() {
+      int hash = 0;
+
+      if(isJoueur1) {
+          hash ^= ACTIVE_PLAYER_HASH;
+      }
+      hash ^= P1_POSITION_HASH[lJ1][cJ1];
+      hash ^= P2_POSITION_HASH[lJ2][cJ2];
+
+      hash ^= P1_WALL_COUNT_HASH[nbMursJ1];
+      hash ^= P2_WALL_COUNT_HASH[nbMursJ2];
+
+      for(int i = 0; i < tableMur.length; i++) {
+          for(int j = 0; j < tableMur[0].length; j++) {
+              if(tableMur[i][j] != 0) {
+                  hash ^= WALL_HASH[i][j];
+              }
+          }
+      }
+      return hash;
   }
 
   public void clear_lastTurn(){

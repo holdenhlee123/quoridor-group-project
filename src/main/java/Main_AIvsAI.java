@@ -1,5 +1,5 @@
 import AI.*;
-import Controller.Controller_AI;
+import Controller.AIMaker;
 import Modele.*;
 import Structures.*;
 import java.util.*;
@@ -15,8 +15,8 @@ public class Main_AIvsAI {
         System.out.println("Usage: java Main_AIvsAI <difficulty AI1> <difficulty AI2>");
         return;
     }
-    AI ai1 = Controller_AI.MakeAI(1, Integer.parseInt(args[0]));
-    AI ai2 = Controller_AI.MakeAI(2, Integer.parseInt(args[1]));
+    AI ai1 = AIMaker.MakeAI(1, Integer.parseInt(args[0]));
+    AI ai2 = AIMaker.MakeAI(2, Integer.parseInt(args[1]));
     while (true) {
       for (int i = 0; i < modele.getDimension(); i++) {
         // row of squares

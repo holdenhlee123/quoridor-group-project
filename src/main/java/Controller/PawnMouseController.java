@@ -6,6 +6,7 @@ import Structures.BoardGeometry;
 import View.Game;
 import View.GameBoard_State;
 import Global.State;
+import AI.AI;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -101,6 +102,7 @@ public class PawnMouseController extends MouseAdapter {
 				}
 				if (m != null && modele.validTurn(m)){
 					modele.playTurn(m);
+					game.playAITurnIfNeeded();
 				}
 
 		}
@@ -140,6 +142,7 @@ public class PawnMouseController extends MouseAdapter {
 
 			if(modele.validTurn(move)){
 				modele.playTurn(move);
+				game.playAITurnIfNeeded();
 			}
 		}
 		isDragging = false;

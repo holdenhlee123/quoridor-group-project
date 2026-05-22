@@ -26,4 +26,9 @@ public class EvaluatedTurn implements Comparable<EvaluatedTurn>{
 		else
 			return 0;
 	}
+	
+	@Override
+	public String toString() {
+		return this.turn.toString() + " (" + this.value + ")";
+	}
 }

@@ -144,20 +144,20 @@ public class WallMouseController extends MouseAdapter {
 		game.repaint();
 	}
 
-	@Override
-	public void mouseClicked(MouseEvent e) {
-		if (modele != null) {
-			if (wallPreview.getVisible()) {
-				WallPlacement wall = new WallPlacement(wallPreview.getLine(), wallPreview.getCol());
-				if (modele.canPlaceWall(wall.getLine(), wall.getColumn())) {
-					modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()));
-					wallPreview.hide();
-					game.repaint();
-				}
-			}
+  @Override
+  public void mouseClicked(MouseEvent e) {
+	if (modele != null) {
+	  if (wallPreview.getVisible()) {
+		WallPlacement wall = new WallPlacement(wallPreview.getLine(), wallPreview.getCol());
+		if (modele.canPlaceWall(wall.getLine(), wall.getColumn())) {
+		  modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()));
+		  wallPreview.hide();
+		  game.playAITurnIfNeeded();
+		  game.repaint();
 		}
+	  }
 	}
-
+  }
 
 	public void set_modele(QuoridorModele mod) {
 		this.modele = mod;

@@ -28,4 +28,18 @@ public abstract class Turn implements Serializable {
   public boolean isWallPlacement() {
     return type == 1;
   }
+  
+  @Override 
+  public boolean equals(Object o) {
+	  if(!(o instanceof Turn))
+		  return false;
+	  
+	  Turn ot = (Turn) o;
+	  if(this.line == ot.line
+	  && this.column == ot.column
+	  && this.type == ot.type)
+		  return true;
+	  else
+		  return false;
+  }
 }

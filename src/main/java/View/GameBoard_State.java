@@ -66,7 +66,6 @@ public class GameBoard_State {
             if (modele != null) {
               modele.undo();
               modele.clear_lastTurn();
-              gameBoard.repaint();
             }
           }));
 
@@ -484,16 +483,17 @@ public class GameBoard_State {
   }
 
   public void draw_last_turn_feedback(Graphics2D g2d, BoardGeometry geo) {
-    if (!show_Feedback && modele.getLastTurn() == null)
+    if (!show_Feedback && modele.get_last_turn() == null)
       return;
 
-    Turn lastTurn = modele.getLastTurn();
+	  Turn lastTurn = modele.get_last_turn();
     if (lastTurn.isMove()) {
       QuoridorModele modele = gameBoard.getGameFile().modele;
       int preview_onPlayer = (modele.getActivePlayer() == 1 ? 2 : 1);
 
       int currentLine = (preview_onPlayer == 1) ? modele.getLineP1() : modele.getLineP2();
       int currentCol = (preview_onPlayer == 1) ? modele.getColumnP1() : modele.getColumnP2();
+
 
       int x1 = geo.boardX + getTilePixel(lastTurn.getColumn(), geo.boardSize) + geo.tileSize / 2;
       int y1 = geo.boardY + getTilePixel(lastTurn.getLine(), geo.boardSize) + geo.tileSize / 2;
@@ -503,7 +503,7 @@ public class GameBoard_State {
 
       Stroke original = g2d.getStroke();
       g2d.setStroke(new BasicStroke(geo.tileSize / 5f));
-      g2d.setColor(new Color(0, 255, 0, 75));
+      g2d.setColor(new Color(0, 255, 0, 75)); // GREEN
       g2d.drawLine(x1, y1, x2, y2);
 
       int dotSize = geo.tileSize / 3;
