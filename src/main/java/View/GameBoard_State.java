@@ -25,7 +25,7 @@ public class GameBoard_State {
   int lastHeight = -1;
   private WallPreview wallPreview;
   private QuoridorModele modele;
-  private BoardGeometry geo;
+  protected BoardGeometry geo;
   private boolean show_player_preview;
 
   private boolean show_Feedback = false;
