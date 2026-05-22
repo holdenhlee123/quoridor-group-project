@@ -21,7 +21,12 @@ public class AITest {
 	public void testRandomValidity() {
 		AI ai = new AIRandom();
 		ai.loadState(modele);
-		Turn t = ai.getTurn();
+		Turn t = null;
+		try {
+			t = ai.getTurn();
+		} catch (InterruptedException e) {
+			fail("Interrupted (somehow?)");
+		}
 		assertTrue(modele.validTurn(t));
 	}
 	
@@ -30,7 +35,12 @@ public class AITest {
 		AINegamaxAlphaBeta ai = new AINegamaxAlphaBeta();
 		ai.loadState(modele);
 		ai.setNumPlayer(1);
-		Turn t = ai.getTurn();
+		Turn t = null;
+		try {
+			t = ai.getTurn();
+		} catch (InterruptedException e) {
+			fail("Interrupted (somehow?)");
+		}
 		assertTrue(modele.validTurn(t));
 	}
 	//(depth 3)
@@ -59,9 +69,19 @@ public class AITest {
 			n.setNumPlayer(modele.getActivePlayer());
 			nab.setNumPlayer(modeleab.getActivePlayer());
 			
-			Turn nTurn = n.getTurn();
+			Turn nTurn = null;
+			try {
+				nTurn = n.getTurn();
+			} catch (InterruptedException e) {
+				fail("Interrupted (somehow?)");
+			}
 			System.out.println("negamax does " + nTurn);
-			Turn nabTurn = nab.getTurn();
+			Turn nabTurn = null;
+			try {
+				nabTurn = nab.getTurn();
+			} catch (InterruptedException e) {
+				fail("Interrupted (somehow?)");
+			}
 			System.out.println("negamax AB does " + nabTurn);
 			assertTrue(nTurn.equals(nabTurn));
 			

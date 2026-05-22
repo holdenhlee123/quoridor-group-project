@@ -3,7 +3,6 @@ package Controller;
 import AI.*;
 import Modele.QuoridorModele;
 import Structures.Gamefile;
-import Structures.Turn;
 
 public class AIMaker{
 	private AI player_AI1;
@@ -23,14 +22,12 @@ public class AIMaker{
 				ai = new AINaiveWalker();
 				break;
 			case 1:
-				System.err.println("I'm AI " + whoIAm + " and i use nega algo");
-				ai = new AINegamax();
+				System.err.println("I'm AI " + whoIAm + " and i use negamax (AB) algo");
+				ai = new AINegamaxAlphaBeta();
 				break;
 			case 2:
-				System.err.println("I'm AI " + whoIAm + " and i use nega AB algo");
-				ai = new AINegamaxAlphaBeta();
-//				System.err.println("I'm AI " + whoIAm + " and i am DAVIN");
-//				ai = new AI_Davin();
+				System.err.println("I'm AI " + whoIAm + " and i am DAVIN");
+				ai = new AI_Davin();
 				break;
 			case 3:
 				System.out.println("testAI_001");
@@ -49,38 +46,7 @@ public class AIMaker{
 		return getCurrentAI(modele) != null;
 	}
 
-	private AI getCurrentAI(QuoridorModele modele) {
+	public AI getCurrentAI(QuoridorModele modele) {
 		return modele.getActivePlayer() == 1 ? player_AI1 : player_AI2;
 	}
-
-	public void playAITurnIfNeeded(QuoridorModele modele) {
-		AI ai = getCurrentAI(modele);
-
-		if (ai == null || modele.getWinningPlayer() != 0) {
-			return;
-		}
-
-		ai.loadState(modele);
-		Turn turn = ai.getTurn();
-
-		if (turn != null && modele.validTurn(turn)) {
-			modele.playTurn(turn);
-			return;
-		}
-		return;
-	}
-
-
-  /*@Override
-  public void miseAJour() {
-	Turn turn;
-	if (modele.getJoueurActuel() == whoIAm && !modele.estFini()) {
-	  try {
-		ai.coupAdversaire(modele.getGaufre());
-	  } catch (Exception e) {
-	  }
-	  turn = ai.coupAJouer();
-	  modele.jouerCoupSansHistorique(turn.ligne, turn.colonne);
-	}
-  }*/
 }
