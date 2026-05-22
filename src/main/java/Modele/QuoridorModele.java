@@ -1,6 +1,9 @@
 package Modele;
 
 import java.util.*;
+
+import AI.Estimator;
+
 import java.io.*;
 import Structures.*;
 
@@ -483,6 +486,7 @@ static {
       lastTurn = t;
       placeWall(t.getLine(), t.getColumn());
     }
+    // getValidTurnsOnPath();
   }
 
   public List<Turn> getValidTurns() {
@@ -673,26 +677,13 @@ static {
   }
 
   //same as getValidTurns but we delete some useless wall that are not near the players
-  public List<Turn> get_AroundValidTurns(){
+  public List<Turn> get_AroundValidTurns(int line, int row){
     List<Turn> validTurns = new ArrayList<>();
 
-    // add valid moves
-    int currLigne = isJoueur1 ? lJ1 : lJ2;
-    int currCol = isJoueur1 ? cJ1 : cJ2;
-    int joueurNum = isJoueur1 ? 1 : 2;
-    List<Move> validMoves = getValidMovesHypothetical(currLigne, currCol, joueurNum);
-    Iterator<Move> it = validMoves.iterator();
-    while (it.hasNext())
-      validTurns.add(it.next());
-
-    // add valid wall placements
-    int oppLine = isJoueur1 ? lJ2 : lJ1;
-    int oppCol = isJoueur1 ? cJ2 : cJ1;
 
     for (int i = 0; i < dim * 2 - 1; i++) {
       for (int j = 0; j < dim; j++) {
-        if((i <= currLigne*2+3 && i >= currLigne*2-3 && j >= currCol-1 && j <= currCol+1) ||
-            (i <= oppLine*2+3 && i >= oppLine*2-3 && j >= oppCol-1 && j <= oppCol+1)){
+        if(i <= line*2+2 && i >= line*2-2 && j >= row-1 && j <= row+1){
           WallPlacement w = new WallPlacement(i, j);
           if (validTurn(w)){
             validTurns.add(w);
@@ -726,4 +717,75 @@ static {
       return hash;
   }
 
+  public List<Turn> getValidTurnsOnPath(){
+    List<Turn> validTurns = new ArrayList<>();
+
+    // add valid moves
+    int currLigne = isJoueur1 ? lJ1 : lJ2;
+    int currCol = isJoueur1 ? cJ1 : cJ2;
+    int joueurNum = isJoueur1 ? 1 : 2;
+    List<Move> validMoves = getValidMovesHypothetical(currLigne, currCol, joueurNum);
+    Iterator<Move> it = validMoves.iterator();
+    while (it.hasNext())
+      validTurns.add(it.next());
+
+    List<Move> path = getPath(1);
+    System.err.println("PATH : "+ path);
+
+    return validTurns;
+  }
+
+	public List<Move> getPath(int player) {
+		List<Move> path = new ArrayList<>();
+		int[][] tab_d = Estimator.Dijkstra(this, player);
+
+		int l = (player==1 ? getLineP1() : getLineP2());
+		int c = (player==1 ? getColumnP1() : getColumnP2());
+
+		path.add(new Move(l, c));
+
+		int[][] directions = {
+			{-1, 0},
+			{1, 0},
+			{0, -1},
+			{0, 1}
+		};
+
+		while (tab_d[l][c] != 0) {
+			tab_d = Estimator.Dijkstra(this, player);
+			boolean found = false;
+			for (int[] dir : directions) {
+				int nl = l + dir[0];
+				int nc = c + dir[1];
+
+				if (nl < 0 || nl >= dim ||
+					nc < 0 || nc >= dim) {
+					continue;
+				}
+
+				if ((tab_d[nl][nc] < tab_d[l][c]) || tab_d[nl][nc] > 100) {
+					l = nl;
+					c = nc;
+					path.add(new Move(l, c));
+					found = true;
+					break;
+				}
+			}
+			if (!found) {
+				return new ArrayList<>();
+			}
+		}
+		return path;
+	}
+
+	public boolean get_p1IsAI(){
+		return p1IsAI;
+	}
+	public boolean get_p2IsAi(){
+		return p2isAI;
+	}
+
+	public boolean isCurrentPlayerAI(){
+		return getActivePlayer()==1 ? p1IsAI : p2isAI;
+	}
 }

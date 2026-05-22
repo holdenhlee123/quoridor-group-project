@@ -11,7 +11,7 @@ import Structures.PriorityPosition;
 
 public class Estimator{
 
-	protected static int[][] Dijkstra(QuoridorModele state, int player) {
+	public static int[][] Dijkstra(QuoridorModele state, int player) {
 		int dim = state.getDimension();
 		int Dijkstra[][] = new int[dim][dim];
 		int temp;
@@ -122,17 +122,17 @@ public class Estimator{
 		List<Move> validMoves = new ArrayList<>();
 
 		int dim = state.getDimension();
-		
+
 		int[][] tableMur = state.getWalls();
-		
+
 		int[][] dirsPion = { { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 } };
 		for(int[] dir : dirsPion) {
 			int dL = dir[0];
 			int dC = dir[1];
-			
+
 			int ligneDes = ligneDep + dL;
 			int colonneDes = colonneDep + dC;
-			
+
 			// Bounds check
 			if (ligneDes < 0 || colonneDes < 0 || ligneDes >= dim || colonneDes >= dim)
 				continue;
@@ -170,13 +170,13 @@ public class Estimator{
 
 	public static int estimate(QuoridorModele state, int player) {
 		// Un haut estimation indique que l'état 'state' est mieux pour le joueur 'player'
-		
+
 		int otherPlayer = ((player == 1) ? 2 : 1);
-		
+
 		// on ajoute un numéro très haut (ou bas) pour les jeux qui sont fini
 		// (mais parmi les jeux comme ça, il faut quand même préferer les chemins les plus courts, juste au cas où)
 		int gameOverModifier = 0;
-		
+
 		int winner = state.getWinningPlayer();
 		if(winner == player) {
 			gameOverModifier = 100000;
@@ -184,32 +184,32 @@ public class Estimator{
 		else if(winner == otherPlayer) {
 			gameOverModifier = -100000;
 		}
-		
+
 		int otherDist = AStar(state, otherPlayer);
 		int thisDist = AStar(state, player);
-		
+
 		// Si l'un ou l'autre trouve pas de chemin, il essayer encore en ignorant l'autre jouer.
 		if (otherDist == Integer.MAX_VALUE)
 			otherDist = lonelyAStar(state, otherPlayer);
 		if (thisDist == Integer.MAX_VALUE)
 			thisDist = lonelyAStar(state, player);
-		
+
 		return (otherDist - thisDist) + gameOverModifier;
 	}
 
 	public static int estimateTiebreaker(QuoridorModele state, int player) {
 		//on reprend estimate pour la partie la plus grande de l'estimation
 		int aStarDiff = estimate(state, player);
-		
+
 		//ajoute de 'tiebreaker' pour prioritiser le minimisation de distance du but
 		int otherPlayer = ((player == 1) ? 2 : 1);
 		int distDiff = distToLine(state, otherPlayer) - distToLine(state, player);
 		int dim = state.getDimension();
 		return (aStarDiff * dim) + distDiff;
-		
+
 		// ça marche car dim est le valeur la plus haut possible pour distDiff
 	}
-	
+
 	//TODO add a bonus for having more walls than the opponent
 
 	public static int estimateAstar(QuoridorModele state, int player) {

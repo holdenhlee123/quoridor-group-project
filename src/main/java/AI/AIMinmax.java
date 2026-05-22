@@ -17,7 +17,7 @@ public abstract class AIMinmax extends AI{
 			//System.err.println("score: " + score(state));
 			return score(state);
 		}
-		List<Turn> validTurns = state.get_AroundValidTurns();
+		List<Turn> validTurns = state.getValidTurns();
 		if(adversary) {
 			if(state.getWinningPlayer() == 3 - playerNum) {
 				return Integer.MAX_VALUE; // victoire de l'adversaire
