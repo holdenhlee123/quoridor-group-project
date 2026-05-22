@@ -2,6 +2,8 @@ package AI;
 
 import static org.junit.Assert.*;
 
+import java.util.Iterator;
+
 import org.junit.Before;
 import org.junit.Test;
 
@@ -91,8 +93,37 @@ public class AITest {
 	}
 	
 	@Test
-	public void testUniqueStateCode() {
-		//test to be written
+	public void testNegamaxCheating() {
+		modele.playTurn(new Move(7, 4));
+		modele.playTurn(new Move(1, 4));
+		modele.playTurn(new Move(6, 4));
+		modele.playTurn(new Move(2, 4));
+		modele.playTurn(new Move(5, 4));
+		modele.playTurn(new Move(3, 4));
+		modele.playTurn(new WallPlacement(15, 5));
+		modele.playTurn(new WallPlacement(3, 4));
+		modele.playTurn(new WallPlacement(15, 3));
+		modele.playTurn(new WallPlacement(9, 3));
+		modele.playTurn(new WallPlacement(7, 4));
+		modele.playTurn(new WallPlacement(10, 4));
+		modele.playTurn(new WallPlacement(4, 3));
+		modele.playTurn(new Move(3, 5));
+		//he said Wall placement: (4, 5) which should be illegal
+		boolean valid = modele.validTurn(new WallPlacement(4, 5));
+		System.out.println(valid);
+		Iterator<Turn> tit = modele.getValidTurns().iterator();
+		while(tit.hasNext()) {
+			System.out.println(tit.next());
+		}
+		
+		AINegamaxAlphaBeta ai = new AINegamaxAlphaBeta();
+		ai.loadState(modele);
+		ai.setNumPlayer(1);
+		try {
+			System.out.println("he said " + ai.getTurn());
+		} catch (InterruptedException e) {
+			fail("erm interrupted?");
+		}
 	}
 	
 	//Test if cloning takes a ton of time vs just moving back and forth on the same state

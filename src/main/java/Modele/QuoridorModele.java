@@ -572,14 +572,23 @@ static {
     return lastTurn;
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public QuoridorModele clone() throws CloneNotSupportedException {
     QuoridorModele clone = (QuoridorModele) super.clone();
+    
+    clone.undoStack = (Stack<Turn>) this.undoStack.clone();
+    clone.redoStack = (Stack<Turn>) this.redoStack.clone();
 
     clone.tableMur = new int[dim * 2 - 1][dim];
+    clone.forbiddenWallsP1 = new boolean[dim * 2 - 1][dim];
+    clone.forbiddenWallsP2 = new boolean[dim * 2 - 1][dim];
     for (int i = 0; i < this.tableMur.length; i++) {
       clone.tableMur[i] = this.tableMur[i].clone();
+      clone.forbiddenWallsP1[i] = this.forbiddenWallsP1[i].clone();
+      clone.forbiddenWallsP2[i] = this.forbiddenWallsP2[i].clone();
     }
+
 
     return clone;
   }
@@ -725,5 +734,4 @@ static {
       }
       return hash;
   }
-
 }

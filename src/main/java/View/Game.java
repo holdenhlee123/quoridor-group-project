@@ -182,6 +182,9 @@ public class Game extends JComponent {
       handleSavingState();
     } else {
       this.currentState = newState;
+      if(newState == State.GAME_OPTIONS && aiControl != null) {
+    	aiControl.pauseTurnTimer();
+      }
       if ((newState == State.BOARDGAME) && wallController != null) {
         updateWallControllerGeometry();
         doAITurnIfNeeded();
@@ -190,7 +193,7 @@ public class Game extends JComponent {
     repaint();
   }
 
-  private void updateWallControllerGeometry() {
+private void updateWallControllerGeometry() {
     int rectWidth = caseSize * 21;
     int boardX = (getWidth() / 2) - (rectWidth / 5);
     int boardY = caseSize / 2;
@@ -263,7 +266,6 @@ public class Game extends JComponent {
   }
 
   public void doAITurnIfNeeded() {
-	System.out.println("it's playing hours");
     if(aiControl == null || aiMaker == null || !aiMaker.isCurrentPlayerAI(gameFile.modele)){
       return;
     }
@@ -271,14 +273,14 @@ public class Game extends JComponent {
   }
   
   public void playAITurn(Turn t) {
-		if (gameFile.modele.validTurn(t)) {
-			gameFile.modele.playTurn(t);
-		} else {
-			System.err.println("Invalid move returned by AICalculator");
-		}
-		if(aiMaker.isCurrentPlayerAI(gameFile.modele)) {
-			doAITurnIfNeeded();
-		}
+	if (gameFile.modele.validTurn(t)) {
+	  gameFile.modele.playTurn(t);
+	  if(aiMaker.isCurrentPlayerAI(gameFile.modele)) {
+		doAITurnIfNeeded();	
+	  }
+	} else {
+	  System.err.println("Invalid move attempted by AICalculator");
+	}
   }
 
   public Gamefile get_gamefile(){

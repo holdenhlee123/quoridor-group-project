@@ -20,8 +20,6 @@ public class AIController {
 
 	private SharedTurn shared;
 
-	private QuoridorModele modele;
-
 	private AICalculator calc;
 	private Thread calcThread;
 
@@ -44,11 +42,10 @@ public class AIController {
 
 	}
 
-	public void requestTurnIfNecessary(QuoridorModele m, AI ai) {
-		System.out.println("we boutta request");
+	public void requestTurnIfNecessary(QuoridorModele modele, AI ai) {
 		if(ai != null) {
 			if(!turnRequested) {
-				requestAITurn(m, ai);
+				requestAITurn(modele, ai);
 			} else if(!turnTimer.isRunning()) {
 				//continue if paused
 				turnTimer.start();
@@ -63,26 +60,26 @@ public class AIController {
 	//maybe the timer should be paused on pause, and then restart on continue. but undo/redo should definitely interrupt.
 
 	private void tick() {
-		if(tickCounter < aiTurnSpeed)
+		if(tickCounter < aiTurnSpeed) {
 			tickCounter++;
-		else {
+		} else {
 			//check if received
 			Turn t = shared.turn;
 			if(t != null) {
-				turnRequested = false;
+				shared.turn = null;
+				tickCounter = 0;
 				turnTimer.stop();
+				turnRequested = false;
 				game.playAITurn(t);
 			}
 		}
 	}
 
-	private void requestAITurn(QuoridorModele m, AI currentAI) {
-		System.out.println("I'm request");
-		modele = m;
+	private void requestAITurn(QuoridorModele modele, AI currentAI) {
 		if(turnRequested) {
 			interruptCalculator();
 		}
-		calc.update(this.modele, currentAI);
+		calc.update(modele, currentAI);
 		tickCounter = 0;
 		turnTimer.start();
 		turnRequested = true;
@@ -116,6 +113,9 @@ public class AIController {
 	// for undo/redo
 	public void interruptCalculator() {
 		calcThread.interrupt();
+		shared.turn = null;
+		tickCounter = 0;
+		turnTimer.stop();
 		turnRequested = false;
 	}
 }
