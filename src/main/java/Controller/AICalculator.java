@@ -18,7 +18,6 @@ public class AICalculator implements Runnable {
 			try {
 				synchronized (this) {
 					wait(); 
-					System.out.println("im calcing it!");
 					if(this.state == null) {
 						System.err.println("State not updated in AICalculator!");
 					} else if(this.currentAI == null) {

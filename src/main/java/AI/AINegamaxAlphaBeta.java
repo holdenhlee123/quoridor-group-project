@@ -12,7 +12,7 @@ import Structures.*;
 public class AINegamaxAlphaBeta extends AI{
 	private final int MAXDEPTH = 3;
 	// Profondeur maximal pour la recursion
-	private final int CHOICES = 2;
+	private final int CHOICES = Integer.MAX_VALUE;
 	// maxTurn va choisir aléatoirement entre le meilleur CHOICES coups
 	private final int AVERAGED = 1;
 	// MaxScore rend le moyen des AVERAGED scores les plus hauts (chaque iteration)
@@ -115,8 +115,6 @@ public class AINegamaxAlphaBeta extends AI{
 		int otherPlayer = ((player == 1) ? 2 : 1);
 
 		int code = state.hash_state();
-		//TODO Test if memoisation is really any faster
-		//TODO Same for alpha beta (although, surely)
 		
 		if(state.getWinningPlayer() != 0 || depth == 0) {
 			if(memo.containsKey(code)) {
@@ -142,7 +140,7 @@ public class AINegamaxAlphaBeta extends AI{
 					bestSoFar = Math.max(bestSoFar, value); 
 					lowerBound = Math.max(lowerBound, bestSoFar); 
 						//cet position est preuvé mieux
-					if(lowerBound > upperBound)  //TODO 'should' be >=
+					if(lowerBound >= upperBound)
 						//l'adversaire (selon ce profondeur) ne lasserai cet joueur ici, il y a un meilleur option pour l'adversaire
 						break;
 				}

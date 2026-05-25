@@ -9,6 +9,7 @@ import java.awt.Stroke;
 import java.util.ArrayList;
 import java.util.List;
 
+import Controller.ControllerMediator;
 import Controller.PawnMouseController;
 import Controller.WallPreview;
 import Global.State;
@@ -28,6 +29,7 @@ public class GameBoard_State {
 	private QuoridorModele modele;
 	private BoardGeometry geo;
 	private boolean show_player_preview;
+	private ControllerMediator mediator;
 
   private boolean show_Feedback = false;
 
@@ -35,6 +37,7 @@ public class GameBoard_State {
 	this.gameBoard = game;
 	this.buttons = new ArrayList<>();
 	show_player_preview = true;
+	this.mediator = game.getMediator();
 	}
 
 	private void updateButtonsIfNeeded() {
@@ -66,11 +69,7 @@ public class GameBoard_State {
           "UNDO",
           geo.caseSize,
           () -> {
-            if (modele != null) {
-                modele.undo();
-              }
-              modele.clear_lastTurn();
-
+            mediator.undo();
           }));
 
       buttons.add(new MyButton(geo.caseSize * 8 + geo.caseSize / 2,
@@ -80,11 +79,7 @@ public class GameBoard_State {
           "REDO",
           geo.caseSize,
           () -> {
-            if (modele != null) {
-                modele.redo();
-              }
-              modele.clear_lastTurn();
-
+            mediator.redo();
           }));
 
 		buttons.add(new MyButton(geo.caseSize * 3,
@@ -92,7 +87,7 @@ public class GameBoard_State {
 			geo.caseSize * 10,
 			geo.caseSize * 3,
 			"HINT", geo.caseSize * 2, () -> {
-				System.out.println("TO the direction of victory!!!! ");
+				mediator.hint();
 			}
 		));
 
