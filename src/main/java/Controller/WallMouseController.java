@@ -70,7 +70,7 @@ public class WallMouseController extends MouseAdapter {
 
 			if (ligne >= 1 && ligne < dim * 2 - 1
 					&& modele.canPlaceWall(ligne, wallCol)) {
-				wallPreview.update(ligne, wallCol, WallPreview.Orientation.HORIZONTAL);
+				wallPreview.update(ligne, wallCol, WallPreview.Orientation.HORIZONTAL, true);
 			} else {
 				wallPreview.hide();
 			}
@@ -84,7 +84,7 @@ public class WallMouseController extends MouseAdapter {
 
 			if (ligne >= 0 && ligne < dim * 2 - 2
 					&& modele.canPlaceWall(ligne, wallCol)) {
-				wallPreview.update(ligne, wallCol, WallPreview.Orientation.VERTICAL);
+				wallPreview.update(ligne, wallCol, WallPreview.Orientation.VERTICAL, true);
 			} else {
 				wallPreview.hide();
 			}
