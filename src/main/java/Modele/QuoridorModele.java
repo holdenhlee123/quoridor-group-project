@@ -46,8 +46,7 @@ public class QuoridorModele implements Cloneable, Serializable {
     cJ2 = 4;
     forbiddenWallsP1 = new boolean[17][9];
     forbiddenWallsP2 = new boolean[17][9];
-    Random r = new Random();
-    this.isJoueur1 = r.nextBoolean();
+
     for (int i = 1; i < 17; i = i + 2) {
       forbiddenWallsP1[i][4] = true;
       forbiddenWallsP2[i][4] = true;
@@ -573,7 +572,7 @@ static {
       return 2;
   }
 
-  public Turn getLastTurn() {
+  public Turn get_lastTurn(){
     return lastTurn;
   }
 
@@ -599,7 +598,6 @@ static {
   }
 
   public boolean canUndo() {
-
     return !(undoStack.isEmpty() || (isJoueur1 && p1IsAI) || (!isJoueur1 && p2isAI));
   }
 
@@ -681,6 +679,7 @@ static {
     } else
       redoSingular();
   }
+
 
   public void clear_lastTurn(){
     lastTurn=null;

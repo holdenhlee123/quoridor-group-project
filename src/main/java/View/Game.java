@@ -1,9 +1,7 @@
 package View;
 
 import Controller.*;
-import Global.*;
 import Structures.*;
-import java.awt.*;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -23,7 +21,6 @@ import Controller.PawnMouseController;
 import Controller.WallMouseController;
 import Controller.WallPreview;
 import Global.State;
-import Structures.Gamefile;
 
 public class Game extends JComponent {
   private Gamefile gameFile;
@@ -54,8 +51,10 @@ public class Game extends JComponent {
 
   private AIMaker aiMaker;
   private AIController aiControl;
-  
   private ControllerMediator mediator;
+  private Turn hint; 
+  private int playerFlag = 0;
+  // for detecting player changes and removing hints accordingly
 
   public Game(JFrame parentFrame) {
     this.parentFrame = parentFrame;
@@ -119,6 +118,7 @@ public class Game extends JComponent {
     switch (currentState) {
       case MAIN_MENU:
         choiceMenu.setVisible(false);
+        gameFile = null;
         mouseListener.setButtons(menuPrincipal.getButtons());
         menuPrincipal.drawMainMenu(g2d);
         break;
@@ -137,6 +137,7 @@ public class Game extends JComponent {
         break;
       case OPTIONS:
         mouseListener.setButtons(options.getButtons());
+        gameHelp.setVisible(false);
         options.drawOptions(g2d);
         break;
       case CREDITS:
@@ -144,7 +145,11 @@ public class Game extends JComponent {
         credit.drawCredits(g2d);
         break;
       case HELP:
-        mouseListener.setButtons(gameHelp.getButtons());
+        if(gameFile==null){
+          mouseListener.setButtons(gameHelp.getButtons(true));
+        } else {
+          mouseListener.setButtons(gameHelp.getButtons(false));
+        }
         gameHelp.drawHelp(g2d);
         break;
       case BOARDGAME:
@@ -160,6 +165,13 @@ public class Game extends JComponent {
         mouseListener.setButtons(gameBoard.getButtons());
         gameBoard.set_modele(gameFile.modele);
         gameBoard.drawGameBoard(g2d);
+        if(gameFile.modele.getActivePlayer() != playerFlag) {
+        	playerFlag = gameFile.modele.getActivePlayer();
+        	removeHint();
+        }
+        if(hint != null) {
+        	gameBoard.draw_hint(g2d, hint);
+        }
         break;
       case GAMEOVER:
         choiceMenu.setVisible(false);
@@ -316,6 +328,24 @@ public class Game extends JComponent {
 	}
   }
   
+  public void getHintIfNeeded() {
+	if(aiControl == null 
+    || aiMaker == null 
+    || aiMaker.isCurrentPlayerAI(gameFile.modele) // only human players can ask for hints
+    || (gameFile.modele.getWinningPlayer() != 0)){
+      return;  
+    }
+	aiControl.requestHint(gameFile.modele);
+  }
+  
+  public void showHint(Turn t) {
+	  this.hint = t;
+  }
+  
+  public void removeHint() {
+	  this.hint = null;
+  }
+  
   public void interruptAICalculation() {
 	  if(aiControl != null) {
 		  aiControl.interruptCalculator();
@@ -329,6 +359,4 @@ public class Game extends JComponent {
   public Gamefile get_gamefile(){
     return gameFile;
   }
-
-
 }

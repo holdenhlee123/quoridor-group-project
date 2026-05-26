@@ -10,11 +10,12 @@ import javax.swing.JEditorPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
+import Global.OurConfiguration;
 import Global.State;
 
 public class HelpState {
 
-  private List<MyButton> buttons;
+  private List<MyButton> buttons, buttonsMenu;
   private Game gameBoard;
   private int lastCaseSize = -1;
   private VoidBoard voidBoard;
@@ -26,6 +27,7 @@ public class HelpState {
   public HelpState(Game game) {
     gameBoard = game;
     this.buttons = new ArrayList<>();
+    this.buttonsMenu = new ArrayList<>();
 
     createHelpPanel();
     gameBoard.add(panelHelp);
@@ -34,31 +36,53 @@ public class HelpState {
 
   private void updateButtonsIfNeeded() {
     int currentCaseSize = gameBoard.getcaseSize();
+    int buttonXSoThatItIsAtTheMiddle = (gameBoard.getWidth() - (currentCaseSize * 6)) / 2;    
+    int buttonYSoThatItIsBelowTheTitle = (gameBoard.getHeight() - currentCaseSize * 6) + currentCaseSize * 2;
+    int fontsize = currentCaseSize*6/10;
     if (currentCaseSize != lastCaseSize) {
       lastCaseSize = currentCaseSize;
       buttons.clear(); // delete old button
 
-      MyButton temp = new MyButton(0, 0, gameBoard.getWidthGame(), gameBoard.getHeightGame(), "  ", 0,
+      MyButton temp = new MyButton(0, 0, gameBoard.getWidthGame(), gameBoard.getHeightGame(), "_", 0,
           () -> gameBoard.setState(State.BOARDGAME));
       temp.setDefaultColor(new Color(255, 255, 255, 0));
       temp.setHoverColor(new Color(255, 255, 255, 0));
       buttons.add(temp);
 
-      buttons.add(new MyButton((gameBoard.getWidth() - (currentCaseSize * 3)),
-          (gameBoard.getHeight() - (currentCaseSize * 3)),
+      buttons.add(new MyButton((gameBoard.getWidth() - (currentCaseSize * 5 / 2)),
+          (gameBoard.getHeight() - (currentCaseSize * 5 / 2)),
           currentCaseSize * 2, currentCaseSize * 2,
-          "?", currentCaseSize, () -> gameBoard.setState(State.BOARDGAME)));
+          "?", currentCaseSize,
+          () -> gameBoard.setState(State.BOARDGAME)
+      ));
+
+      buttonsMenu.add(new MyButton(buttonXSoThatItIsAtTheMiddle,
+          buttonYSoThatItIsBelowTheTitle,
+          currentCaseSize * 6, 
+          currentCaseSize * 2,
+          "Return", fontsize,
+          () -> {
+            gameBoard.setState(State.OPTIONS);
+          }
+      ));
+
       updatePanelBounds();
     }
   }
 
   public void drawHelp(Graphics2D g2d) {
     updateButtonsIfNeeded();
+    
+    if(gameBoard.getGameFile() == null ) {
+      drawHelpMenu(g2d);
+      return;
+    }
 
     this.voidBoard = new VoidBoard(gameBoard);
     String name_P1 = gameBoard.getGameFile().player1Name;
     String name_P2 = gameBoard.getGameFile().player2Name;
     voidBoard.drawVoidBoard(g2d, name_P1, name_P2);
+
     panelHelp.setVisible(true);
 
     for (MyButton button : buttons) {
@@ -69,6 +93,20 @@ public class HelpState {
       }
     }
   }
+
+  public void drawHelpMenu(Graphics2D g2d) {
+    g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameBoard.getWidth(), gameBoard.getHeight(), null);
+    
+    panelHelp.setVisible(true);
+
+    g2d.setColor(OurConfiguration.FontColor());
+    for (MyButton button : buttonsMenu) {
+      if (button.getString().equals("Return")) {
+        button.draw(g2d, false);
+      }
+    }
+  }
+
 
   private void createHelpPanel() {
     panelHelp = new JPanel(null);
@@ -132,7 +170,10 @@ public class HelpState {
     text.setCaretPosition(0);
   }
 
-  public List<MyButton> getButtons() {
+  public List<MyButton> getButtons(boolean menu) {
+    if(menu){
+      return buttonsMenu;
+    }
     return buttons;
   }
 

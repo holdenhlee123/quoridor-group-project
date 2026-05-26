@@ -22,12 +22,11 @@ public class AIMaker{
 				ai = new AIRandom();
 				break;
 			case 1:
-				System.err.println("I'm AI " + whoIAm + " and i use negamax (AB) algo");
-				ai = new AINegamaxAlphaBeta();
+				ai = new AIFacile();
 				break;
 			case 2:
-				System.err.println("I'm AI " + whoIAm + " and i am DAVIN");
-				ai = new AI_Davin();
+				System.err.println("I'm AI " + whoIAm + " and i use negamax (AB) algo");
+				ai = new AIMoyenne();
 				break;
 			case 3:
 				System.out.println("testAI_001");

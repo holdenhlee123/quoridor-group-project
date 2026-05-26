@@ -17,6 +17,7 @@ public class ControllerMediator {
 	
 	public void undo() {
 		game.interruptAICalculation();
+		game.removeHint();
         if (model != null) {
             model.undo();
             model.clear_lastTurn();
@@ -28,6 +29,7 @@ public class ControllerMediator {
 	
 	public void redo() {
 		game.interruptAICalculation();
+		game.removeHint();
         if (model != null) {
             model.redo();
             model.clear_lastTurn();
@@ -37,6 +39,9 @@ public class ControllerMediator {
 	}
 	
 	public void hint() {
-		System.out.println("TO the direction of victory!!!! ");
+		game.interruptAICalculation(); //just in case
+		game.removeHint();
+		game.getHintIfNeeded();
+        game.repaint();
 	}
 }

@@ -9,14 +9,11 @@ import java.util.Random;
 import Modele.QuoridorModele;
 import Structures.*;
 
-public class AINegamaxUltimate extends AI{
-	private final int ALL_DEPTH = 2;
-	// Profondeur pour la recherche pour tous les coups
-	private final int FOCUS_DEPTH = 5;
-	// Profondeur pour la recherche pour les coups déterminées intéresants
+public class AIMoyenne extends AI{
+	private final int MAXDEPTH = 3;
+	// Profondeur maximal pour la recursion
 	private final int CHOICES = Integer.MAX_VALUE;
-	// maxTurn va choisir aléatoirement entre le meilleur CHOICES coups
-		// 1 = deterministique, inf = tous les coups de même valeur 
+	// maxTurn va choisir aléatoirement entre les meilleurs CHOICES coups
 	private final int AVERAGED = 1;
 	// MaxScore rend le moyen des AVERAGED scores les plus hauts (chaque iteration)
 
@@ -25,8 +22,6 @@ public class AINegamaxUltimate extends AI{
 
 	Random rand = new Random();
 	
-	/*I think AI shouldn't have player number, should just give the best turn for current player. to be discussed*/
-
 	@Override
 	public Turn getTurn() throws InterruptedException {	
 		// Vérification que c'est à l'IA à jouer
@@ -36,7 +31,7 @@ public class AINegamaxUltimate extends AI{
 		}
 		
 		Turn t;
-		t = maxTurn(currentState, playerNum, ALL_DEPTH);
+		t = maxTurn(currentState, playerNum, MAXDEPTH);
 
 		// Vérification de la validité du coup
 		if(currentState.validTurn(t)) return t;
@@ -73,9 +68,6 @@ public class AINegamaxUltimate extends AI{
 				
 				allOptions.add(new EvaluatedTurn(t, value));
 				
-				//TODO DELETE
-//				System.out.println("[AB] " + new EvaluatedTurn(t, value));
-				
 				//Note: pas de alpha beta ici, ça changerait rien
 			}
 		} catch (CloneNotSupportedException e) {
@@ -85,7 +77,14 @@ public class AINegamaxUltimate extends AI{
 		Collections.reverse(allOptions);
 		// Trié dans l'ordre décroissant
 
-		int maxChoices = Math.min(CHOICES, allOptions.size());
+		int numWalls = (currentState.getActivePlayer() == 1) ? currentState.getWallNbP1() : currentState.getWallNbP2();
+		
+		int choices = CHOICES;
+		if(numWalls == 0) {
+			choices = 1; // il faut eviter l'aléatoire quand on n'a plus des murs, sinon il boucle souvent entre 2 cases
+		}
+		
+		int maxChoices = Math.min(choices, allOptions.size());
 		Turn[] bestChoices = new Turn[maxChoices];
 		
 		int bestScore = allOptions.peek().value(); //meilleur score trouvé
@@ -117,8 +116,6 @@ public class AINegamaxUltimate extends AI{
 		int otherPlayer = ((player == 1) ? 2 : 1);
 
 		int code = state.hash_state();
-		//TODO Test if memoisation is really any faster
-		//TODO Same for alpha beta (although, surely)
 		
 		if(state.getWinningPlayer() != 0 || depth == 0) {
 			if(memo.containsKey(code)) {
@@ -144,7 +141,7 @@ public class AINegamaxUltimate extends AI{
 					bestSoFar = Math.max(bestSoFar, value); 
 					lowerBound = Math.max(lowerBound, bestSoFar); 
 						//cet position est preuvé mieux
-					if(lowerBound >= upperBound)  //TODO 'should' be >=
+					if(lowerBound >= upperBound)
 						//l'adversaire (selon ce profondeur) ne lasserai cet joueur ici, il y a un meilleur option pour l'adversaire
 						break;
 				}
