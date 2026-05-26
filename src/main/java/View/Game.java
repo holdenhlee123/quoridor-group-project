@@ -41,6 +41,7 @@ public class Game extends JComponent {
   private HelpState gameHelp;
   private GameOverState gameOver;
   private OptionsState options;
+  private TutorialState tutorial;
   private GameBoardView gameBoardView;
   private Mouse mouseListener;
   private Keyboard keyboardListener;
@@ -95,6 +96,8 @@ public class Game extends JComponent {
     gameBoardView = new GameBoardView(this, gameBoard);
 
     options = new OptionsState(this);
+
+    tutorial = new TutorialState(this);
   }
 
   @Override
@@ -133,7 +136,7 @@ public class Game extends JComponent {
         credit.drawCredits(g2d);
         break;
       case HELP:
-        if(gameFile==null){
+        if (gameFile == null) {
           mouseListener.setButtons(gameHelp.getButtons(true));
         } else {
           mouseListener.setButtons(gameHelp.getButtons(false));
@@ -162,6 +165,11 @@ public class Game extends JComponent {
         gameHelp.setVisible(false);
         mouseListener.setButtons(gameBoardView.getButtons());
         gameBoardView.DrawViewBoard(g2d);
+        break;
+      case TUTORIAL:
+        gameHelp.setVisible(false);
+        mouseListener.setButtons(tutorial.getButtons());
+        // tutorial.drawGameBoard(g2d);
         break;
       case QUIT:
         System.exit(1);
