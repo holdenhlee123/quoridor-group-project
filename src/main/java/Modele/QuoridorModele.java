@@ -726,7 +726,7 @@ static {
   }
 
   public Set<Turn> getValidTurnsOnPath(){
-    List<Turn> validTurns = new ArrayList<>();
+    HashSet<Turn> validTurns = new HashSet<Turn>();
 
     // add valid moves
     int currLigne = isJoueur1 ? lJ1 : lJ2;
@@ -738,9 +738,15 @@ static {
       validTurns.add(it.next());
 
     List<Move> path = getPath(1);
-    System.err.println("PATH : "+ path);
-
-    return null;
+    it = path.iterator();
+    Move move;
+    List<Turn> aroundTurns;
+    while(it.hasNext()){
+      move = it.next();
+      aroundTurns = get_AroundValidTurns(move.getLine(), move.getColumn());
+      validTurns.addAll(aroundTurns);
+    }
+    return validTurns;
   }
 
 	public List<Move> getPath(int player) {
@@ -780,7 +786,6 @@ static {
 					c = nc;
 					path.add(new Move(l, c));
 					found = true;
-          System.out.println("PATH (in construction) : " + path.toString());
 					break;
 				}
 			}

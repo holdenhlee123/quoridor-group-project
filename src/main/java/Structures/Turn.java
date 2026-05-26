@@ -1,6 +1,7 @@
 package Structures;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public abstract class Turn implements Serializable {
   protected int line, column;
@@ -41,5 +42,10 @@ public abstract class Turn implements Serializable {
 		  return true;
 	  else
 		  return false;
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(line, column, type);
   }
 }
