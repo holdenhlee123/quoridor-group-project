@@ -1,6 +1,6 @@
 package Controller;
 
-import AI.*;
+import AI.AI;
 import Modele.QuoridorModele;
 import Structures.*;
 

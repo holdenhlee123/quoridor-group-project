@@ -2,7 +2,7 @@ package Controller;
 
 import javax.swing.Timer;
 
-import AI.AI;
+import AI.*;
 import Modele.QuoridorModele;
 import Structures.*;
 import View.Game;
@@ -23,14 +23,17 @@ public class AIController {
 
 	private AICalculator calc;
 	private Thread calcThread;
+	
+	private AI hintAI = new AIFacile();
 
 	public AIController(Game g) {
 		this.game = g;
 		tickCounter = 0;
 		shared = new SharedTurn(); //null by default
-		turnTimer = new Timer(16, ev -> {
-			tick();
-		});
+
+		turnTimer = new Timer(16, ev -> { tick(); });
+		hintTimer = new Timer(16, ev -> { hintTick(); });
+
 		calc = new AICalculator(shared, this);
 		calcThread = new Thread(calc);
 		calcThread.setDaemon(true); //some light demonic possession
@@ -54,13 +57,18 @@ public class AIController {
 			}
 		}
 	}
-
-	//player turns should be blocked until turnrequested is false
-	//what if the game gets paused? or undo/redo? 
-	//I would say, in all those cases, just interrupt (throw away) the request,
-	//and then maybe recall the startup function?
-	//maybe the timer should be paused on pause, and then restart on continue. but undo/redo should definitely interrupt.
-
+	
+	private void requestAITurn(QuoridorModele modele, AI currentAI) {
+		if(turnRequested) {
+			interruptCalculator();
+		}
+		calc.update(modele, currentAI);
+		tickCounter = 0;
+		turnTimer.start();
+		turnRequested = true;
+		calc.calculateNextTurn();
+	}
+	
 	private void tick() {
 		if(tickCounter < aiTurnSpeed) {
 			tickCounter++;
@@ -76,34 +84,28 @@ public class AIController {
 			}
 		}
 	}
-
-	private void requestAITurn(QuoridorModele modele, AI currentAI) {
+	
+	public void requestHint(QuoridorModele modele) {
 		if(turnRequested) {
 			interruptCalculator();
 		}
-		calc.update(modele, currentAI);
-		tickCounter = 0;
-		turnTimer.start();
+		hintAI.setNumPlayer(modele.getActivePlayer());
+		calc.update(modele, hintAI);
+		hintTimer.start();
 		turnRequested = true;
 		calc.calculateNextTurn();
 	}
-	/*
+	
 	private void hintTick() {
-		if(tickCounter < aiTurnSpeed)
-			tickCounter++;
-		else {
-			//check if received
-			if(shared.turn != null) {
-				turnTimer.stop();
-				modele.playTurn(shared.turn);
-			}
+		//check if received
+		Turn t = shared.turn;
+		if(t != null) {
+			shared.turn = null;
+			hintTimer.stop();
+			turnRequested = false;
+			game.showHint(t);
 		}
 	}
-
-	private void requestHint() {
-		//with the separate hint timer, get a hint and then send it 
-	}
-	 */
 
 	// for pause
 	public void pauseTurnTimer() {

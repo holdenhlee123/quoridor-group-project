@@ -19,7 +19,6 @@ import Global.State;
 import Modele.QuoridorModele;
 import Structures.BoardGeometry;
 import Structures.Move;
-import Structures.WallPlacement;
 import Structures.Turn;
 
 public class GameBoard_State {
@@ -579,7 +578,7 @@ public class GameBoard_State {
     }
   }
 
-  private void draw_hint(Graphics2D g2d, Turn turn){
+  public void draw_hint(Graphics2D g2d, Turn turn){
     // if(!modele.validTurn(turn)){
     //   System.err.println("JAAJ ?!");
     //   return;
@@ -587,8 +586,9 @@ public class GameBoard_State {
 
     if (turn.isMove()) {
       QuoridorModele modele = gameBoard.getGameFile().modele;
-      int preview_onPlayer = (modele.getActivePlayer() == 1 ? 2 : 1);
-
+      //int preview_onPlayer = (modele.getActivePlayer() == 1 ? 2 : 1);
+      int preview_onPlayer = modele.getActivePlayer();
+      
       int currentLine = (preview_onPlayer == 1) ? modele.getLineP1() : modele.getLineP2();
       int currentCol = (preview_onPlayer == 1) ? modele.getColumnP1() : modele.getColumnP2();
 
