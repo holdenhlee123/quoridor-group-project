@@ -34,7 +34,7 @@ public class AITest {
 	
 	@Test
 	public void testNegamaxFirstTurnValid() {
-		AINegamaxAlphaBeta ai = new AINegamaxAlphaBeta();
+		AIMoyenne ai = new AIMoyenne();
 		ai.loadState(modele);
 		ai.setNumPlayer(1);
 		Turn t = null;
@@ -61,7 +61,7 @@ public class AITest {
 			fail("cloning failed");
 		}
 		AINegamax n = new AINegamax();
-		AINegamaxAlphaBeta nab = new AINegamaxAlphaBeta();
+		AIMoyenne nab = new AIMoyenne();
 		for(int i = 0; i < 20; i++) {
 			assertTrue(modele.hash_state() == modeleab.hash_state());
 			System.out.println("models are the same");
@@ -116,7 +116,7 @@ public class AITest {
 			System.out.println(tit.next());
 		}
 		
-		AINegamaxAlphaBeta ai = new AINegamaxAlphaBeta();
+		AIMoyenne ai = new AIMoyenne();
 		ai.loadState(modele);
 		ai.setNumPlayer(1);
 		try {

@@ -2,18 +2,23 @@ package AI;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 import Modele.QuoridorModele;
 import Structures.*;
 
-public class AINegamaxAlphaBeta extends AI{
-	private final int MAXDEPTH = 3;
-	// Profondeur maximal pour la recursion
+public class AIDifficile extends AI{
+	private final int ALL_DEPTH = 2;
+	// Profondeur pour la recherche pour tous les coups
+	private final int FOCUS_DEPTH = 5;
+	// Profondeur pour la recherche pour les coups déterminées intéresants
 	private final int CHOICES = Integer.MAX_VALUE;
-	// maxTurn va choisir aléatoirement entre le meilleur CHOICES coups
+	// maxTurn va choisir aléatoirement entre les meilleurs CHOICES coups
+		// 1 = deterministique, inf = tous les coups de même valeur 
 	private final int AVERAGED = 1;
 	// MaxScore rend le moyen des AVERAGED scores les plus hauts (chaque iteration)
 
@@ -33,12 +38,11 @@ public class AINegamaxAlphaBeta extends AI{
 		}
 		
 		Turn t;
-		t = maxTurn(currentState, playerNum, MAXDEPTH);
+		t = maxTurn(currentState, playerNum, ALL_DEPTH);
 
 		// Vérification de la validité du coup
 		if(currentState.validTurn(t)) return t;
 		else {
-			System.err.println("Illegal turn attempted!"); //TODO DELETE
 			// Si pas valide (rare mais possible due à deuxième tente de AStar),
 			// on renvoie un Move aléatoire.
 			List<Move> options = currentState.getValidMoves();
@@ -59,20 +63,25 @@ public class AINegamaxAlphaBeta extends AI{
 
 		LinkedList<EvaluatedTurn> allOptions = new LinkedList<>();
 		
+//		Set<Turn> focusTurns = state.getValidTurnsOnPath();
+		
+		List<Turn> temp = new LinkedList<>();
+		temp.addAll(state.getValidMoves());
+		temp.addAll(Outil.getWallsOnCut(state, player));
+		Set<Turn> focusTurns = new HashSet<>(temp);
+		//TODO DELETE
+		
 		try {
 			for(Turn t : state.getValidTurns()) {
+				boolean focus = focusTurns.contains(t);
 				QuoridorModele newState;
 				newState = (QuoridorModele) state.clone();
 				newState.playTurn(t);
-				int value = -maxScoreAvg(newState, otherPlayer, Integer.MIN_VALUE+1, Integer.MAX_VALUE, depth - 1);
-																						  //consider deleting this - 1
-																//+1 car -MIN_VALUE = MIN_VALUE sinon (overflow(?))
+				int value = -maxScoreAvg(newState, otherPlayer, Integer.MIN_VALUE+1, Integer.MAX_VALUE, 1, focus);
+																						//'depth' monte avec profonder pour difficile
 				// Basé sur le principe de 'somme nulle' on utilise la negation
 				
 				allOptions.add(new EvaluatedTurn(t, value));
-				
-				//TODO DELETE
-//				System.out.println("[AB] " + new EvaluatedTurn(t, value));
 				
 				//Note: pas de alpha beta ici, ça changerait rien
 			}
@@ -83,7 +92,14 @@ public class AINegamaxAlphaBeta extends AI{
 		Collections.reverse(allOptions);
 		// Trié dans l'ordre décroissant
 
-		int maxChoices = Math.min(CHOICES, allOptions.size());
+		int numWalls = (currentState.getActivePlayer() == 1) ? currentState.getWallNbP1() : currentState.getWallNbP2();
+		
+		int choices = CHOICES;
+		if(numWalls == 0) {
+			choices = 1; // il faut eviter l'aléatoire quand on n'a plus des murs, sinon il boucle souvent entre 2 cases
+		}
+		
+		int maxChoices = Math.min(choices, allOptions.size());
 		Turn[] bestChoices = new Turn[maxChoices];
 		
 		int bestScore = allOptions.peek().value(); //meilleur score trouvé
@@ -104,19 +120,22 @@ public class AINegamaxAlphaBeta extends AI{
 		return answer;
 	}
 
-	private int maxScoreAvg(QuoridorModele state, int player, int lowerBound, int upperBound, int depth) throws InterruptedException {
+	private int maxScoreAvg(QuoridorModele state, int player, int lowerBound, int upperBound, int depth, boolean focus) throws InterruptedException {
 		// A partir de l'état 'state',
 		// renvoyer la meilleure valeur possible pour 'player' (le joueur dont c'est le tour)
 		// après 'depth' coups 
 		// en supposant que chaque joueur fait le meilleur coup pour lui-même (avec negamax)
+		//si le coup est determiné intéressant (focus = true) on explore plus loin
 		
 		if (Thread.interrupted()) throw new InterruptedException();
+		
+		int maxDepth = focus ? FOCUS_DEPTH : ALL_DEPTH;
 		
 		int otherPlayer = ((player == 1) ? 2 : 1);
 
 		int code = state.hash_state();
 		
-		if(state.getWinningPlayer() != 0 || depth == 0) {
+		if(state.getWinningPlayer() != 0 || depth >= maxDepth) {
 			if(memo.containsKey(code)) {
 				return memo.get(code);
 			} else {
@@ -126,13 +145,22 @@ public class AINegamaxAlphaBeta extends AI{
 			}
 		} else {
 			LinkedList<Integer> values = new LinkedList<>();
+			
+//			Set<Turn> focusTurns = state.getValidTurnsOnPath();
+			
+			List<Turn> temp = new LinkedList<>();
+			temp.addAll(state.getValidMoves());
+			temp.addAll(Outil.getWallsOnCut(state, player));
+			Set<Turn> focusTurns = new HashSet<>(temp);
+			//TODO DELETE
 			try {
 				int bestSoFar = Integer.MIN_VALUE+1;
 				
 				for(Turn t : state.getValidTurns()) {
+					boolean isFocus = focusTurns.contains(t);
 					QuoridorModele newState = (QuoridorModele) state.clone();
 					newState.playTurn(t);
-					int value = -maxScoreAvg(newState, otherPlayer, -upperBound, -lowerBound, depth - 1);
+					int value = -maxScoreAvg(newState, otherPlayer, -upperBound, -lowerBound, depth + 1, isFocus);
 					// Basé sur le principe de 'somme nulle' on utilise la negation
 					values.add(value);
 					

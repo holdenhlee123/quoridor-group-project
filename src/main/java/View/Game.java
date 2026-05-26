@@ -1,9 +1,7 @@
 package View;
 
 import Controller.*;
-import Global.*;
 import Structures.*;
-import java.awt.*;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
