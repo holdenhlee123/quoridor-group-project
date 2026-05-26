@@ -96,6 +96,16 @@ public class GameOptions {
           currentCaseSize / 2 + currentCaseSize * 12,
           currentCaseSize * 6,
           currentCaseSize * 2,
+          gameBoard_State.getDestinationHighlight() ? "Hide Destination" : "Show Destination",
+          fontsize, () -> {
+            gameBoard_State.setDestinationHighlight(!gameBoard_State.getDestinationHighlight());
+            anyButtonPressed = true;
+          }));
+
+      buttons.add(new MyButton(positionButtonX,
+          currentCaseSize / 2 + currentCaseSize * 14,
+          currentCaseSize * 6,
+          currentCaseSize * 2,
           "Return to Menu", fontsize, () -> boardGame.setState(State.MAIN_MENU)));
 
       MyButton temp = new MyButton(0, 0, boardGame.getWidthGame(), boardGame.getHeightGame(), "  ", 0,

@@ -30,9 +30,9 @@ public class GameBoard_State {
   private QuoridorModele modele;
   protected BoardGeometry geo;
   private boolean show_player_preview;
-
   private boolean show_Feedback = false;
   private boolean differentiatePlayersWalls = false;
+  private boolean destinationHighlight = true;
   private Color lastFontColor = Color.WHITE;
 
   public GameBoard_State(Game game) {
@@ -193,22 +193,23 @@ public class GameBoard_State {
     g2d.setStroke(original);
 
     Color origin = g2d.getColor();
-
-    if (modele != null && modele.getActivePlayer() == 1) {
-      g2d.setColor(new Color(0, 0, 255, 80));
-      for (int column = 0; column < 9; column++) {
-        g2d.fillRect((posX + getTilePixel(column, geo.boardSize)),
-            (posY + getTilePixel(0, geo.boardSize)),
-            geo.tileSize, geo.tileSize);
+    if (destinationHighlight && modele != null){
+      if (modele.getActivePlayer() == 1) {
+        g2d.setColor(new Color(0, 0, 255, 80));
+        for (int column = 0; column < 9; column++) {
+          g2d.fillRect((posX + getTilePixel(column, geo.boardSize)),
+              (posY + getTilePixel(0, geo.boardSize)),
+              geo.tileSize, geo.tileSize);
+        }
+      } else if (modele.getActivePlayer() == 2) {
+        g2d.setColor(new Color(255, 0, 0, 80));
+        for (int column = 0; column < 9; column++) {
+          g2d.fillRect((posX + getTilePixel(column, geo.boardSize)),
+              (posY + getTilePixel(8, geo.boardSize)),
+              geo.tileSize, geo.tileSize);
+        }
       }
-    } else if (modele != null && modele.getActivePlayer() == 2) {
-      g2d.setColor(new Color(255, 0, 0, 80));
-      for (int column = 0; column < 9; column++) {
-        g2d.fillRect((posX + getTilePixel(column, geo.boardSize)),
-            (posY + getTilePixel(8, geo.boardSize)),
-            geo.tileSize, geo.tileSize);
-      }
-    }
+  }
 
     g2d.setColor(origin);
   }
@@ -492,6 +493,10 @@ public class GameBoard_State {
     return show_player_preview;
   }
 
+  public boolean getDestinationHighlight() {
+    return destinationHighlight;
+  }
+
   public void set_ShowPlayerPreview(boolean b) {
     this.show_player_preview = b;
   }
@@ -506,6 +511,10 @@ public class GameBoard_State {
 
   public void setDifferentiateWalls(boolean differentiateWalls){
     differentiatePlayersWalls = differentiateWalls;
+  }
+
+  public void setDestinationHighlight(boolean highlight){
+    destinationHighlight = highlight;
   }
 
   public void draw_last_turn_feedback(Graphics2D g2d, BoardGeometry geo) {
