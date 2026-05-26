@@ -3,6 +3,8 @@ package View;
 public enum TypeSkin {
     PAWN,
     WALL,
+    PLAYER_NAME_BOARD,
+    BUTTON,
     BOARD_PREVIEW,
     BOARD_WITHOUT_PREVIEW,
     BACKGROUND,
@@ -16,6 +18,12 @@ public enum TypeSkin {
                 break;
             case WALL:
                 result = "Wall";
+                break;
+            case PLAYER_NAME_BOARD:
+                result = "PlayerNameBoard";
+                break;
+            case BUTTON:
+                result = "Button";
                 break;
             case BOARD_PREVIEW:
             case BOARD_WITHOUT_PREVIEW:

@@ -16,143 +16,144 @@ public class PawnMouseController extends MouseAdapter {
 	private QuoridorModele modele;
 	private GameBoard_State gameBoard;
 
-    private boolean isDragging = false;
-    private int dragPixelX, dragPixelY;
-    private int hoveredLine, hoveredCol;
-    private int pawnLine, pawnCol;
+		private boolean isDragging = false;
+		private int dragPixelX, dragPixelY;
+		private int hoveredLine, hoveredCol;
+		private int pawnLine, pawnCol;
 
-  private BoardGeometry geo;
+	private BoardGeometry geo;
 
-  public PawnMouseController(Game game) {
-    this.game = game;
-    game.addMouseListener(this);
-    game.addMouseMotionListener(this);
+	public PawnMouseController(Game game) {
+		this.game = game;
+		game.addMouseListener(this);
+		game.addMouseMotionListener(this);
 	this.gameBoard = game.get_GameBoard();
-    updateGeometry();
-  }
+		updateGeometry();
+	}
 
-  private void updateGeometry() {
-    geo = new BoardGeometry(game.getcaseSize(), game.getWidth(), game.getHeight());
-  }
+	private void updateGeometry() {
+		geo = new BoardGeometry(game.getcaseSize(), game.getWidth(), game.getHeight());
+	}
 
-  public void set_modele(QuoridorModele modele) {
-    this.modele = modele;
-  }
+	public void set_modele(QuoridorModele modele) {
+		this.modele = modele;
+	}
 
-  private int[] pixelToCell(int px, int py) {
-    if (modele == null) {
-      return null;
-    }
+	private int[] pixelToCell(int px, int py) {
+		if (modele == null) {
+			return null;
+		}
 	int tileY, tileX;
 
-    int dim = modele.getDimension();
-    for (int row = 0; row < dim; row++) {
-      tileY = geo.boardY + getTilePixel(row);
-      if (py < tileY || py >= tileY + geo.tileSize) {
-        continue;
-      }
+		int dim = modele.getDimension();
+		for (int row = 0; row < dim; row++) {
+			tileY = geo.boardY + getTilePixel(row);
+			if (py < tileY || py >= tileY + geo.tileSize) {
+				continue;
+			}
 
-      for (int col = 0; col < dim; col++) {
-        tileX = geo.boardX + getTilePixel(col);
-        if (px >= tileX && px < tileX + geo.tileSize) {
-          return new int[] { row, col };
-        }
-      }
-    }
+			for (int col = 0; col < dim; col++) {
+				tileX = geo.boardX + getTilePixel(col);
+				if (px >= tileX && px < tileX + geo.tileSize) {
+					return new int[] { row, col };
+				}
+			}
+		}
 
-    return null;
-  }
+		return null;
+	}
 
-  private int getTilePixel(int index) {
-    return ((index + 1) * geo.boardSize) / geo.GRID_DIVISOR
-        + (index * (geo.TILE_RATIO * geo.boardSize)) / geo.GRID_DIVISOR;
-  }
+	private int getTilePixel(int index) {
+		return ((index + 1) * geo.boardSize) / geo.GRID_DIVISOR
+				+ (index * (geo.TILE_RATIO * geo.boardSize)) / geo.GRID_DIVISOR;
+	}
 
-  private boolean isNearPawn(int mouseX, int mouseY, int pawnLine, int pawnCol) {
-    int tileX = geo.boardX + getTilePixel(pawnCol);
-    int tileY = geo.boardY + getTilePixel(pawnLine);
+	private boolean isNearPawn(int mouseX, int mouseY, int pawnLine, int pawnCol) {
+		int tileX = geo.boardX + getTilePixel(pawnCol);
+		int tileY = geo.boardY + getTilePixel(pawnLine);
 
-    return mouseX >= tileX && mouseX < tileX + geo.tileSize
-        && mouseY >= tileY && mouseY < tileY + geo.tileSize;
-  }
+		return mouseX >= tileX && mouseX < tileX + geo.tileSize
+				&& mouseY >= tileY && mouseY < tileY + geo.tileSize;
+	}
 
-    @Override
-    public void mousePressed(MouseEvent e) {
-        if (modele == null || game.getCurrentState() != State.BOARDGAME) return;
+		@Override
+		public void mousePressed(MouseEvent e) {
+				if (modele == null || game.getCurrentState() != State.BOARDGAME) return;
 
-    updateGeometry();
+				updateGeometry();
 
-        int activePlayer = modele.getActivePlayer();
-        pawnLine = (activePlayer == 1) ? modele.getLineP1() : modele.getLineP2();
-        pawnCol  = (activePlayer == 1) ? modele.getColumnP1() : modele.getColumnP2();
+				int activePlayer = modele.getActivePlayer();
+				pawnLine = (activePlayer == 1) ? modele.getLineP1() : modele.getLineP2();
+				pawnCol  = (activePlayer == 1) ? modele.getColumnP1() : modele.getColumnP2();
 
-        int[] cell = pixelToCell(e.getX(), e.getY());
-        Move m = null;
-        if(cell!=null) {m = new Move(cell[0], cell[1]);}
+				int[] cell = pixelToCell(e.getX(), e.getY());
+				Move m = null;
+				if(cell!=null) {m = new Move(cell[0], cell[1]);}
 
-        if (isNearPawn(e.getX(), e.getY(), pawnLine, pawnCol)) {
-            isDragging = true;
-            dragPixelX = e.getX();
-            dragPixelY = e.getY();
-            if (cell != null) {
-                hoveredLine = cell[0];
-                hoveredCol  = cell[1];
-            }
-            game.repaint();
-        } if (m != null && modele.validTurn(m)){
-          modele.playTurn(m);
-          game.doAITurnIfNeeded();
-        }
 
-    }
+				if (isNearPawn(e.getX(), e.getY(), pawnLine, pawnCol)) {
+						isDragging = true;
+						dragPixelX = e.getX();
+						dragPixelY = e.getY();
+						if (cell != null) {
+								hoveredLine = cell[0];
+								hoveredCol  = cell[1];
+						}
+						game.repaint();
+				}
+				if (m != null && modele.validTurn(m)){
+					modele.playTurn(m);
+			          game.doAITurnIfNeeded();
+				}
+		}
 
-  @Override
-  public void mouseDragged(MouseEvent e) {
-    if (!isDragging || modele == null)
-      return;
 
-    updateGeometry();
-    dragPixelX = e.getX();
-    dragPixelY = e.getY();
+	@Override
+	public void mouseDragged(MouseEvent e) {
+		if (!isDragging || modele == null)
+			return;
 
-    int[] cell = pixelToCell(e.getX(), e.getY());
-    if (cell != null) {
-      hoveredLine = cell[0];
-      hoveredCol = cell[1];
-    }
-    game.repaint();
-  }
+		updateGeometry();
+		dragPixelX = e.getX();
+		dragPixelY = e.getY();
 
-  @Override
-  public void mouseReleased(MouseEvent e) {
-    if (!isDragging || modele == null) {
-      isDragging = false;
-      return;
-    }
+		int[] cell = pixelToCell(e.getX(), e.getY());
+		if (cell != null) {
+			hoveredLine = cell[0];
+			hoveredCol = cell[1];
+		}
+		game.repaint();
+	}
 
-    updateGeometry();
-    int[] cell = pixelToCell(e.getX(), e.getY());
+	@Override
+	public void mouseReleased(MouseEvent e) {
+		if (!isDragging || modele == null) {
+			isDragging = false;
+			return;
+		}
 
-    if (cell != null) {
-      int targetLine = cell[0];
-      int targetCol = cell[1];
-      Move move = new Move(targetLine, targetCol);
+		updateGeometry();
+		int[] cell = pixelToCell(e.getX(), e.getY());
 
-      if(modele.validTurn(move) && !modele.isCurrentPlayerAI()){
-        modele.playTurn(move);
-        game.doAITurnIfNeeded();
-      }
-    }
+		if (cell != null) {
+			int targetLine = cell[0];
+			int targetCol = cell[1];
+			Move move = new Move(targetLine, targetCol);
 
-    isDragging = false;
-    game.repaint();
-  }
+			if(modele.validTurn(move)){
+				modele.playTurn(move);
+		        game.doAITurnIfNeeded();
+			}
+		}
+		isDragging = false;
+	}
 
-    public boolean isDragging()   { return isDragging; }
-    public int getDragPixelX()    { return dragPixelX; }
-    public int getDragPixelY()    { return dragPixelY; }
-    public int getHoveredLine()   { return hoveredLine; }
-    public int getHoveredCol()    { return hoveredCol; }
-    public int getPawnLine()      { return pawnLine; }
-    public int getPawnCol()       { return pawnCol; }
+
+		public boolean isDragging()   { return isDragging; }
+		public int getDragPixelX()    { return dragPixelX; }
+		public int getDragPixelY()    { return dragPixelY; }
+		public int getHoveredLine()   { return hoveredLine; }
+		public int getHoveredCol()    { return hoveredCol; }
+		public int getPawnLine()      { return pawnLine; }
+		public int getPawnCol()       { return pawnCol; }
 }

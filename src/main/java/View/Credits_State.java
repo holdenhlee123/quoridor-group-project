@@ -1,9 +1,12 @@
 package View;
 
-import Global.State;
-import java.awt.*;
+import java.awt.Font;
+import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
+
+import Global.OurConfiguration;
+import Global.State;
 
 public class Credits_State {
   private List<MyButton> buttons;
@@ -28,10 +31,10 @@ public class Credits_State {
   }
 
   public void drawCredits(Graphics2D g2d) {
+     g2d.drawImage(Images.background, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
     updateButtonsIfNeeded();
-
-    g2d.setColor(Color.BLACK);
-    drawName(g2d, "Credit", 4, 4);
+    g2d.setColor(OurConfiguration.FontColor());
+    drawName(g2d, "Credits", 4, 4);
 
     drawName(g2d, "Tutor : Kouds HALITIM", 1, 6);
     drawName(g2d, "Esmeralda MAGNIN", 1, 8);
@@ -42,7 +45,7 @@ public class Credits_State {
     drawName(g2d, "Ayham DLIKAN", 1, 18);
     drawName(g2d, "Game made by Mirko MARCHESI", 1, 20);
     for (MyButton button : buttons) {
-      button.draw(g2d);
+      button.draw(g2d,false);
     }
 
   }
