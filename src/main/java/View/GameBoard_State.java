@@ -171,8 +171,8 @@ public class GameBoard_State {
     drawValidMoveHighlights(g2d, geo, show_player_preview);
     drawDraggedPawn(g2d, geo);
 
-    Turn t = new Move(7, 4);
-    draw_hint(g2d, t);
+    // Turn t = new Move(7, 4);
+    // draw_hint(g2d, t);
 
     g2d.setColor(OurConfiguration.FontColor());
     for (MyButton button : buttons) {
@@ -582,6 +582,11 @@ public class GameBoard_State {
   }
 
   private void draw_hint(Graphics2D g2d, Turn turn){
+    // if(!modele.validTurn(turn)){
+    //   System.err.println("JAAJ ?!");
+    //   return;
+    // }
+
     if (turn.isMove()) {
       QuoridorModele modele = gameBoard.getGameFile().modele;
       int preview_onPlayer = (modele.getActivePlayer() == 1 ? 2 : 1);
@@ -601,7 +606,7 @@ public class GameBoard_State {
       g2d.drawLine(x1, y1, x2, y2);
 
       int dotSize = geo.tileSize / 3;
-      g2d.fillOval(x2 - dotSize / 2, y2 - dotSize / 2, dotSize, dotSize);
+      g2d.fillOval(x2 - dotSize, y2 - dotSize, dotSize, dotSize);
       g2d.setStroke(original);
 
     } else {
