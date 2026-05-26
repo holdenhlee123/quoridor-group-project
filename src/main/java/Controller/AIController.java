@@ -17,7 +17,8 @@ public class AIController {
 	private Timer hintTimer;
 
 	private boolean turnRequested;
-
+	private boolean interrupting;
+	
 	private SharedTurn shared;
 
 	private AICalculator calc;
@@ -30,12 +31,13 @@ public class AIController {
 		turnTimer = new Timer(16, ev -> {
 			tick();
 		});
-		calc = new AICalculator(shared);
+		calc = new AICalculator(shared, this);
 		calcThread = new Thread(calc);
 		calcThread.setDaemon(true); //some light demonic possession
 		calcThread.start();
 
 		turnRequested = false;
+		interrupting = false;
 	}
 
 	public void update() {
@@ -112,10 +114,18 @@ public class AIController {
 
 	// for undo/redo
 	public void interruptCalculator() {
-		calcThread.interrupt();
-		shared.turn = null;
-		tickCounter = 0;
-		turnTimer.stop();
-		turnRequested = false;
+		if(turnRequested) {
+			interrupting = true;
+			calcThread.interrupt();
+			while(interrupting); //should be a very short wait, just meant to synchronize threads
+			shared.turn = null;
+			tickCounter = 0;
+			turnTimer.stop();
+			turnRequested = false;
+		}
+	}
+	
+	public void finishInterrupt() {
+		interrupting = false;
 	}
 }

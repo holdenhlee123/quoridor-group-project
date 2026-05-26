@@ -8,9 +8,12 @@ public class AICalculator implements Runnable {
 	SharedTurn shared;
 	QuoridorModele state;
 	AI currentAI;
+	
+	AIController control;
 
-	public AICalculator(SharedTurn s) {
+	public AICalculator(SharedTurn s, AIController c) {
 		this.shared = s;
+		this.control = c;
 	}
 
 	public void run() {
@@ -30,6 +33,7 @@ public class AICalculator implements Runnable {
 			} catch (InterruptedException e) {
 				// Reset state to null to force it to be updated before the next
 				this.state = null;
+				control.finishInterrupt();
 			}
 		}
 	}
