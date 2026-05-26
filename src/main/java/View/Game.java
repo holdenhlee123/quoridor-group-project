@@ -36,6 +36,8 @@ public class Game extends JComponent {
 
   private AIMaker aiMaker;
   private AIController aiControl;
+  
+  private ControllerMediator mediator;
 
   public Game(JFrame parentFrame) {
     this.parentFrame = parentFrame;
@@ -55,6 +57,8 @@ public class Game extends JComponent {
     });
     timerGlow.start();
 
+    mediator = new ControllerMediator(this);
+    
     mouseListener = new Mouse(new ArrayList<>(), this);
     addMouseListener(mouseListener);
     addMouseMotionListener(mouseListener);
@@ -81,7 +85,7 @@ public class Game extends JComponent {
 
     gameOver = new GameOverState(this);
     
-    aiControl = new AIController(this);
+    aiControl = new AIController(this);    
   }
 
   @Override
@@ -123,6 +127,8 @@ public class Game extends JComponent {
         keyboardListener.setModel(gameFile.modele);
         keyboardListener.setGameBoard(gameBoard);
 
+        mediator.setModel(gameFile.modele);
+        
         gameHelp.setVisible(false);
         mouseListener.setButtons(gameBoard.getButtons());
         gameBoard.set_modele(gameFile.modele);
@@ -266,7 +272,10 @@ private void updateWallControllerGeometry() {
   }
 
   public void doAITurnIfNeeded() {
-    if(aiControl == null || aiMaker == null || !aiMaker.isCurrentPlayerAI(gameFile.modele)){
+    if(aiControl == null 
+    || aiMaker == null 
+    || !aiMaker.isCurrentPlayerAI(gameFile.modele) 
+    || (gameFile.modele.getWinningPlayer() != 0)){
       return;
     }
     aiControl.requestTurnIfNecessary(gameFile.modele, aiMaker.getCurrentAI(gameFile.modele));
@@ -281,6 +290,16 @@ private void updateWallControllerGeometry() {
 	} else {
 	  System.err.println("Invalid move attempted by AICalculator");
 	}
+  }
+  
+  public void interruptAICalculation() {
+	  if(aiControl != null) {
+		  aiControl.interruptCalculator();
+	  }
+  }
+  
+  public ControllerMediator getMediator() {
+	  return this.mediator;
   }
 
   public Gamefile get_gamefile(){

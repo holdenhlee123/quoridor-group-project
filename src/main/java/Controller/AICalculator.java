@@ -8,9 +8,12 @@ public class AICalculator implements Runnable {
 	SharedTurn shared;
 	QuoridorModele state;
 	AI currentAI;
+	
+	AIController control;
 
-	public AICalculator(SharedTurn s) {
+	public AICalculator(SharedTurn s, AIController c) {
 		this.shared = s;
+		this.control = c;
 	}
 
 	public void run() {
@@ -18,7 +21,6 @@ public class AICalculator implements Runnable {
 			try {
 				synchronized (this) {
 					wait(); 
-					System.out.println("im calcing it!");
 					if(this.state == null) {
 						System.err.println("State not updated in AICalculator!");
 					} else if(this.currentAI == null) {
@@ -31,6 +33,7 @@ public class AICalculator implements Runnable {
 			} catch (InterruptedException e) {
 				// Reset state to null to force it to be updated before the next
 				this.state = null;
+				control.finishInterrupt();
 			}
 		}
 	}

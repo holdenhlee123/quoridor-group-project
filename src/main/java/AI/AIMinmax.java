@@ -8,20 +8,16 @@ import Modele.QuoridorModele;
 import Structures.Turn;
 
 public abstract class AIMinmax extends AI{
-	int MAX_DEPTH = 3; // profondeur maximale de recherche
-	int time_limit = 2000; // temps limite en millisecondes
+	int MAX_DEPTH = 5; // profondeur maximale de recherche
 	int forgetDepth = 1;
 
 	protected int minmax(QuoridorModele state, int depth, int alpha, int beta, boolean adversary) {
-		if (depth == 0) {
+		if (depth == 0||state.getWinningPlayer() > 0) {
 			//System.err.println("score: " + score(state));
 			return score(state);
 		}
-		List<Turn> validTurns = state.getValidTurns();
 		if(adversary) {
-			if(state.getWinningPlayer() == 3 - playerNum) {
-				return Integer.MAX_VALUE; // victoire de l'adversaire
-			}
+			List<Turn> validTurns = getChoices(state, 3 - playerNum);
 			int score = Integer.MIN_VALUE;
 			for (Turn turn : validTurns) {
 				/*if(turn.isWallPlacement()&&forget(depth)) {
@@ -37,9 +33,7 @@ public abstract class AIMinmax extends AI{
 			}
 			return score;
 		}else{
-			if(state.getWinningPlayer() == playerNum) {
-				return Integer.MIN_VALUE;
-			}
+			List<Turn> validTurns = getChoices(state, playerNum);
 			int score = Integer.MAX_VALUE;
 			for (Turn turn : validTurns) {
 				state.playTurn(turn);
@@ -59,10 +53,7 @@ public abstract class AIMinmax extends AI{
 	}
 
 	protected int score(QuoridorModele state) {
-		if((playerNum == 1 && state.getWallNbP1() == 0)||(playerNum == 2 && state.getWallNbP2() == 0)) {
-			return Estimator.estimateDijkstra(state, playerNum);
-		}
-		return Estimator.estimateAstar(state, playerNum)-Estimator.estimateAstar(state, 3-playerNum);
+		return -Estimator.estimate(state, playerNum);
 	}
 
 	protected void setDepth(int depth) {
@@ -73,11 +64,23 @@ public abstract class AIMinmax extends AI{
 		return (new Random().nextInt()%depth > (forgetDepth));
 	}
 
+	protected List<Turn> getChoices(QuoridorModele state, int player){
+		List<Turn> validTurns = new ArrayList<>();
+		for(Turn turn : state.getValidMoves()){
+			validTurns.add(turn);
+		}
+		for(Turn turn : Outil.getWallsOnCut(state, player)){
+			validTurns.add(turn);
+		}
+		return validTurns;
+	}
+
 	@Override
 	public Turn getTurn() {
-		List<Turn> validTurns = currentState.getValidTurns();
-		/*System.out.println("Profondeur logique: " + Outil.getLogicalDepth(validTurns.size(), time_limit));
-		setDepth(Outil.getLogicalDepth(validTurns.size(), time_limit)+1);*/
+		List<Turn> validTurns = getChoices(currentState, playerNum);
+		if(validTurns.size()<=4){
+			setDepth(MAX_DEPTH+1);
+		}
 		List<Turn> bestTurns = new ArrayList<>();
 		int bestScore = Integer.MAX_VALUE;// le score est le nombre de coups pour gagner, on veut le minimiser
 		for (Turn turn : validTurns) {
@@ -93,6 +96,24 @@ public abstract class AIMinmax extends AI{
 			//System.out.println("Turn: " + turn.getLine() + " " + turn.getColumn() + " Score: " + temp);
 			currentState.undo();
 		}
-		return bestTurns.get(new Random().nextInt(bestTurns.size()));
+		for(Turn t : bestTurns) {
+			System.out.println("Best Turn: " + t.isMove() + " " + t.getLine() + " " + t.getColumn() + " Score: " + bestScore);
+		}
+		System.out.println();
+		//AI should prefer moves
+		int validMoveCount = 0;
+		int r;
+		for(Turn t : bestTurns) {
+			if(t.isMove()){
+				validMoveCount++;
+			}
+		}
+		if(validMoveCount == 0) {
+			r = new Random().nextInt(bestTurns.size());
+		}else {
+			r = new Random().nextInt(validMoveCount);
+		}
+		System.out.println("Randomly selected turn index: " + r);
+		return bestTurns.get(r);
 	}
 }
