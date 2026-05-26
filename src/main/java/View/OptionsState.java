@@ -1,0 +1,63 @@
+package View;
+
+import java.awt.Graphics2D;
+import java.util.ArrayList;
+import java.util.List;
+
+import Global.OurConfiguration;
+import Global.State;
+
+public class OptionsState {
+  private List<MyButton> buttons;
+  private Game gameMenuPrincipal;
+  private int lastCaseSize = -1;
+  private int lastHeight = -1;
+  private int lastWidth = -1;
+
+  public OptionsState(Game game) {
+    this.gameMenuPrincipal = game;
+    this.buttons = new ArrayList<>();
+  }
+
+  private void updateButtonsIfNeeded() {
+    if (lastCaseSize != gameMenuPrincipal.getcaseSize() || lastWidth != gameMenuPrincipal.getWidth()
+        || lastHeight != gameMenuPrincipal.getHeight()) {
+      lastCaseSize = gameMenuPrincipal.getcaseSize();
+      lastWidth = gameMenuPrincipal.getWidth();
+      lastHeight = gameMenuPrincipal.getHeight();
+      updateButtons();
+    }
+  }
+
+  private void updateButtons() {
+    int currentCaseSize = lastCaseSize;
+    buttons.clear(); // delete old button
+
+    // redraw the button
+    buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
+        (gameMenuPrincipal.getHeight() - currentCaseSize * 2) / 2 + currentCaseSize * 3, currentCaseSize * 6, currentCaseSize * 2, "Return", currentCaseSize * 6 / 10,
+        () -> gameMenuPrincipal.setState(State.MAIN_MENU)));
+    buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
+        (gameMenuPrincipal.getHeight() - currentCaseSize * 2) / 2, currentCaseSize * 6, currentCaseSize * 2,
+        OurConfiguration.getCurrentSkinName(), currentCaseSize * 6 / 10,
+        () -> {
+          OurConfiguration.cycleSkin();
+          updateButtons();
+        }));
+
+  }
+
+  public void drawOptions(Graphics2D g2d) {
+     g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
+    updateButtonsIfNeeded();
+    g2d.setColor(OurConfiguration.FontColor());
+    for (MyButton button : buttons) {
+      button.draw(g2d, false);
+    }
+
+  }
+
+  public List<MyButton> getButtons() {
+    return buttons;
+  }
+}

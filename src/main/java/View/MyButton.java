@@ -1,6 +1,14 @@
 package View;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.Graphics2D;
+import java.awt.Image;
+import java.awt.Point;
+import java.awt.Rectangle;
+
+import Global.OurConfiguration;
 
 public class MyButton {
   private int x, y, width, height;
@@ -21,16 +29,24 @@ public class MyButton {
     this.onClickAction = onClickAction;
     this.defaultColor = new Color(150, 150, 150); // Gris clair
     this.hoverColor = new Color(100, 100, 100); // Gris foncé
-    this.textColor = Color.WHITE;
+    this.textColor = OurConfiguration.FontColor();
     this.font = new Font("Adwaita Mono", Font.BOLD, fontSize);
     this.isHovered = false;
+
   }
 
-  public void draw(Graphics2D g2d) {
+
+  public void draw(Graphics2D g2d, boolean isInvis ) {
+    if (Images.ButtonON == null || Images.ButtonOFF == null || isInvis){
     g2d.setColor(isHovered ? hoverColor : defaultColor);
     g2d.fillRect(x, y, width, height);
 
-    g2d.setColor(textColor);
+    g2d.setColor(textColor);}
+    else {
+      Image thisButtonImage = !isHovered? Images.ButtonON : Images.ButtonOFF;
+      g2d.drawImage(thisButtonImage, x,y,width,height, null);
+      }
+    
     g2d.setFont(font);
     FontMetrics fm = g2d.getFontMetrics();
     int textX = x + (width - fm.stringWidth(text)) / 2;

@@ -19,9 +19,10 @@ public class ControllerMediator {
 		game.interruptAICalculation();
         if (model != null) {
             model.undo();
+            model.clear_lastTurn();
         }
-        model.clear_lastTurn();
         game.doAITurnIfNeeded();
+        game.repaint();
           
 	}
 	
@@ -29,9 +30,10 @@ public class ControllerMediator {
 		game.interruptAICalculation();
         if (model != null) {
             model.redo();
+            model.clear_lastTurn();
         }
-        model.clear_lastTurn();
         game.doAITurnIfNeeded();
+        game.repaint();
 	}
 	
 	public void hint() {

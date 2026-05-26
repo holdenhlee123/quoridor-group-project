@@ -4,12 +4,10 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
-import java.io.ObjectInputStream.GetField;
 import java.util.ArrayList;
 import java.util.List;
 
 import Global.State;
-import java.awt.Graphics;
 
 public class GameOverState {
   private final List<MyButton> buttons;
@@ -17,20 +15,28 @@ public class GameOverState {
   private int lastCaseSize = -1;
   private int lastWidth = -1;
   private int lastHeight = -1;
+  private GameBoardView gameBoard;
+  private boolean firstTime = true;
+  private String player;
+  private Color colorWinner;
 
   public GameOverState(Game game) {
     this.boardGame = game;
     this.buttons = new ArrayList<>();
   }
 
+  public void setGameBoard(GameBoardView gameBoardView) {
+    this.gameBoard = gameBoardView;
+  }
+
   private void updateButtonsIfNeeded() {
     int currentCaseSize = boardGame.getcaseSize();
-    int fontsize = 20;
+    int fontsize = currentCaseSize * 6 / 10;
     if (currentCaseSize != lastCaseSize || boardGame.getHeight() != lastHeight || boardGame.getWidth() != lastWidth) {
       lastCaseSize = currentCaseSize;
       lastWidth = boardGame.getWidth();
       lastHeight = boardGame.getHeight();
-      fontsize = currentCaseSize;
+      fontsize = currentCaseSize * 6 / 10;
       buttons.clear(); // delete old button
 
       int positionButtonX = boardGame.getWidth() / 2 - currentCaseSize * 4;
@@ -40,7 +46,6 @@ public class GameOverState {
           currentCaseSize * 8,
           currentCaseSize * 2,
           "View Game", fontsize, () -> boardGame.setState(State.BOARDGAME_VIEW)));
-
       buttons.add(new MyButton(positionButtonX,
           lastHeight / 3 + currentCaseSize * 2,
           currentCaseSize * 8,
@@ -65,34 +70,34 @@ public class GameOverState {
   }
 
   public void drawGameOver(Graphics2D g2d) {
-    DrawMessageVictory(g2d);
     updateButtonsIfNeeded();
-    // TODO DRAW LAST CONFIGURATION OF GAME
+    gameBoard.DrawViewBoard(g2d);
+    DrawMessageVictory(g2d);
     for (MyButton button : buttons) {
-      if (button.getString().equals("≡")) {
-        button.draw_circle(g2d);
-      } else {
-        button.draw(g2d);
-      }
+      button.draw(g2d, false);
     }
   }
 
   private void DrawMessageVictory(Graphics2D g2d) {
     int winner = boardGame.getGameFile().modele.getWinningPlayer();
+    // draw color of the winner
+    player = boardGame.getGameFile().player2Name;
+    colorWinner = new Color(255, 0, 0, 80);
+    if (winner == 1) {
+      player = boardGame.getGameFile().player1Name;
+      colorWinner = new Color(0, 0, 255, 80);
+    }
+
+    g2d.setColor(colorWinner);
+    g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
     // draw message of victory
-    g2d.setColor(Color.BLACK);
+    g2d.setColor(Color.WHITE);
     g2d.setFont(new Font("Adwaita Mono", Font.BOLD, boardGame.getcaseSize() * 2));
-    String message = "Player " + winner + " has won!";
+    String message = player + " has won!";
     FontMetrics fontMetrics = g2d.getFontMetrics();
     int messageLargeur = fontMetrics.stringWidth(message);
     g2d.drawString(message, (boardGame.getWidth() - messageLargeur) / 2, boardGame.getHeight() / 4);
-    // draw color of the winner
-    if (winner == 1) {
-      g2d.setColor(new Color(0, 0, 255, 80));
-    } else {
-      g2d.setColor(new Color(255, 0, 0, 80));
-    }
-    g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
+
   }
 
   public List<MyButton> getButtons() {

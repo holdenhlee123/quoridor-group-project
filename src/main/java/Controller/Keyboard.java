@@ -84,7 +84,11 @@ public class Keyboard extends KeyAdapter{
                     return;
                 }
                 if(currentState == State.GAME_OPTIONS) {
-                    game.setState(State.BOARDGAME);
+                    if(game.getGameFile().modele.getWinningPlayer() == 0){
+                        game.setState(State.BOARDGAME);
+                        return;
+                    }
+                    game.setState(State.BOARDGAME_VIEW);
                     return;
                 }
                 game.setState(State.GAME_OPTIONS);
