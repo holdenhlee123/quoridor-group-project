@@ -7,11 +7,10 @@ import java.util.PriorityQueue;
 
 public class Estimator{
 
-	protected static int Dijkstra(QuoridorModele modele) {
+	protected static int Dijkstra(QuoridorModele modele, int player) {
 		int dim = modele.getDimension();
 		int Dijkstra[][] = new int[dim][dim];
 		int move[][] = {{0,1},{0,-1},{1,0},{-1,0}};
-		int player = modele.getActivePlayer();
 		int temp;
 		PriorityQueue<PriorityPosition> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.priority, b.priority));
 		for(int l = 0; l < dim; l++){
@@ -47,26 +46,26 @@ public class Estimator{
 			return Dijkstra[modele.getLineP2()][modele.getColumnP2()];
 		}
 	}
-	
-	
-	//a robust getValidMovesHypothetical would be much better. 
-	//given a hypothetical position, gives the list of valid moves that 
+
+
+	//a robust getValidMovesHypothetical would be much better.
+	//given a hypothetical position, gives the list of valid moves that
 	//the player could do (including if the player is next to the opponent)
-	
+
 	protected static int AStar(QuoridorModele modele) {
 		int dim = modele.getDimension();
 		int move[][] = {{0,1},{0,-1},{1,0},{-1,0}};
 		int player = modele.getActivePlayer();
 		int goalLine;
 		PriorityQueue<PriorityPosition> pq = new PriorityQueue<>();
-		
+
 		int A[][] = new int[dim][dim];
 		for(int l = 0; l < dim; l++){
 			Arrays.fill(A[l], Integer.MAX_VALUE);
 		}
-		
+
 		goalLine = (player == 1 ? 0 : dim-1);
-		
+
 		int pl;
 		int pc;
 		if(player == 1) {
@@ -101,7 +100,7 @@ public class Estimator{
 
 	public static int estimate(QuoridorModele state, int player) {
 		// Un haut estimation indique que l'état 'state' est mieux pour le joueur 'player'
-		if(player == 1) return -Dijkstra(state);
-		else return Dijkstra(state);
+		if(player == 1) return -Dijkstra(state, 1);
+		else return Dijkstra(state, 2);
 	}
 }

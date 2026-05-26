@@ -7,7 +7,6 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
-import Global.OurConfiguration;
 import Global.State;
 
 public class GameOverState {
@@ -82,15 +81,13 @@ public class GameOverState {
   private void DrawMessageVictory(Graphics2D g2d) {
     int winner = boardGame.getGameFile().modele.getWinningPlayer();
     // draw color of the winner
-    if (firstTime) {
-      player = boardGame.getGameFile().player2Name;
-      colorWinner = new Color(255, 0, 0, 80);
-      if (winner == 1) {
-        player = boardGame.getGameFile().player1Name;
-        colorWinner = new Color(0, 0, 255, 80);
-      }
-      firstTime = false;
+    player = boardGame.getGameFile().player2Name;
+    colorWinner = new Color(255, 0, 0, 80);
+    if (winner == 1) {
+      player = boardGame.getGameFile().player1Name;
+      colorWinner = new Color(0, 0, 255, 80);
     }
+
     g2d.setColor(colorWinner);
     g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
     // draw message of victory

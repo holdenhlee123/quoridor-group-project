@@ -40,7 +40,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.3.0</version>
                 <configuration>
-                    <mainClass>Main</mainClass>
+                    <mainClass>MainTerminal</mainClass>
                 </configuration>
             </plugin>
         </plugins>

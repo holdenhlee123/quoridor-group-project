@@ -106,6 +106,7 @@ public class Game extends JComponent {
     switch (currentState) {
       case MAIN_MENU:
         choiceMenu.setVisible(false);
+        gameFile = null;
         mouseListener.setButtons(menuPrincipal.getButtons());
         menuPrincipal.drawMainMenu(g2d);
         break;

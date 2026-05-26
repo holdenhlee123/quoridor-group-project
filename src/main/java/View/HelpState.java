@@ -75,22 +75,36 @@ public class HelpState {
     text = new JEditorPane();
     text.setContentType("text/html");
     String helpText = "<html><body>" +
-        "<strong>Quoridor</strong> est un jeu strategie où vous devez atteindre l'autre côté du plateau avant votre adversaire.<br><br>"
+        "<h1>Quoridor Rules</h1>"
         +
-        "<b>Votre objectif</b> : atteindre le côté opposé.<br><br>" +
-        "<b>Déroulement d'un tour :</b><br>" +
-        "À chaque tour, un joueur choisit d'effectuer <b>une des deux</b> actions parmi les suivantes :<br>" +
-        "- <b>Se déplacer</b><br>" +
-        "- <b>Poser un mur</b> sur le terrain pour ralentir son adversaire.<br><br>" +
-        "<b>Raccourcis des commandes :</b><br>" +
-        "- <b>Ctrl + Z</b> : Annuler le dernier coup<br>" +
-        "- <b>Ctrl + Y</b> : Refaire le dernier coup<br>" +
-        "- <b>Ctrl + S</b> : Sauvegarder la partie<br>" +
-        "- <b>Ctrl + O</b> : Charger une partie<br>" +
-        "- <b>M</b> : Afficher les coups précédents<br>" +
-        "- <b>H</b> : Afficher ou cacher l'aide<br>" +
-        "- <b>V</b> : Afficher le jeu une fois la partie terminée<br>" +
-        "- <b>Escape</b> : Ouvrir le menu<br>" +
+        "<p>Each player in turn, chooses to move his pawn or to put up one of his fences.</p>"+
+        "<p>When he has run out of fences, the player must move his pawn.</p>" +
+        
+        "<h2>Pawn moves</h2>"+
+        "<p>The pawns are moved one square at a time, horizontally or vertically, forwards or backwards.</p>"+
+        "<p>The pawns must get around the fences.</p>"+
+
+        "<h2>Positioning of the fences</h2>"+
+        "<p>The fences must be placed between 2 sets of 2 squares.</p>"+
+        "<p>The fences can be used to facilitate the player’s progress or to impede that of the opponent, however, an access to the goal line must always be left open.</p>"+
+
+        "<h2>Face to face</h2>"+
+        "<p>When two pawns face each other on neighbouring squares which are not separated by a fence, the player whose turn it is can jump the opponent’s pawn (and place himself behind him), thus advancing an extra square. If there is a fence behind the said pawn, the player can place his pawn to the left or the right of the other pawn.</p>"+
+
+        "<h2>END OF GAME</h2>"+
+        "<p>The first player who reaches one of the 9 squares opposite his base line is the winner.</p>"+
+
+        "<p class=\"source\">Rules coming from Quoridor sold by Gigamic</p>"+
+
+        "<h3>Raccourcis des commandes :</h3>" +
+        "- <b>Ctrl + Z</b> : Undo the last move<br>" +
+        "- <b>Ctrl + Y</b> : redo the last move<br>" +
+        "- <b>Ctrl + S</b> : Save the game<br>" +
+        "- <b>Ctrl + O</b> : Load the game<br>" +
+        "- <b>M</b> : Show or hide the preview of valid pawn moves<br>" +
+        "- <b>H</b> : Show or hide the hint<br>" +
+        "- <b>V</b> : Display the game after it's finished<br>" +
+        "- <b>Escape</b> : Open the menu<br>" +
         "</body></html>";
     text.setText(helpText);
 

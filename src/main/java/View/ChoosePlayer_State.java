@@ -1,13 +1,21 @@
 package View;
 
-import Global.*;
-import Structures.Gamefile;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.*;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+import Global.State;
+import Structures.Gamefile;
 
 public class ChoosePlayer_State {
   private List<MyButton> buttons;
@@ -96,6 +104,9 @@ public class ChoosePlayer_State {
 
     player1 = new JTextField();
     player2 = new JTextField();
+    player1.setDocument(new JTextFieldLimit(9));
+    player2.setDocument(new JTextFieldLimit(9));
+
     player1.setBorder(BorderFactory.createTitledBorder("Name Player 1"));
     player2.setBorder(BorderFactory.createTitledBorder("Name Player 2"));
 
