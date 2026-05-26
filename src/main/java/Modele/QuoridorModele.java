@@ -1,18 +1,11 @@
 package Modele;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Queue;
-import java.util.Random;
-import java.util.Stack;
+import java.util.*;
 
-import Structures.Move;
-import Structures.Turn;
-import Structures.WallPlacement;
+import AI.Estimator;
+
+import java.io.*;
+import Structures.*;
 
 public class QuoridorModele implements Cloneable, Serializable {
   private int tableMur[][];
@@ -28,7 +21,19 @@ public class QuoridorModele implements Cloneable, Serializable {
   private boolean forbiddenWallsP2[][];
   private boolean p1IsAI = false, p2isAI = false;
 
-  private Turn lastTurn;
+  private Turn lastTurn=null;
+
+  private static final Random rand = new Random(67);
+
+  private static final long[][] P1_POSITION_HASH = new long[9][9];
+  private static final long[][] P2_POSITION_HASH = new long[9][9];
+
+  private static final long[] P1_WALL_COUNT_HASH = new long[11];
+  private static final long[] P2_WALL_COUNT_HASH = new long[11];
+
+  private static final long[][] WALL_HASH = new long[17][9];
+
+  private static final long ACTIVE_PLAYER_HASH = rand.nextLong();
 
   public QuoridorModele() {
     tableMur = new int[17][9];
@@ -41,14 +46,32 @@ public class QuoridorModele implements Cloneable, Serializable {
     cJ2 = 4;
     forbiddenWallsP1 = new boolean[17][9];
     forbiddenWallsP2 = new boolean[17][9];
-    Random r = new Random();
-    this.isJoueur1 = r.nextBoolean();
+
     for (int i = 1; i < 17; i = i + 2) {
       forbiddenWallsP1[i][4] = true;
       forbiddenWallsP2[i][4] = true;
     }
-
   }
+
+static {
+  for(int i = 0; i < 9; i++) {
+        for(int j = 0; j < 9; j++) {
+            P1_POSITION_HASH[i][j] = rand.nextLong();
+            P2_POSITION_HASH[i][j] = rand.nextLong();
+        }
+    }
+
+    for(int i = 0; i < 17; i++) {
+        for(int j = 0; j < 9; j++) {
+            WALL_HASH[i][j] = rand.nextLong();
+        }
+    }
+
+    for(int i = 0; i <= 10; i++) {
+        P1_WALL_COUNT_HASH[i] = rand.nextLong();
+        P2_WALL_COUNT_HASH[i] = rand.nextLong();
+    }
+}
 
   public QuoridorModele(boolean isP1AI, boolean isP2AI) {
     tableMur = new int[17][9];
@@ -72,6 +95,7 @@ public class QuoridorModele implements Cloneable, Serializable {
     }
 
   }
+
 
   public void setWhoseTurn(int WhoseTurnIsIt) {
     if (WhoseTurnIsIt == 1) {
@@ -199,6 +223,7 @@ public class QuoridorModele implements Cloneable, Serializable {
     return false;
   }
 
+
   public List<Move> getValidMoves() {
     int ligneDep = isJoueur1 ? lJ1 : lJ2;
     int colonneDep = isJoueur1 ? cJ1 : cJ2;
@@ -220,6 +245,7 @@ public class QuoridorModele implements Cloneable, Serializable {
   }
 
   public void playMove(int ligne, int colonne) {
+
     if (isJoueur1) {
       this.lJ1 = ligne;
       this.cJ1 = colonne;
@@ -326,7 +352,7 @@ public class QuoridorModele implements Cloneable, Serializable {
       }
       cur = par;
     }
-
+    // System.err.println("FORBIDEN WALLS UPUDATED");
   }
 
   // alt for heuristicBFSCanReach
@@ -460,6 +486,7 @@ public class QuoridorModele implements Cloneable, Serializable {
       lastTurn = t;
       placeWall(t.getLine(), t.getColumn());
     }
+    // getValidTurnsOnPath();
   }
 
   public List<Turn> getValidTurns() {
@@ -545,24 +572,32 @@ public class QuoridorModele implements Cloneable, Serializable {
       return 2;
   }
 
-  public Turn getLastTurn() {
+  public Turn get_lastTurn(){
     return lastTurn;
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public QuoridorModele clone() throws CloneNotSupportedException {
     QuoridorModele clone = (QuoridorModele) super.clone();
 
+    clone.undoStack = (Stack<Turn>) this.undoStack.clone();
+    clone.redoStack = (Stack<Turn>) this.redoStack.clone();
+
     clone.tableMur = new int[dim * 2 - 1][dim];
+    clone.forbiddenWallsP1 = new boolean[dim * 2 - 1][dim];
+    clone.forbiddenWallsP2 = new boolean[dim * 2 - 1][dim];
     for (int i = 0; i < this.tableMur.length; i++) {
       clone.tableMur[i] = this.tableMur[i].clone();
+      clone.forbiddenWallsP1[i] = this.forbiddenWallsP1[i].clone();
+      clone.forbiddenWallsP2[i] = this.forbiddenWallsP2[i].clone();
     }
+
 
     return clone;
   }
 
   public boolean canUndo() {
-
     return !(undoStack.isEmpty() || (isJoueur1 && p1IsAI) || (!isJoueur1 && p2isAI));
   }
 
@@ -645,7 +680,121 @@ public class QuoridorModele implements Cloneable, Serializable {
       redoSingular();
   }
 
+
   public void clear_lastTurn(){
-    this.lastTurn=null;
+    lastTurn=null;
   }
+
+  //same as getValidTurns but we delete some useless wall that are not near the players
+  public List<Turn> get_AroundValidTurns(int line, int row){
+    List<Turn> validTurns = new ArrayList<>();
+
+
+    for (int i = 0; i < dim * 2 - 1; i++) {
+      for (int j = 0; j < dim; j++) {
+        if(i <= line*2+2 && i >= line*2-2 && j >= row-1 && j <= row+1){
+          WallPlacement w = new WallPlacement(i, j);
+          if (validTurn(w)){
+            validTurns.add(w);
+          }
+        }
+      }
+    }
+    return validTurns;
+
+  }
+
+  public int hash_state() {
+      int hash = 0;
+
+      if(isJoueur1) {
+          hash ^= ACTIVE_PLAYER_HASH;
+      }
+      hash ^= P1_POSITION_HASH[lJ1][cJ1];
+      hash ^= P2_POSITION_HASH[lJ2][cJ2];
+
+      hash ^= P1_WALL_COUNT_HASH[nbMursJ1];
+      hash ^= P2_WALL_COUNT_HASH[nbMursJ2];
+
+      for(int i = 0; i < tableMur.length; i++) {
+          for(int j = 0; j < tableMur[0].length; j++) {
+              if(tableMur[i][j] != 0) {
+                  hash ^= WALL_HASH[i][j];
+              }
+          }
+      }
+      return hash;
+  }
+
+  public List<Turn> getValidTurnsOnPath(){
+    List<Turn> validTurns = new ArrayList<>();
+
+    // add valid moves
+    int currLigne = isJoueur1 ? lJ1 : lJ2;
+    int currCol = isJoueur1 ? cJ1 : cJ2;
+    int joueurNum = isJoueur1 ? 1 : 2;
+    List<Move> validMoves = getValidMovesHypothetical(currLigne, currCol, joueurNum);
+    Iterator<Move> it = validMoves.iterator();
+    while (it.hasNext())
+      validTurns.add(it.next());
+
+    List<Move> path = getPath(1);
+    System.err.println("PATH : "+ path);
+
+    return validTurns;
+  }
+
+	public List<Move> getPath(int player) {
+		List<Move> path = new ArrayList<>();
+		int[][] tab_d = Estimator.Dijkstra(this, player);
+
+		int l = (player==1 ? getLineP1() : getLineP2());
+		int c = (player==1 ? getColumnP1() : getColumnP2());
+
+		path.add(new Move(l, c));
+
+		int[][] directions = {
+			{-1, 0},
+			{1, 0},
+			{0, -1},
+			{0, 1}
+		};
+
+		while (tab_d[l][c] != 0) {
+			tab_d = Estimator.Dijkstra(this, player);
+			boolean found = false;
+			for (int[] dir : directions) {
+				int nl = l + dir[0];
+				int nc = c + dir[1];
+
+				if (nl < 0 || nl >= dim ||
+					nc < 0 || nc >= dim) {
+					continue;
+				}
+
+				if ((tab_d[nl][nc] < tab_d[l][c]) || tab_d[nl][nc] > 100) {
+					l = nl;
+					c = nc;
+					path.add(new Move(l, c));
+					found = true;
+					break;
+				}
+			}
+			if (!found) {
+				return new ArrayList<>();
+			}
+		}
+		return path;
+	}
+
+	public boolean get_p1IsAI(){
+		return p1IsAI;
+	}
+	public boolean get_p2IsAi(){
+		return p2isAI;
+	}
+
+	public boolean isCurrentPlayerAI(){
+		return getActivePlayer()==1 ? p1IsAI : p2isAI;
+	}
 }
