@@ -1,7 +1,9 @@
 package AI;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import Modele.QuoridorModele;
 import Structures.Move;
@@ -17,94 +19,114 @@ public class Outil {
   }
 
   public static List<WallPlacement> getWallsOnCut(QuoridorModele state, int player){
-    int[][] graph = new int[73][73];
-    List<int[]> cutEdges;
+    int[][] graph = new int[81][81];
+    for (int i = 0; i < 81; i++) {
+      for (int j = 0; j < 81; j++) {
+        graph[i][j] = 0;
+      }
+    }
+    int[] source = new int[1], target = new int[9];
     if(player == 2){
+      source[0] = state.getLineP2()*9 + state.getColumnP2();
+      for (int i = 0; i < 9; i++) {
+        target[i] = 72 + i;
+      }
       for (int l = 0; l < 8; l++) {
         //pour joueur 2, ligne 8 est la destination
         for (int c = 0; c < 9; c++) {
           List<Move> validMoves = state.getValidMovesHypothetical(l,c,player);
           for (Move move : validMoves) {
             int from = l * 9 + c;
-            int to;
-            if(move.getLine() == 8){
-              to = 72;
-            }else{
-              to = move.getLine() * 9 + move.getColumn();
-            }
+            int to = move.getLine() * 9 + move.getColumn();
             graph[from][to] = 1; // capacity of 1 for each edge
           }
         }
       }
-      for (int c = 0; c < 9; c++) {
-        graph[72][c] = 0;
-      }
-      cutEdges = Graph.minCut(graph, Math.min(state.getLineP2()*9 + state.getColumnP2(), 72), 72);
     } else {
+      for (int i = 0; i < 9; i++) {
+        target[i] = i;
+      }
       for (int l = 1; l < 9; l++) {
         for (int c = 0; c < 9; c++) {
           List<Move> validMoves = state.getValidMovesHypothetical(l,c,player);
           for (Move move : validMoves) {
-            int from = (l-1) * 9 + c + 1;
-            int to;
-            if(move.getLine() == 0){
-              to = 0;
-            }else{
-              to = (move.getLine()-1) * 9 + move.getColumn() +1;
-            }
+            int from = l * 9 + c;
+            int to = move.getLine() * 9 + move.getColumn();
             graph[from][to] = 1; // capacity of 1 for each edge
           }
         }
       }
-      for (int c = 0; c < 9; c++) {
-        graph[0][c] = 0;
-      }
-      cutEdges = Graph.minCut(graph, Math.max((state.getLineP1()-1)*9 + state.getColumnP1() + 1, 0), 0);
     }
-    return findWalls(state, cutEdges, player);
+    
+    List<int[]> mincut0 = Graph.minCut(graph, source, target);
+    Set<Integer> temp = new HashSet<>();
+    for (int i = 0; i < mincut0.size(); i++) {
+      temp.add(mincut0.get(i)[0]);
+    }
+    int target2[] = new int[temp.size()];
+    int c=0;
+    for (int t : temp){
+      target2[c] = t;
+      c++;
+    }
+    temp.clear();
+    for (int i = 0; i < mincut0.size(); i++) {
+      temp.add(mincut0.get(i)[1]);
+    }
+    int source2[] = new int[temp.size()];
+    c=0;
+    for (int t : temp){
+      source2[c] = t;
+      c++;
+    }
+    List<int[]> mincut1 = Graph.minCut(graph, source, target2);
+    List<int[]> mincut2 = Graph.minCut(graph, source2, target);
+    List<int[]> mincut = new ArrayList<>();
+    mincut.addAll(mincut0);
+    mincut.addAll(mincut1);
+    mincut.addAll(mincut2);
+    return findWalls(state, mincut, player);
   }
   
-  private static List<WallPlacement> findWalls(QuoridorModele state,List<int[]> cutEdges, int player){
+  private static List<WallPlacement> findWalls(QuoridorModele state,List<int[]> Edges, int player){
+    Set<WallPlacement> options = new HashSet<>();
     List<WallPlacement> result = new ArrayList<>();
-    for (int[] edge : cutEdges) {
+    for (int[] edge : Edges) {
       int from = edge[0];
       int to = edge[1];
-      if(player == 2 && to == 72) {
-        int column = from % 9;
-        if(state.canPlaceWall(15, column)){
-          result.add(new WallPlacement(15, column));
-        }
-        if(state.canPlaceWall(15, column-1)){
-          result.add(new WallPlacement(15, Math.max(column-1, 0)));
-        }
-      } else if(player == 1 && to == 0) {
-        int column = from % 9;
-        if(state.canPlaceWall(1, column)){
-          result.add(new WallPlacement(1, column));
-        }
-        if(state.canPlaceWall(1, column-1)){
-          result.add(new WallPlacement(1, Math.max(column-1, 0)));
-        }
-      } else {
-        int lineFrom = from / 9;
-        int columnFrom = from % 9;
-        int lineTo = to / 9;
-        int columnTo = to % 9;
-        if (lineFrom == lineTo) {
-          if(state.canPlaceWall(2*lineFrom, Math.min(columnFrom, columnTo))){
-            result.add(new WallPlacement(2*lineFrom, Math.min(columnFrom, columnTo)));
-          }
-          if(state.canPlaceWall(Math.max(2*lineFrom-2, 0), Math.min(columnFrom, columnTo))){
-            result.add(new WallPlacement(Math.max(2*lineFrom-2, 0), Math.min(columnFrom, columnTo)));
-          }
+      int fromRow = from / 9;
+      int fromCol = from % 9;
+      int toRow = to / 9;
+      int toCol = to % 9;
+      int temp;
+      if (fromRow == toRow) { // horizontal move
+        if(fromCol < toCol) {
+          temp = fromCol;
         } else {
-          if(state.canPlaceWall(2*Math.min(lineFrom, lineTo)+1, columnFrom)){
-            result.add(new WallPlacement(2*Math.min(lineFrom, lineTo)+1, columnFrom));
-          }
-          if(state.canPlaceWall(2*Math.min(lineFrom, lineTo)+1, columnFrom+1)){
-            result.add(new WallPlacement(2*Math.min(lineFrom, lineTo), Math.min(columnFrom+1, 8)));
-          }
+          temp = toCol;
         }
+        options.add(new WallPlacement(fromRow * 2 - 2, temp));
+        options.add(new WallPlacement(fromRow * 2, temp));
+        options.add(new WallPlacement(fromRow * 2 - 1, temp));
+        options.add(new WallPlacement(fromRow * 2 + 1, temp));
+      } else if (fromCol == toCol) { // vertical move
+        if(fromRow < toRow) {
+          temp = fromRow;
+        } else {
+          temp = toRow;
+        }
+        options.add(new WallPlacement(temp * 2, fromCol));
+        options.add(new WallPlacement(temp * 2, fromCol - 1));
+        options.add(new WallPlacement(temp * 2 + 2, fromCol));
+        options.add(new WallPlacement(temp * 2 + 2, fromCol - 1));
+      }else{
+        options.add(new WallPlacement(Math.min(fromRow,toRow) * 2, Math.min(fromCol,toCol)));
+        options.add(new WallPlacement(Math.min(fromRow,toRow) * 2 + 1, Math.min(fromCol,toCol)));
+      }
+    }
+    for (WallPlacement option : options) {
+      if (state.canPlaceWall(option.getLine(), option.getColumn())) {
+        result.add(option);
       }
     }
     return result;
