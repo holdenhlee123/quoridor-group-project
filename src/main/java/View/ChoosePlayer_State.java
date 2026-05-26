@@ -55,8 +55,7 @@ public class ChoosePlayer_State {
       buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
           (gameMenuPrincipal.getHeight() - currentCaseSize * 6) + currentCaseSize * 3, currentCaseSize * 6,
           currentCaseSize * 2, "Return", currentCaseSize * 6 / 10,
-          () -> // gameMenuPrincipal.setState(State.MAIN_MENU)));
-          {
+          () -> {
             if (gameMenuPrincipal.getGameFile() == null) {
               gameMenuPrincipal.setState(State.MAIN_MENU);
             } else {

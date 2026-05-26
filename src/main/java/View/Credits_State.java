@@ -26,7 +26,7 @@ public class Credits_State {
 
       // redraw the button
       buttons.add(new MyButton(0, 0, currentCaseSize * 6, currentCaseSize * 2, "Return to menu", 20,
-          () -> gameMenuPrincipal.setState(State.MAIN_MENU)));
+          () -> gameMenuPrincipal.setState(State.OPTIONS)));
     }
   }
 
