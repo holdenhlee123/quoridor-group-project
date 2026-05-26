@@ -1,8 +1,6 @@
 package AI;
 
-import java.util.LinkedList;
-import java.util.Queue;
-import java.util.List;
+import java.util.*;
 
 
 public class Graph {
@@ -110,5 +108,38 @@ public class Graph {
             }
         }
         return cutEdges;
+    }
+
+    public static List<int[]> minCut(int[][] graph, int[] s, int[] t) {
+        int source,sink;
+        int[][] newGraph = new int[graph.length+2][graph.length+2];
+        for (int i = 0; i < graph.length; i++) {
+            for (int j = 0; j < graph.length; j++) {
+                newGraph[i][j] = graph[i][j];
+            }
+        }
+
+        source = graph.length;
+        sink = graph.length + 1;
+
+        for (int i = 0; i < s.length; i++) {
+            newGraph[source][s[i]] = 1000;
+        }
+
+        for (int i = 0; i < t.length; i++) {
+            newGraph[t[i]][sink] = 1000;
+        }
+
+        List<int[]> result = minCut(newGraph, source, sink);
+        Iterator<int[]> it = result.iterator();
+        while (it.hasNext()) {
+            int[] edge = it.next();
+
+            if (edge[0] == source || edge[1] == sink) {
+                it.remove();
+            }
+        }
+
+        return result;
     }
 }

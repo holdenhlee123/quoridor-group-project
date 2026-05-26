@@ -8,7 +8,7 @@ import Modele.QuoridorModele;
 import Structures.Turn;
 
 public abstract class AIMinmax extends AI{
-	int MAX_DEPTH = 5; // profondeur maximale de recherche
+	int MAX_DEPTH = 4; // profondeur maximale de recherche
 	int forgetDepth = 1;
 
 	protected int minmax(QuoridorModele state, int depth, int alpha, int beta, boolean adversary) {
@@ -77,7 +77,7 @@ public abstract class AIMinmax extends AI{
 
 	@Override
 	public Turn getTurn() {
-		List<Turn> validTurns = getChoices(currentState, playerNum);
+		List<Turn> validTurns = currentState.getValidTurns();
 		if(validTurns.size()<=4){
 			setDepth(MAX_DEPTH+1);
 		}
