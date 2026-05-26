@@ -117,7 +117,13 @@ public class AIController {
 		if(turnRequested) {
 			interrupting = true;
 			calcThread.interrupt();
-			while(interrupting); //should be a very short wait, just meant to synchronize threads
+			while(interrupting) {//should be a very short wait, just meant to synchronize threads
+				try {
+					Thread.sleep(1);
+				} catch (InterruptedException e) {
+					System.err.println("interrupted??");
+				} 
+			}
 			shared.turn = null;
 			tickCounter = 0;
 			turnTimer.stop();

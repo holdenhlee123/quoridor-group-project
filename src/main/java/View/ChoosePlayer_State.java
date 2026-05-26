@@ -140,6 +140,8 @@ public class ChoosePlayer_State {
 
         mainPanel.setVisible(false);
         gameMenuPrincipal.setState(State.BOARDGAME);
+        gameMenuPrincipal.interruptAICalculation();
+        gameMenuPrincipal.doAITurnIfNeeded();
       }
     });
 
