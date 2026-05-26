@@ -70,7 +70,7 @@ public class MainTerminal {
           game.modele.playTurn(m);
           System.out.println("played move");
         }
-      } else if (action.equals("validTurns")) {
+      } else if (action.equalsIgnoreCase("validTurns")) {
         long start = System.nanoTime();
         List<Turn> validturns = game.modele.getValidTurns();
         for (Turn t : validturns) {
@@ -83,6 +83,7 @@ public class MainTerminal {
             System.out.println("wall placement " + t.getLine() + ", " + t.getColumn());
           }
         }
+        System.out.println("PATH : " + game.modele.getPath(1).toString());
 
         long end = System.nanoTime();
         long elapsedNs = end - start;

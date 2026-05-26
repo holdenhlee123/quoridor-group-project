@@ -138,7 +138,7 @@ public class PawnMouseController extends MouseAdapter {
       int targetCol = cell[1];
       Move move = new Move(targetLine, targetCol);
 
-      if(modele.validTurn(move)){
+      if(modele.validTurn(move) && !modele.isCurrentPlayerAI()){
         modele.playTurn(move);
         game.doAITurnIfNeeded();
       }
