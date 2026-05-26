@@ -149,10 +149,10 @@ public class WallMouseController extends MouseAdapter {
 		if (modele != null) {
 			if (wallPreview.getVisible()) {
 				WallPlacement wall = new WallPlacement(wallPreview.getLine(), wallPreview.getCol());
-				if (modele.canPlaceWall(wall.getLine(), wall.getColumn()) && modele.isCurrentPlayerAI()) {
+				if (modele.canPlaceWall(wall.getLine(), wall.getColumn()) && !modele.isCurrentPlayerAI()) {
 					modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()));
 					wallPreview.hide();
-			          game.doAITurnIfNeeded();
+					game.doAITurnIfNeeded();
 					game.repaint();
 				}
 			}
