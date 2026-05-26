@@ -39,7 +39,6 @@ public class ControllerMediator {
 	}
 	
 	public void hint() {
-		game.interruptAICalculation(); //just in case
 		game.removeHint();
 		game.getHintIfNeeded();
         game.repaint();
