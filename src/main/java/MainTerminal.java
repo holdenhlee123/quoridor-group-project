@@ -72,7 +72,7 @@ public class MainTerminal {
         }
       } else if (action.equalsIgnoreCase("validTurns")) {
         long start = System.nanoTime();
-        List<Turn> validturns = game.modele.getValidTurns();
+        Set<Turn> validturns = game.modele.getValidTurnsOnPath();
         for (Turn t : validturns) {
           if (t.isMove()) {
             System.out.println("Move " + t.getLine() + ", " + t.getColumn());

@@ -701,7 +701,6 @@ static {
       }
     }
     return validTurns;
-
   }
 
   public int hash_state() {
@@ -726,8 +725,8 @@ static {
       return hash;
   }
 
-  public List<Turn> getValidTurnsOnPath(){
-    List<Turn> validTurns = new ArrayList<>();
+  public Set<Turn> getValidTurnsOnPath(){
+    HashSet<Turn> validTurns = new HashSet<Turn>();
 
     // add valid moves
     int currLigne = isJoueur1 ? lJ1 : lJ2;
@@ -739,8 +738,14 @@ static {
       validTurns.add(it.next());
 
     List<Move> path = getPath(1);
-    System.err.println("PATH : "+ path);
-
+    it = path.iterator();
+    Move move;
+    List<Turn> aroundTurns;
+    while(it.hasNext()){
+      move = it.next();
+      aroundTurns = get_AroundValidTurns(move.getLine(), move.getColumn());
+      validTurns.addAll(aroundTurns);
+    }
     return validTurns;
   }
 
@@ -760,9 +765,11 @@ static {
 			{0, 1}
 		};
 
+
 		while (tab_d[l][c] != 0) {
 			tab_d = Estimator.Dijkstra(this, player);
 			boolean found = false;
+
 			for (int[] dir : directions) {
 				int nl = l + dir[0];
 				int nc = c + dir[1];
@@ -772,8 +779,10 @@ static {
 					continue;
 				}
 
-				if ((tab_d[nl][nc] < tab_d[l][c]) || tab_d[nl][nc] > 100) {
-					l = nl;
+				if ((tab_d[nl][nc] < tab_d[l][c] && validMoveHypotheticalIgnoring(nl, nc, l, c, player))
+            || tab_d[nl][nc] > 100) {
+
+          l = nl;
 					c = nc;
 					path.add(new Move(l, c));
 					found = true;
@@ -787,13 +796,53 @@ static {
 		return path;
 	}
 
+  public boolean validMoveHypotheticalIgnoring(int ligneDes, int colonneDes, int ligneDep, int colonneDep, int joueurNum) {
+      // Get opponent's current position
+      int oppLigne, oppCol;
+      if (joueurNum == 1) {
+        oppLigne = lJ2;
+        oppCol = cJ2;
+      } else {
+        oppLigne = lJ1;
+        oppCol = cJ1;
+      }
+
+      if (ligneDes < 0 || colonneDes < 0 || ligneDes >= dim || colonneDes >= dim)
+        return false;
+
+      if (ligneDes == oppLigne && colonneDes == oppCol)
+        return true;
+
+      int dL = ligneDes - ligneDep;
+      int dC = colonneDes - colonneDep;
+
+      // RIGHT
+      if (dL == 0 && dC == 1)
+        return tableMur[2 * ligneDep][colonneDep] == 0;
+
+      // LEFT
+      if (dL == 0 && dC == -1)
+        return tableMur[2 * ligneDep][colonneDep - 1] == 0;
+
+      // DOWN
+      if (dL == 1 && dC == 0)
+        return tableMur[2 * ligneDep + 1][colonneDep] == 0;
+
+      // UP
+      if (dL == -1 && dC == 0)
+        return tableMur[2 * ligneDep - 1][colonneDep] == 0;
+
+      else{
+        return false;
+      }
+    }
+
 	public boolean get_p1IsAI(){
 		return p1IsAI;
 	}
 	public boolean get_p2IsAi(){
 		return p2isAI;
 	}
-
 	public boolean isCurrentPlayerAI(){
 		return getActivePlayer()==1 ? p1IsAI : p2isAI;
 	}
