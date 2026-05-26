@@ -125,6 +125,7 @@ public class Game extends JComponent {
         break;
       case OPTIONS:
         mouseListener.setButtons(options.getButtons());
+        gameHelp.setVisible(false);
         options.drawOptions(g2d);
         break;
       case CREDITS:
@@ -132,7 +133,11 @@ public class Game extends JComponent {
         credit.drawCredits(g2d);
         break;
       case HELP:
-        mouseListener.setButtons(gameHelp.getButtons());
+        if(gameFile==null){
+          mouseListener.setButtons(gameHelp.getButtons(true));
+        } else {
+          mouseListener.setButtons(gameHelp.getButtons(false));
+        }
         gameHelp.drawHelp(g2d);
         break;
       case BOARDGAME:

@@ -31,24 +31,53 @@ public class OptionsState {
 
   private void updateButtons() {
     int currentCaseSize = lastCaseSize;
+    int buttonXSoThatItIsAtTheMiddle = (gameMenuPrincipal.getWidth() - (currentCaseSize * 6)) / 2;
+    int buttonYSoThatItIsBelowTheTitle = gameMenuPrincipal.getHeight() * 4 / 10;
+    int fontsize = currentCaseSize*6/10;
+
     buttons.clear(); // delete old button
 
     // redraw the button
-    buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
-        (gameMenuPrincipal.getHeight() - currentCaseSize * 2) / 2 + currentCaseSize * 3, currentCaseSize * 6, currentCaseSize * 2, "Return", currentCaseSize * 6 / 10,
-        () -> gameMenuPrincipal.setState(State.MAIN_MENU)));
-    buttons.add(new MyButton((gameMenuPrincipal.getWidth() - currentCaseSize * 6) / 2,
-        (gameMenuPrincipal.getHeight() - currentCaseSize * 2) / 2, currentCaseSize * 6, currentCaseSize * 2,
-        OurConfiguration.getCurrentSkinName(), currentCaseSize * 6 / 10,
+    
+    buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle, 
+        buttonYSoThatItIsBelowTheTitle,
+        currentCaseSize * 6,
+         currentCaseSize * 2,
+        "Change Skin", fontsize,
         () -> {
           OurConfiguration.cycleSkin();
           updateButtons();
-        }));
+        }
+    ));
+
+    buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle,
+        buttonYSoThatItIsBelowTheTitle + currentCaseSize * 5 / 2,
+          currentCaseSize * 6, 
+          currentCaseSize * 2,
+          "Rules", fontsize,
+          () -> gameMenuPrincipal.setState(State.HELP)
+    ));
+
+    buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle, 
+          buttonYSoThatItIsBelowTheTitle + currentCaseSize * 10 / 2,
+          currentCaseSize * 6, currentCaseSize * 2,
+          "Credits", fontsize,
+          () -> gameMenuPrincipal.setState(State.CREDITS)
+    ));
+
+
+    buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle,
+        buttonYSoThatItIsBelowTheTitle + currentCaseSize * 15 / 2,
+        currentCaseSize * 6,
+        currentCaseSize * 2,
+        "Return", fontsize,
+        () -> gameMenuPrincipal.setState(State.MAIN_MENU)
+    ));
 
   }
 
   public void drawOptions(Graphics2D g2d) {
-     g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
+    g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
     updateButtonsIfNeeded();
     g2d.setColor(OurConfiguration.FontColor());
     for (MyButton button : buttons) {
