@@ -64,7 +64,7 @@ public void updateGeometryIfNeeded() {
     updateGeometryIfNeeded();
     dummyGameBoard.drawGameBoard(g2d);
     g2d.setFont(new Font("Adwaita Mono", Font.BOLD, geo.margin));
-    
+
 
     switch (currStage) {
       case 1:
@@ -112,25 +112,25 @@ public void updateGeometryIfNeeded() {
         g2d.setColor(OurConfiguration.FontColor());
         g2d.drawString("If the path forward is blocked, you can jump diagonally", geo.boardX+dummyGameBoard.getTilePixel(3, geo.boardSize) - geo.margin, geo.boardY + dummyGameBoard.getTilePixel(4, geo.boardSize)+ geo.margin* 3 );
         break;
-      case 5: 
+      case 5:
         if (lastStage ==4){
           lastStage ++;
           gameBoard.getGameFile().modele.undo();
           gameBoard.getGameFile().modele.playTurn(new WallPlacement(2,3));
           buttons.add(new MyButton(0,0,gameBoard.getWidth(), gameBoard.getHeight(), "", 0, () -> {
-            buttons.clear(); 
+            buttons.clear();
               buttons.add(new MyButton(0,0,gameBoard.getWidth(), gameBoard.getHeight(), "", 0, () -> {
-              buttons.clear(); 
+              buttons.clear();
               nextStage();
               }));
             }));
+            gameBoard.getGameFile().modele.setWhoseTurn(1);
         } drawHighlight(g2d, geo.boardX+dummyGameBoard.getTilePixel(3, geo.boardSize) - geo.margin, geo.boardY + dummyGameBoard.getTilePixel(2, geo.boardSize)- geo.margin, geo.margin*9, geo.margin*13 );
         g2d.setColor(new Color(255,0,0,150));
         g2d.fillRect(geo.boardX+dummyGameBoard.getTilePixel(3, geo.boardSize) , geo.boardY + dummyGameBoard.getTilePixel(2, geo.boardSize), geo.tileSize, geo.tileSize);
          g2d.setColor(OurConfiguration.FontColor());
         g2d.drawString("Be careful as the diagonal jump can be blocked", geo.boardX+dummyGameBoard.getTilePixel(2, geo.boardSize) - geo.margin, geo.boardY + dummyGameBoard.getTilePixel(1, geo.boardSize)+ geo.margin* 1 );
         g2d.drawString("As seen here in red", geo.boardX+dummyGameBoard.getTilePixel(2, geo.boardSize) - geo.margin, geo.boardY + dummyGameBoard.getTilePixel(3, geo.boardSize)+ geo.margin* 1 );
-
         break;
       case 6:
         if (lastStage ==5){
@@ -141,7 +141,7 @@ public void updateGeometryIfNeeded() {
                  drawHighlight(g2d, geo.boardX+dummyGameBoard.getTilePixel(0, geo.boardSize) - geo.margin, geo.boardY + dummyGameBoard.getTilePixel(0, geo.boardSize)- geo.margin, geo.boardSize, geo.margin*5 );
          g2d.setColor(OurConfiguration.FontColor());
         g2d.drawString("Reach the other end of the board first to win!", geo.boardX+dummyGameBoard.getTilePixel(2, geo.boardSize) - geo.margin, geo.boardY + dummyGameBoard.getTilePixel(1, geo.boardSize)+ geo.margin* 3 );
-       
+
 
       default:
         break;
