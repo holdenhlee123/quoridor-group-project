@@ -31,7 +31,12 @@ public class AIDifficile extends AI{
 		}
 		
 		Turn t;
-		t = maxTurn(currentState, playerNum, MAXDEPTH);
+		int numWalls = (currentState.getActivePlayer() == 1) ? currentState.getWallNbP1() : currentState.getWallNbP2();
+		if(numWalls == 0)
+			t = Pathfinder.getPath(currentState, playerNum).remove(0);
+			//Quand il n'a plus de murs, il suit le plus court chemin
+		else 
+			t = maxTurn(currentState, playerNum, MAXDEPTH);
 
 		// Vérification de la validité du coup
 		if(currentState.validTurn(t)) return t;
