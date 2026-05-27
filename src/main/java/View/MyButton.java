@@ -30,7 +30,7 @@ public class MyButton {
     this.defaultColor = new Color(150, 150, 150); // Gris clair
     this.hoverColor = new Color(100, 100, 100); // Gris foncé
     this.textColor = OurConfiguration.FontColor();
-    this.font = new Font("Adwaita Mono", Font.BOLD, fontSize);
+    this.font = new Font("Times New Roman", Font.BOLD, fontSize);
     this.isHovered = false;
 
   }
@@ -46,7 +46,7 @@ public class MyButton {
       Image thisButtonImage = !isHovered? Images.ButtonON : Images.ButtonOFF;
       g2d.drawImage(thisButtonImage, x,y,width,height, null);
       }
-    
+
     g2d.setFont(font);
     FontMetrics fm = g2d.getFontMetrics();
     int textX = x + (width - fm.stringWidth(text)) / 2;
@@ -54,7 +54,7 @@ public class MyButton {
     g2d.drawString(text, textX, textY);
   }
 
-  
+
 
   public void draw_circle(Graphics2D g2d) {
     g2d.setColor(isHovered ? hoverColor : defaultColor);

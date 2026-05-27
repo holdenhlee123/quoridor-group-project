@@ -33,8 +33,8 @@ public class MenuPrincipal {
       buttons.clear(); // delete old button
 
       // redraw all the button
-      buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle, 
-        buttonYSoThatItIsBelowTheTitle, 
+      buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle,
+        buttonYSoThatItIsBelowTheTitle,
         currentCaseSize * 6,
           currentCaseSize * 2,
           "New Game", fontsize,
@@ -43,13 +43,13 @@ public class MenuPrincipal {
 
       buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle,
         buttonYSoThatItIsBelowTheTitle + currentCaseSize * 5 / 2,
-          currentCaseSize * 6, 
+          currentCaseSize * 6,
           currentCaseSize * 2,
           "Load", fontsize,
           () -> gameMenuPrincipal.setState(State.LOADING)
       ));
 
-      buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle, 
+      buttons.add(new MyButton(buttonXSoThatItIsAtTheMiddle,
           buttonYSoThatItIsBelowTheTitle + currentCaseSize * 10 / 2,
           currentCaseSize * 6, currentCaseSize * 2,
           "Extras", fontsize,
@@ -71,7 +71,7 @@ public class MenuPrincipal {
     g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
 
     g2d.setColor(OurConfiguration.FontColor());
-    g2d.setFont(new Font("Adwaita Mono", Font.BOLD, gameMenuPrincipal.getcaseSize() * 4));
+    g2d.setFont(new Font("Times New Roman", Font.BOLD, gameMenuPrincipal.getcaseSize() * 4));
 
     for (MyButton button : buttons) {
       button.draw(g2d, false);

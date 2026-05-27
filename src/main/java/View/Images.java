@@ -85,15 +85,11 @@ public final class Images {
 
   private static Image loadImagePlayerNameBoard(String name) {
     try {
-      System.out.print("loading" + TypeSkin.getRepoWithType(TypeSkin.MAIN_MENU)
-          + OurConfiguration.instance().getProperty("mainMenu") + "/" + name);
-      System.err.println("Loading imageplayerboard");
       String path = TypeSkin.getRepoWithType(TypeSkin.PLAYER_NAME_BOARD)
           + OurConfiguration.instance().getProperty("skinPlayerBoard") + "/" + name;
       InputStream in = OurConfiguration.open("Images/" + path + ".png");
       return ImageIO.read(in);
     } catch (Exception e) {
-      System.err.println("Failed to load ImagePlayerBoard");
       return null;
     }
   }
@@ -103,7 +99,6 @@ public final class Images {
     try {
       return ImageIO.read(in);
     } catch (IOException e) {
-      System.err.println("ERREUR : impossible de charger l'image");
       System.exit(3);
     }
     return null;

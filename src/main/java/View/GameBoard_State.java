@@ -245,7 +245,7 @@ public class GameBoard_State {
       g2d.drawRect(posX, posY, rectWidth, rectHeight);
     }
 
-    g2d.setFont(new Font("Adwaita Mono", Font.BOLD, rectHeight / 3));
+    g2d.setFont(new Font("Times New Roman", Font.BOLD, rectHeight / 3));
     FontMetrics fm = g2d.getFontMetrics();
     int padding = rectWidth / 8, maxW = rectWidth / 2;
 
@@ -291,7 +291,7 @@ public class GameBoard_State {
     g2d.drawLine(posX + wallW + (geo.caseSize / 10), posY + wallH + (geo.caseSize / 10), // line between walls
         posX + (geo.caseSize), posY - geo.caseSize / 10); //
 
-    g2d.setFont(new Font("Adwaita Mono", Font.BOLD, fontSize)); // text
+    g2d.setFont(new Font("Times New Roman", Font.BOLD, fontSize)); // text
     FontMetrics fm = g2d.getFontMetrics();
     String text = "x" + remaining_walls;
     int textX = posX + 2 * wallW + (geo.caseSize) * 5 / 3;
@@ -532,7 +532,7 @@ public class GameBoard_State {
   }
 
   public void draw_last_turn_feedback(Graphics2D g2d, BoardGeometry geo) {
-    if (!show_Feedback || modele.get_lastTurn() == null)
+    if (!show_Feedback && modele.get_lastTurn() == null)
       return;
 
     Turn lastTurn = modele.get_lastTurn();

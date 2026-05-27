@@ -92,7 +92,7 @@ public class GameOverState {
     g2d.fillRect(0, 0, boardGame.getWidth(), boardGame.getHeight());
     // draw message of victory
     g2d.setColor(Color.WHITE);
-    g2d.setFont(new Font("Adwaita Mono", Font.BOLD, boardGame.getcaseSize() * 2));
+    g2d.setFont(new Font("Times New Roman", Font.BOLD, boardGame.getcaseSize() * 2));
     String message = player + " has won!";
     FontMetrics fontMetrics = g2d.getFontMetrics();
     int messageLargeur = fontMetrics.stringWidth(message);

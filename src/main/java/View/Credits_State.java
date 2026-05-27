@@ -52,7 +52,7 @@ public class Credits_State {
 
   void drawName(Graphics2D g2d, String name, int sizeFont, int positionY) {
     int currentCaseSize = gameMenuPrincipal.getcaseSize();
-    g2d.setFont(new Font("Adwaita Mono", Font.BOLD, currentCaseSize * sizeFont));
+    g2d.setFont(new Font("Times New Roman", Font.BOLD, currentCaseSize * sizeFont));
     int nameWidth = g2d.getFontMetrics().stringWidth(name);
     g2d.drawString(name, (gameMenuPrincipal.getWidthGame() - nameWidth) / 2,
         gameMenuPrincipal.getcaseSize() * positionY);

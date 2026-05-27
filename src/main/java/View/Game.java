@@ -106,7 +106,7 @@ public class Game extends JComponent {
     gameBoardView = new GameBoardView(this, gameBoard);
 
     options = new OptionsState(this);
-    
+
   }
 
   @Override
@@ -186,7 +186,7 @@ public class Game extends JComponent {
         gameBoardView.DrawViewBoard(g2d);
         break;
       case TUTORIAL:
-        
+
          wallController.set_modele(gameFile.modele);
         pawnController.set_modele(gameFile.modele);
         gameHelp.setVisible(false);
@@ -225,12 +225,10 @@ public class Game extends JComponent {
       String selectedFile = FileExplorer.getFile(parentFrame);
       try {
         if (selectedFile != null) {
-          System.out.println("DEBUG SAVE Fichier sélectionné : " + selectedFile);
           gameFile.save(selectedFile);
           setState(State.GAME_OPTIONS);
         }
       } catch (Exception e) {
-        System.err.println("Saving process failed.");
         setState(State.GAME_OPTIONS);
       }
     });
@@ -241,7 +239,7 @@ public class Game extends JComponent {
       handleLoadingState();
     } else if (newState == State.SAVE) {
       handleSavingState();
-      
+
     }else if (newState == State.TUTORIAL){
          tutorial = new TutorialState(this,gameBoard);
          this.currentState = newState;

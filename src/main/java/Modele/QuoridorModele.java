@@ -499,12 +499,10 @@ static {
     redoStack.clear();
 
     if (t.isMove()) {
-      lastTurn = new Move(getLineActivePlayer(), getColummActivePlayer());
-      lastTurn = new Move(getLineActivePlayer(), getColummActivePlayer());
+      this.lastTurn = new Move(getLineActivePlayer(), getColummActivePlayer());
       playMove(t.getLine(), t.getColumn());
     } else if (t.isWallPlacement()) {
-      lastTurn = t;
-      lastTurn = t;
+      this.lastTurn = t;
       placeWall(t.getLine(), t.getColumn());
     }
 
@@ -594,7 +592,7 @@ static {
   }
 
   public Turn get_lastTurn(){
-    return lastTurn;
+    return this.lastTurn;
   }
 
   @SuppressWarnings("unchecked")

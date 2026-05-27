@@ -128,12 +128,6 @@ public class ChoosePlayer_State {
         } else {
           player2Name = player2.getText();
         }
-
-        System.out.println(
-            "Le Joueur 1 de nom : " + player1Name + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
-        System.out.println(
-            "Le Joueur 2 de nom : " + player2Name + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
-
         gameMenuPrincipal.setGame(new Gamefile(player1Name, player2Name,
             getNumTypePlayer(choicePlayer1.getSelectedItem().toString()),
             getNumTypePlayer(choicePlayer2.getSelectedItem().toString()),
@@ -161,15 +155,9 @@ public class ChoosePlayer_State {
         } else {
           player2Name = player2.getText();
         }
-
-        System.out.println(
-            "Le Joueur 1 de nom : " + player1Name + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
-        System.out.println(
-            "Le Joueur 2 de nom : " + player2Name + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
-
         gameMenuPrincipal.setGame(new Gamefile(player1Name, player2Name,
-            getNumTypePlayer(choicePlayer1.getSelectedItem().toString()),
-            getNumTypePlayer(choicePlayer2.getSelectedItem().toString()),
+            -1,
+            -1,
             true));
 
         mainPanel.setVisible(false);

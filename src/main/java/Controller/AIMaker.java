@@ -31,7 +31,6 @@ public class AIMaker{
 				ai = new AIDifficile();
 				break;
 			default:
-				System.err.println("I'm AI " + whoIAm + " and i use NAIVE WALKER in DEFAULT");
 				ai = new AINaiveWalker();
 				break;
 		}

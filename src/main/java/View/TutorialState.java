@@ -68,7 +68,9 @@ public class TutorialState {
   public void drawGameBoard(Graphics2D g2d) {
     updateGeometryIfNeeded();
     dummyGameBoard.drawGameBoard(g2d);
-    g2d.setFont(new Font("Adwaita Mono", Font.BOLD, geo.margin));
+    g2d.setFont(new Font("Times New Roman", Font.BOLD, geo.margin));
+    dummyGameBoard.hide_feedback();
+    gameBoard.getGameFile().modele.clear_lastTurn();
 
     switch (currStage) {
       case 1:

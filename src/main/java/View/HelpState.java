@@ -178,7 +178,7 @@ public class HelpState {
 
     textArea.setBounds(0, 0, panelHelp.getWidth(), panelHelp.getHeight());
     text.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
-    text.setFont(new Font("Adwaita Mono", Font.PLAIN, gameBoard.getcaseSize() / 2));
+    text.setFont(new Font("Times New Roman", Font.PLAIN, gameBoard.getcaseSize() / 2));
     text.setCaretPosition(0);
   }
 
