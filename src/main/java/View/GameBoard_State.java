@@ -579,16 +579,11 @@ public class GameBoard_State {
   }
 
   public void draw_hint(Graphics2D g2d, Turn turn){
-    // if(!modele.validTurn(turn)){
-    //   System.err.println("JAAJ ?!");
-    //   return;
-    // }
 
     if (turn.isMove()) {
       QuoridorModele modele = gameBoard.getGameFile().modele;
-      //int preview_onPlayer = (modele.getActivePlayer() == 1 ? 2 : 1);
       int preview_onPlayer = modele.getActivePlayer();
-      
+
       int currentLine = (preview_onPlayer == 1) ? modele.getLineP1() : modele.getLineP2();
       int currentCol = (preview_onPlayer == 1) ? modele.getColumnP1() : modele.getColumnP2();
 
@@ -599,12 +594,12 @@ public class GameBoard_State {
       int y2 = geo.boardY + getTilePixel(currentLine, geo.boardSize) + geo.tileSize / 2;
 
       Stroke original = g2d.getStroke();
+      int dotSize = geo.tileSize / 2;
       g2d.setStroke(new BasicStroke(geo.tileSize / 5f));
       g2d.setColor(new Color(255, 200, 255, 75));
       g2d.drawLine(x1, y1, x2, y2);
 
-      int dotSize = geo.tileSize / 3;
-      g2d.fillOval(x2 - dotSize, y2 - dotSize, dotSize, dotSize);
+      g2d.fillOval(x1 - dotSize / 2 , y1 - dotSize / 2, dotSize, dotSize);
       g2d.setStroke(original);
 
     } else {
@@ -629,11 +624,11 @@ public class GameBoard_State {
         wallHeight = 2 * geo.tileSize + geo.margin;
       }
 
-      g2d.setColor(new Color(255, 200, 255));
+      g2d.setColor(new Color(255, 140, 255, 50));
       g2d.fillRect(px, py, wallWidth, wallHeight);
 
       Stroke original = g2d.getStroke();
-      g2d.setColor(new Color(255, 200, 255, 100));
+      g2d.setColor(new Color(255, 140, 255, 100));
       g2d.setStroke(new BasicStroke(2f));
       g2d.drawRect(px, py, wallWidth, wallHeight);
       g2d.setStroke(original);
