@@ -45,12 +45,27 @@ public class AITest {
 		}
 		assertTrue(modele.validTurn(t));
 	}
+	
+	@Test public void testDifficileValid() {
+		AIDifficile ai = new AIDifficile();
+		ai.loadState(modele);
+		ai.setNumPlayer(1);
+		Turn t = null;
+		try {
+			t = ai.getTurn();
+		} catch (InterruptedException e) {
+			fail("Interrupted (somehow?)");
+		}
+		System.out.println(ai.countFocus);
+		assertTrue(modele.validTurn(t));
+	}
 	//(depth 3)
 	//No Memo, no alphabeta: 32.411s
 	//Memo, no alphabeta: 31.410s
 	//No Memo, alphabeta: 2.436s
 	//Memo and alphabeta: 2.109s
 	
+	/*
 	//@Test
 	public void testNegamaxAlphaBetaSameMove() {
 		//This test needs CHOICES to be 1 but in theory they should always return the same move
@@ -125,6 +140,7 @@ public class AITest {
 			fail("erm interrupted?");
 		}
 	}
+	*/
 	
 	//Test if cloning takes a ton of time vs just moving back and forth on the same state
 }

@@ -3,6 +3,7 @@ package Modele;
 import java.util.*;
 
 import AI.Estimator;
+import AI.Pathfinder;
 
 import java.io.*;
 import Structures.*;
@@ -692,7 +693,7 @@ static {
 
     for (int i = 0; i < dim * 2 - 1; i++) {
       for (int j = 0; j < dim; j++) {
-        if(i <= line*2+2 && i >= line*2-2 && j >= row-1 && j <= row+1){
+        if(i <= line*2+1 && i >= line*2-1 && j >= row-1 && j <= row+1){
           WallPlacement w = new WallPlacement(i, j);
           if (validTurn(w)){
             validTurns.add(w);
@@ -737,7 +738,7 @@ static {
     while (it.hasNext())
       validTurns.add(it.next());
 
-    List<Move> path = getPath(1);
+    List<Move> path = Pathfinder.getPath(this, 1);
     it = path.iterator();
     Move move;
     List<Turn> aroundTurns;
@@ -749,6 +750,7 @@ static {
     return validTurns;
   }
 
+/*
 	public List<Move> getPath(int player) {
 		List<Move> path = new ArrayList<>();
 		int[][] tab_d = Estimator.Dijkstra(this, player);
@@ -795,6 +797,7 @@ static {
 		}
 		return path;
 	}
+*/
 
   public boolean validMoveHypotheticalIgnoring(int ligneDes, int colonneDes, int ligneDep, int colonneDep, int joueurNum) {
       // Get opponent's current position

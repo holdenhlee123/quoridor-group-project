@@ -10,7 +10,7 @@ import Modele.QuoridorModele;
 import Structures.*;
 
 public class AIMoyenne extends AI{
-	private final int MAXDEPTH = 3;
+	private final int MAXDEPTH = 2;
 	// Profondeur maximal pour la recursion
 	private final int CHOICES = Integer.MAX_VALUE;
 	// maxTurn va choisir aléatoirement entre les meilleurs CHOICES coups
@@ -157,7 +157,11 @@ public class AIMoyenne extends AI{
 			Collections.reverse(values);
 			// Trié dans l'ordre décroissant
 
-			//TODO error checking for no options!
+			if(values.size() == 0) {
+				System.err.println("No possible moves at this branch");
+				return Integer.MIN_VALUE;
+			}
+			
 			int sum = 0;
 			int count = 0;
 			int nbToAvg = Math.min(AVERAGED, values.size());

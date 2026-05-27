@@ -18,19 +18,17 @@ public class AIMaker{
 		assert (difficulty >= 0 && difficulty <= 4);
 		switch (difficulty) {
 			case 0:
-				System.err.println("I'm AI " + whoIAm + " and i use random");
+				//System.err.println("I'm AI " + whoIAm + " and i use random");
 				ai = new AIRandom();
 				break;
 			case 1:
 				ai = new AIFacile();
 				break;
 			case 2:
-				System.err.println("I'm AI " + whoIAm + " and i use negamax (AB) algo");
 				ai = new AIMoyenne();
 				break;
 			case 3:
-				System.out.println("testAI_001");
-				ai = new testAI_001();
+				ai = new AIDifficile();
 				break;
 			default:
 				System.err.println("I'm AI " + whoIAm + " and i use NAIVE WALKER in DEFAULT");

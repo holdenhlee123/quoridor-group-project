@@ -2,23 +2,18 @@ package AI;
 
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
-import java.util.Set;
 
 import Modele.QuoridorModele;
 import Structures.*;
 
 public class AIDifficile extends AI{
-	private final int ALL_DEPTH = 2;
-	// Profondeur pour la recherche pour tous les coups
-	private final int FOCUS_DEPTH = 5;
-	// Profondeur pour la recherche pour les coups déterminées intéresants
+	private final int MAXDEPTH = 3;
+	// Profondeur maximal pour la recursion
 	private final int CHOICES = Integer.MAX_VALUE;
 	// maxTurn va choisir aléatoirement entre les meilleurs CHOICES coups
-		// 1 = deterministique, inf = tous les coups de même valeur 
 	private final int AVERAGED = 1;
 	// MaxScore rend le moyen des AVERAGED scores les plus hauts (chaque iteration)
 
@@ -27,8 +22,6 @@ public class AIDifficile extends AI{
 
 	Random rand = new Random();
 	
-	/*I think AI shouldn't have player number, should just give the best turn for current player. to be discussed*/
-
 	@Override
 	public Turn getTurn() throws InterruptedException {	
 		// Vérification que c'est à l'IA à jouer
@@ -38,7 +31,7 @@ public class AIDifficile extends AI{
 		}
 		
 		Turn t;
-		t = maxTurn(currentState, playerNum, ALL_DEPTH);
+		t = maxTurn(currentState, playerNum, MAXDEPTH);
 
 		// Vérification de la validité du coup
 		if(currentState.validTurn(t)) return t;
@@ -63,22 +56,14 @@ public class AIDifficile extends AI{
 
 		LinkedList<EvaluatedTurn> allOptions = new LinkedList<>();
 		
-//		Set<Turn> focusTurns = state.getValidTurnsOnPath();
-		
-		List<Turn> temp = new LinkedList<>();
-		temp.addAll(state.getValidMoves());
-		temp.addAll(Outil.getWallsOnCut(state, player));
-		Set<Turn> focusTurns = new HashSet<>(temp);
-		//TODO DELETE
-		
 		try {
 			for(Turn t : state.getValidTurns()) {
-				boolean focus = focusTurns.contains(t);
 				QuoridorModele newState;
 				newState = (QuoridorModele) state.clone();
 				newState.playTurn(t);
-				int value = -maxScoreAvg(newState, otherPlayer, Integer.MIN_VALUE+1, Integer.MAX_VALUE, 1, focus);
-																						//'depth' monte avec profonder pour difficile
+				int value = -maxScoreAvg(newState, otherPlayer, Integer.MIN_VALUE+1, Integer.MAX_VALUE, depth - 1);
+																						  //consider deleting this - 1
+																//+1 car -MIN_VALUE = MIN_VALUE sinon (overflow(?))
 				// Basé sur le principe de 'somme nulle' on utilise la negation
 				
 				allOptions.add(new EvaluatedTurn(t, value));
@@ -120,22 +105,19 @@ public class AIDifficile extends AI{
 		return answer;
 	}
 
-	private int maxScoreAvg(QuoridorModele state, int player, int lowerBound, int upperBound, int depth, boolean focus) throws InterruptedException {
+	private int maxScoreAvg(QuoridorModele state, int player, int lowerBound, int upperBound, int depth) throws InterruptedException {
 		// A partir de l'état 'state',
 		// renvoyer la meilleure valeur possible pour 'player' (le joueur dont c'est le tour)
 		// après 'depth' coups 
 		// en supposant que chaque joueur fait le meilleur coup pour lui-même (avec negamax)
-		//si le coup est determiné intéressant (focus = true) on explore plus loin
 		
 		if (Thread.interrupted()) throw new InterruptedException();
-		
-		int maxDepth = focus ? FOCUS_DEPTH : ALL_DEPTH;
 		
 		int otherPlayer = ((player == 1) ? 2 : 1);
 
 		int code = state.hash_state();
 		
-		if(state.getWinningPlayer() != 0 || depth >= maxDepth) {
+		if(state.getWinningPlayer() != 0 || depth == 0) {
 			if(memo.containsKey(code)) {
 				return memo.get(code);
 			} else {
@@ -145,22 +127,13 @@ public class AIDifficile extends AI{
 			}
 		} else {
 			LinkedList<Integer> values = new LinkedList<>();
-			
-//			Set<Turn> focusTurns = state.getValidTurnsOnPath();
-			
-			List<Turn> temp = new LinkedList<>();
-			temp.addAll(state.getValidMoves());
-			temp.addAll(Outil.getWallsOnCut(state, player));
-			Set<Turn> focusTurns = new HashSet<>(temp);
-			//TODO DELETE
 			try {
 				int bestSoFar = Integer.MIN_VALUE+1;
 				
 				for(Turn t : state.getValidTurns()) {
-					boolean isFocus = focusTurns.contains(t);
 					QuoridorModele newState = (QuoridorModele) state.clone();
 					newState.playTurn(t);
-					int value = -maxScoreAvg(newState, otherPlayer, -upperBound, -lowerBound, depth + 1, isFocus);
+					int value = -maxScoreAvg(newState, otherPlayer, -upperBound, -lowerBound, depth - 1);
 					// Basé sur le principe de 'somme nulle' on utilise la negation
 					values.add(value);
 					
@@ -184,7 +157,11 @@ public class AIDifficile extends AI{
 			Collections.reverse(values);
 			// Trié dans l'ordre décroissant
 
-			//TODO error checking for no options!
+			if(values.size() == 0) {
+				System.err.println("No possible moves at this branch");
+				return Integer.MIN_VALUE;
+			}
+			
 			int sum = 0;
 			int count = 0;
 			int nbToAvg = Math.min(AVERAGED, values.size());

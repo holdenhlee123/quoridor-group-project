@@ -1,4 +1,6 @@
 import java.util.*;
+
+import AI.Pathfinder;
 import Structures.*;
 import Modele.*;
 
@@ -83,7 +85,7 @@ public class MainTerminal {
             System.out.println("wall placement " + t.getLine() + ", " + t.getColumn());
           }
         }
-        System.out.println("PATH : " + game.modele.getPath(1).toString());
+        System.out.println("PATH : " + Pathfinder.getPath(game.modele, 1).toString());
 
         long end = System.nanoTime();
         long elapsedNs = end - start;

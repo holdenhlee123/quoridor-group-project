@@ -1,4 +1,4 @@
-package Controller;
+package AI;
 
 import static org.junit.Assert.*;
 
@@ -7,20 +7,17 @@ import org.junit.Test;
 
 import Modele.QuoridorModele;
 
-public class AIControllerTest {
-	
+public class FocusTest {
+
 	QuoridorModele modele;
-	AIController control;
-	
+
 	@Before
 	public void init() {
 		modele = new QuoridorModele();
-		control = new AIController();
 	}
 	
 	@Test
-	public void test() {
-		fail("Not yet implemented");
+	public void focusTest() {
+		modele.getValidTurnsOnPath();
 	}
-
 }
