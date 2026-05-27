@@ -22,7 +22,7 @@ public class Pathfinder {
 		int[] current = end;
 		while(current[0] != start[0] || current[1] != start[1]) {
 			if(current[0] == -1 || current[1] == -1) return null;
-			path.addFirst(new Move(current[0], current[1]));
+			path.add(0, new Move(current[0], current[1]));
 			current = routing[current[0]][current[1]];
 		}
 		return path;

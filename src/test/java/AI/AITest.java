@@ -56,7 +56,6 @@ public class AITest {
 		} catch (InterruptedException e) {
 			fail("Interrupted (somehow?)");
 		}
-		System.out.println(ai.countFocus);
 		assertTrue(modele.validTurn(t));
 	}
 	//(depth 3)
