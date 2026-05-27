@@ -9,8 +9,8 @@ import View.Game;
 
 public class AIController {
 	private final Game game;
-	
-	private int aiTurnSpeed = 30; //ticks, 60 ticks/second
+
+	private int aiTurnSpeed = 60; //ticks, 60 ticks/second
 	private int tickCounter;
 
 	private Timer turnTimer;
@@ -18,12 +18,12 @@ public class AIController {
 
 	private boolean turnRequested;
 	private boolean interrupting;
-	
+
 	private SharedTurn shared;
 
 	private AICalculator calc;
 	private Thread calcThread;
-	
+
 	private AI hintAI = new AIFacile();
 
 	public AIController(Game g) {
@@ -57,7 +57,7 @@ public class AIController {
 			}
 		}
 	}
-	
+
 	private void requestAITurn(QuoridorModele modele, AI currentAI) {
 		if(turnRequested) {
 			interruptCalculator();
@@ -68,7 +68,7 @@ public class AIController {
 		turnRequested = true;
 		calc.calculateNextTurn();
 	}
-	
+
 	private void tick() {
 		if(tickCounter < aiTurnSpeed) {
 			tickCounter++;
@@ -84,7 +84,7 @@ public class AIController {
 			}
 		}
 	}
-	
+
 	public void requestHint(QuoridorModele modele) {
 		if(turnRequested) {
 			interruptCalculator();
@@ -95,7 +95,7 @@ public class AIController {
 		turnRequested = true;
 		calc.calculateNextTurn();
 	}
-	
+
 	private void hintTick() {
 		//check if received
 		Turn t = shared.turn;
@@ -124,7 +124,7 @@ public class AIController {
 					Thread.sleep(1);
 				} catch (InterruptedException e) {
 					System.err.println("interrupted??");
-				} 
+				}
 			}
 			shared.turn = null;
 			tickCounter = 0;
@@ -132,7 +132,7 @@ public class AIController {
 			turnRequested = false;
 		}
 	}
-	
+
 	public void finishInterrupt() {
 		interrupting = false;
 	}

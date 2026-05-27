@@ -703,6 +703,10 @@ static {
       redoSingular();
   }
 
+  public void clear_lastTurn(){
+    this.lastTurn = null;
+  }
+
 
   //same as getValidTurns but we delete some useless wall that are not near the players
   public List<Turn> get_AroundValidTurns(int line, int row){
