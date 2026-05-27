@@ -486,7 +486,7 @@ static {
       lastTurn = t;
       placeWall(t.getLine(), t.getColumn());
     }
-    // getValidTurnsOnPath();
+
   }
 
   public List<Turn> getValidTurns() {
