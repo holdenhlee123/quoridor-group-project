@@ -146,7 +146,7 @@ public class HelpState {
 
         "<p class=\"source\">Rules coming from Quoridor sold by Gigamic</p>" +
 
-        "<h3>Raccourcis des commandes :</h3>" +
+        "<h3>Shortcuts :</h3>" +
         "- <b>Ctrl + Z or Left Arrow</b> : Undo the last move<br>" +
         "- <b>Ctrl + Y or Right Arrow</b> : redo the last move<br>" +
         "- <b>Ctrl + S</b> : Save the game<br>" +
