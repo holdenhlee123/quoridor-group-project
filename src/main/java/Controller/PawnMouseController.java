@@ -163,9 +163,10 @@ public class PawnMouseController extends MouseAdapter {
 				{isDragging = false ; return;}
 			TutorialState.nextStage();
 			}
-        modele.playTurn(move);
-				gameBoard.set_ClickPlayerPreview(false);
-			} else {
+        	modele.playTurn(move);
+			gameBoard.set_ClickPlayerPreview(false);
+		    game.doAITurnIfNeeded();
+		} else {
 				gameBoard.set_ClickPlayerPreview(!gameBoard.get_ClickPlayerPreview());
         game.doAITurnIfNeeded();
       }
