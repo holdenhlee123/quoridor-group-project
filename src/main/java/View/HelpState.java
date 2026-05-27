@@ -43,18 +43,25 @@ public class HelpState {
       lastCaseSize = currentCaseSize;
       buttons.clear(); // delete old button
 
-      MyButton temp = new MyButton(0, 0, gameBoard.getWidthGame(), gameBoard.getHeightGame(), "_", 0,
-          () -> gameBoard.setState(State.BOARDGAME));
-      temp.setDefaultColor(new Color(255, 255, 255, 0));
-      temp.setHoverColor(new Color(255, 255, 255, 0));
-      buttons.add(temp);
-
       buttons.add(new MyButton((gameBoard.getWidth() - (currentCaseSize * 5 / 2)),
           (gameBoard.getHeight() - (currentCaseSize * 5 / 2)),
           currentCaseSize * 2, currentCaseSize * 2,
           "?", currentCaseSize,
           () -> gameBoard.setState(State.BOARDGAME)
       ));
+
+      buttons.add(new MyButton((gameBoard.getWidth() - (currentCaseSize * 5 / 2)),
+          currentCaseSize / 2,
+          currentCaseSize * 2,
+          currentCaseSize * 2,
+          "≡", currentCaseSize, () -> gameBoard.setState(State.GAME_OPTIONS)
+      ));
+
+      MyButton temp = new MyButton(0, 0, gameBoard.getWidthGame(), gameBoard.getHeightGame(), "_", 0,
+          () -> gameBoard.setState(State.BOARDGAME));
+      temp.setDefaultColor(new Color(255, 255, 255, 0));
+      temp.setHoverColor(new Color(255, 255, 255, 0));
+      buttons.add(temp);
 
       buttonsMenu.add(new MyButton(buttonXSoThatItIsAtTheMiddle,
           buttonYSoThatItIsBelowTheTitle,
@@ -86,7 +93,7 @@ public class HelpState {
     panelHelp.setVisible(true);
 
     for (MyButton button : buttons) {
-      if (button.getString().equals("?")) {
+      if (button.getString().equals("?") || button.getString().equals("≡")) {
         button.draw_circle(g2d);
       } else {
         button.draw(g2d,true);
@@ -113,9 +120,15 @@ public class HelpState {
     text = new JEditorPane();
     text.setContentType("text/html");
     String helpText = "<html><body>" +
-        "<h1>Quoridor Rules</h1>"
-        +
-        "<p>Each player in turn, chooses to move his pawn or to put up one of his fences.</p>"+
+        "<h1>Quoridor Rules</h1>"+
+
+        "<h2>Goal</h2>"+
+        "<p>The first player who reaches one of the 9 squares opposite his base line is the winner.</p>"+
+
+        "<h2>The course of a round</h2>"+
+        "<p>When the game starts the fences are placed in their storage area (10 for each player). Each player has his pawn in the centre of his base line.</p>"+
+        "<p>A draw will determine who starts first.</p>"+
+        "<p>Each player in turn, chooses to move his pawn (drag and drop or click) or to put up one of his fences (click when the wall is in the good position).</p>"+
         "<p>When he has run out of fences, the player must move his pawn.</p>" +
         
         "<h2>Pawn moves</h2>"+
@@ -129,20 +142,17 @@ public class HelpState {
         "<h2>Face to face</h2>"+
         "<p>When two pawns face each other on neighbouring squares which are not separated by a fence, the player whose turn it is can jump the opponent’s pawn (and place himself behind him), thus advancing an extra square. If there is a fence behind the said pawn, the player can place his pawn to the left or the right of the other pawn.</p>"+
 
-        "<h2>END OF GAME</h2>"+
-        "<p>The first player who reaches one of the 9 squares opposite his base line is the winner.</p>"+
-
         "<p class=\"source\">Rules coming from Quoridor sold by Gigamic</p>"+
 
         "<h3>Raccourcis des commandes :</h3>" +
-        "- <b>Ctrl + Z</b> : Undo the last move<br>" +
-        "- <b>Ctrl + Y</b> : redo the last move<br>" +
+        "- <b>Ctrl + Z or Left Arrow</b> : Undo the last move<br>" +
+        "- <b>Ctrl + Y or Right Arrow</b> : redo the last move<br>" +
         "- <b>Ctrl + S</b> : Save the game<br>" +
         "- <b>Ctrl + O</b> : Load the game<br>" +
         "- <b>M</b> : Show or hide the preview of valid pawn moves<br>" +
         "- <b>H</b> : Show or hide the hint<br>" +
         "- <b>V</b> : Display the game after it's finished<br>" +
-        "- <b>Escape</b> : Open the menu<br>" +
+        "- <b>Escape</b> : Open the menu and close it<br>" +
         "</body></html>";
     text.setText(helpText);
 
