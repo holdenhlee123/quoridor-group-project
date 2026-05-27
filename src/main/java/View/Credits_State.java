@@ -1,11 +1,11 @@
 package View;
 
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
+import Global.OurConfiguration;
 import Global.State;
 
 public class Credits_State {
@@ -26,15 +26,14 @@ public class Credits_State {
 
       // redraw the button
       buttons.add(new MyButton(0, 0, currentCaseSize * 6, currentCaseSize * 2, "Return to menu", 20,
-          () -> gameMenuPrincipal.setState(State.MAIN_MENU)));
+          () -> gameMenuPrincipal.setState(State.OPTIONS)));
     }
   }
 
   public void drawCredits(Graphics2D g2d) {
      g2d.drawImage(Images.background, 0, 0, gameMenuPrincipal.getWidth(), gameMenuPrincipal.getHeight(), null);
     updateButtonsIfNeeded();
-
-    g2d.setColor(Color.WHITE);
+    g2d.setColor(OurConfiguration.FontColor());
     drawName(g2d, "Credits", 4, 4);
 
     drawName(g2d, "Tutor : Kouds HALITIM", 1, 6);

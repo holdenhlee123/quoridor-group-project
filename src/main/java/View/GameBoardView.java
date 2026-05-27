@@ -5,6 +5,7 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
+import Global.OurConfiguration;
 import Global.State;
 import Modele.QuoridorModele;
 import Structures.BoardGeometry;
@@ -15,6 +16,7 @@ public class GameBoardView {
   private Game gameBoard;
   private BoardGeometry geo;
   private GameBoard_State board;
+  private Color lastfontColor = Color.WHITE;
 
   int lastCaseSize = -1;
   int lastWidth = -1;
@@ -27,17 +29,12 @@ public class GameBoardView {
   }
 
   private void updateButtonsIfNeeded() {
-    if (geo.caseSize != lastCaseSize || lastWidth != gameBoard.getWidth() || lastHeight != gameBoard.getHeight()) {
+    if (geo.caseSize != lastCaseSize || lastWidth != gameBoard.getWidth() || lastHeight != gameBoard.getHeight() || lastfontColor!= OurConfiguration.FontColor()) {
       lastCaseSize = geo.caseSize;
       lastWidth = gameBoard.getWidth();
       lastHeight = gameBoard.getHeight();
+      lastfontColor = OurConfiguration.FontColor();
       buttons.clear(); // delete old button
-
-      buttons.add(new MyButton(gameBoard.getWidth() - (geo.caseSize * 5 / 2),
-          (gameBoard.getHeight() - (geo.caseSize * 5 / 2)),
-          geo.caseSize * 2,
-          geo.caseSize * 2,
-          "?", geo.caseSize, () -> gameBoard.setState(State.HELP)));
 
       buttons.add(new MyButton((gameBoard.getWidth() - (geo.caseSize * 5 / 2)),
           geo.caseSize / 2,
@@ -141,8 +138,9 @@ public class GameBoardView {
 
     board.draw_last_turn_feedback(g2d, geo);
 
+    g2d.setColor(OurConfiguration.FontColor());
     for (MyButton button : buttons) {
-      if (button.getString().equals("?") || button.getString().equals("≡")) {
+      if (button.getString().equals("≡")) {
         button.draw_circle(g2d);
       } else {
         button.draw(g2d, false);

@@ -1,5 +1,7 @@
 package View;
 
+import Controller.*;
+import Structures.*;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -13,8 +15,6 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
-import Controller.*;
-import Structures.*;
 
 import Global.*;
 
@@ -47,8 +47,12 @@ public class Game extends JComponent {
   private Timer timerGlow;
   private float glowingState = (float) Math.PI;
 
-  private AIMaker controller_AI;
-  private boolean aiTurn=false;
+  private AIMaker aiMaker;
+  private AIController aiControl;
+  private ControllerMediator mediator;
+  private Turn hint;
+  private int playerFlag = 0;
+  // for detecting player changes and removing hints accordingly
 
   public Game(JFrame parentFrame) {
     this.parentFrame = parentFrame;
@@ -67,6 +71,8 @@ public class Game extends JComponent {
       }
     });
     timerGlow.start();
+
+    mediator = new ControllerMediator(this);
 
     mouseListener = new Mouse(new ArrayList<>(), this);
     addMouseListener(mouseListener);
@@ -94,6 +100,8 @@ public class Game extends JComponent {
 
     gameOver = new GameOverState(this);
 
+    aiControl = new AIController(this);
+
     gameBoardView = new GameBoardView(this, gameBoard);
 
     options = new OptionsState(this);
@@ -108,6 +116,7 @@ public class Game extends JComponent {
     switch (currentState) {
       case MAIN_MENU:
         choiceMenu.setVisible(false);
+        gameFile = null;
         mouseListener.setButtons(menuPrincipal.getButtons());
         menuPrincipal.drawMainMenu(g2d);
         break;
@@ -120,11 +129,13 @@ public class Game extends JComponent {
         // handle in the setState with handle___State()
         break;
       case GAME_OPTIONS:
+        choiceMenu.setVisible(false);
         mouseListener.setButtons(gameOptions.getButtons());
         gameOptions.drawGameOptions(g2d);
         break;
       case OPTIONS:
         mouseListener.setButtons(options.getButtons());
+        gameHelp.setVisible(false);
         options.drawOptions(g2d);
         break;
       case CREDITS:
@@ -132,7 +143,11 @@ public class Game extends JComponent {
         credit.drawCredits(g2d);
         break;
       case HELP:
-        mouseListener.setButtons(gameHelp.getButtons());
+        if(gameFile==null){
+          mouseListener.setButtons(gameHelp.getButtons(true));
+        } else {
+          mouseListener.setButtons(gameHelp.getButtons(false));
+        }
         gameHelp.drawHelp(g2d);
         break;
       case BOARDGAME:
@@ -142,12 +157,22 @@ public class Game extends JComponent {
         keyboardListener.setModel(gameFile.modele);
         keyboardListener.setGameBoard(gameBoard);
 
+        mediator.setModel(gameFile.modele);
+
         gameHelp.setVisible(false);
         mouseListener.setButtons(gameBoard.getButtons());
         gameBoard.set_modele(gameFile.modele);
         gameBoard.drawGameBoard(g2d);
+        if(gameFile.modele.getActivePlayer() != playerFlag) {
+        	playerFlag = gameFile.modele.getActivePlayer();
+        	removeHint();
+        }
+        if(hint != null) {
+        	gameBoard.draw_hint(g2d, hint);
+        }
         break;
       case GAMEOVER:
+        choiceMenu.setVisible(false);
         mouseListener.setButtons(gameOver.getButtons());
         gameOver.setGameBoard(gameBoardView);
         gameOver.drawGameOver(g2d);
@@ -207,9 +232,11 @@ public class Game extends JComponent {
       handleSavingState();
     } else {
       this.currentState = newState;
-      if ((newState == State.BOARDGAME) && wallController != null) {
-        playAITurnIfNeeded();
+      if(newState == State.GAME_OPTIONS && aiControl != null) {
+    	aiControl.pauseTurnTimer();
       }
+      if ((newState == State.BOARDGAME) && wallController != null)
+    	  doAITurnIfNeeded();
     }
   }
 
@@ -237,7 +264,7 @@ public class Game extends JComponent {
 
   public void setGame(Gamefile game) {
     this.gameFile = game;
-    this.controller_AI = new AIMaker(game);
+    this.aiMaker = new AIMaker(game);
   }
 
   public Gamefile getGameFile() {
@@ -275,31 +302,59 @@ public class Game extends JComponent {
   }
 
   public boolean isCurrentPlayerAI() {
-    return controller_AI != null && controller_AI.isCurrentPlayerAI(gameFile.modele);
+    return aiMaker != null && aiMaker.isCurrentPlayerAI(gameFile.modele);
   }
 
-  public void playAITurnIfNeeded() {
-    if(controller_AI == null){
+  public void doAITurnIfNeeded() {
+    if(aiControl == null
+    || aiMaker == null
+    || !aiMaker.isCurrentPlayerAI(gameFile.modele)
+    || (gameFile.modele.getWinningPlayer() != 0)){
       return;
     }
-    aiTurn = true;
+    aiControl.requestTurnIfNecessary(gameFile.modele, aiMaker.getCurrentAI(gameFile.modele));
+  }
 
-    Timer timer = new Timer(500, e -> {
-      ((Timer) e.getSource()).stop();
+  public void playAITurn(Turn t) {
+	if (gameFile.modele.validTurn(t)) {
+	  gameFile.modele.playTurn(t);
+	  if(aiMaker.isCurrentPlayerAI(gameFile.modele)) {
+		doAITurnIfNeeded();
+	  }
+	} else {
+	  System.err.println("Invalid move attempted by AICalculator");
+	}
+  }
 
-      controller_AI.playAITurnIfNeeded(gameFile.modele);
-      aiTurn=false;
+  public void getHintIfNeeded() {
+	if(aiControl == null
+    || aiMaker == null
+    || aiMaker.isCurrentPlayerAI(gameFile.modele) // only human players can ask for hints
+    || (gameFile.modele.getWinningPlayer() != 0)){
+      return;
+    }
+	aiControl.requestHint(gameFile.modele);
+  }
 
-      playAITurnIfNeeded();
-    });
+  public void showHint(Turn t) {
+	  this.hint = t;
+  }
 
-    timer.setRepeats(false);
-    timer.start();
+  public void removeHint() {
+	  this.hint = null;
+  }
+
+  public void interruptAICalculation() {
+	  if(aiControl != null) {
+		  aiControl.interruptCalculator();
+	  }
+  }
+
+  public ControllerMediator getMediator() {
+	  return this.mediator;
   }
 
   public Gamefile get_gamefile(){
     return gameFile;
   }
-
-
 }

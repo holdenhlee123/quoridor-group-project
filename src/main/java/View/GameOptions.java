@@ -13,7 +13,9 @@ public class GameOptions {
   private int lastCaseSize = -1;
   private VoidBoard voidBoard;
   private GameBoard_State gameBoard_State;
-  private boolean lastPreview = false;
+  private boolean anyButtonPressed = false;
+  private boolean showOptions = false;
+
 
   public GameOptions(Game game, GameBoard_State gameBoard_State) {
     this.boardGame = game;
@@ -24,27 +26,38 @@ public class GameOptions {
   private void updateButtonsIfNeeded() {
     int currentCaseSize = boardGame.getcaseSize();
     int fontsize = currentCaseSize * 2 / 3;
-    if (currentCaseSize != lastCaseSize || lastPreview != gameBoard_State.get_ShowPlayerPreview()) {
+    if (currentCaseSize != lastCaseSize || anyButtonPressed) {
       lastCaseSize = currentCaseSize;
-      lastPreview = gameBoard_State.get_ShowPlayerPreview();
+      anyButtonPressed =  false;
 
       buttons.clear(); // delete old button
 
-      int positionButtonX = (boardGame.getWidth() - currentCaseSize * 9);
+      int positionButtonX = (boardGame.getWidth() - currentCaseSize * 8 - currentCaseSize / 2);
 
       // redraw all the button
-      buttons.add(new MyButton((boardGame.getWidth() - (currentCaseSize * 3)),
+      buttons.add(new MyButton((boardGame.getWidth() - (currentCaseSize * 5/ 2)),
           currentCaseSize / 2,
           currentCaseSize * 2,
           currentCaseSize * 2,
-          "≡", currentCaseSize, () -> boardGame.setState(State.BOARDGAME)));
+          "≡", currentCaseSize, () -> {
+            if(boardGame.getGameFile().modele.getWinningPlayer() != 0 ){
+              boardGame.setState(State.BOARDGAME_VIEW);
+            } else {
+              boardGame.setState(State.BOARDGAME);
+            }
+          }));
 
       buttons.add(new MyButton(positionButtonX,
           currentCaseSize / 2,
           currentCaseSize * 6,
           currentCaseSize * 2,
-          "Resume Game", fontsize, () -> boardGame.setState(State.BOARDGAME)));
-
+          "Resume Game", fontsize, () -> {
+            if(boardGame.getGameFile().modele.getWinningPlayer() != 0 ){
+              boardGame.setState(State.BOARDGAME_VIEW);
+            } else {
+              boardGame.setState(State.BOARDGAME);
+            }
+          }));
       buttons.add(new MyButton(positionButtonX,
           currentCaseSize / 2 + currentCaseSize * 2,
           currentCaseSize * 6,
@@ -61,14 +74,51 @@ public class GameOptions {
           currentCaseSize * 2,
           "Load", fontsize, () -> boardGame.setState(State.LOADING)));
 
-      buttons.add(new MyButton(positionButtonX,
+      buttons.add(new MyButton( positionButtonX,
           currentCaseSize / 2 + currentCaseSize * 8,
           currentCaseSize * 6,
           currentCaseSize * 2,
-          gameBoard_State.get_ShowPlayerPreview() ? "Hide Preview" : "Show Preview",
-          fontsize, () -> {
-            gameBoard_State.set_ShowPlayerPreview(!gameBoard_State.get_ShowPlayerPreview());
-          }));
+          "Options", fontsize, () -> {
+            showOptions = !showOptions;
+            if(showOptions) { // montre les options a gauche
+              buttons.add(new MyButton(positionButtonX - currentCaseSize * 6,
+                currentCaseSize / 2 + currentCaseSize * 8,
+                currentCaseSize * 6,
+                currentCaseSize * 2,
+                gameBoard_State.get_ShowPlayerPreview() ? "Hide Preview" : "Show Preview",
+                fontsize, () -> {
+                  gameBoard_State.set_ShowPlayerPreview(!gameBoard_State.get_ShowPlayerPreview());
+                  anyButtonPressed = true;
+            }));
+
+            buttons.add(new MyButton(positionButtonX - currentCaseSize * 6,
+                currentCaseSize / 2 + currentCaseSize * 10,
+                currentCaseSize * 6,
+                currentCaseSize * 2,
+                gameBoard_State.getDifferentiateWalls() ? "Hide Walls Colors" : "Show Walls Colors",
+                fontsize, () -> {
+                  gameBoard_State.setDifferentiateWalls(!gameBoard_State.getDifferentiateWalls());
+                  anyButtonPressed = true;
+            }));
+
+            buttons.add(new MyButton(positionButtonX - currentCaseSize * 6,
+                currentCaseSize / 2 + currentCaseSize * 12,
+                currentCaseSize * 6,
+                currentCaseSize * 2,
+                gameBoard_State.getDestinationHighlight() ? "Hide Destination" : "Show Destination",
+                fontsize, () -> {
+                  gameBoard_State.setDestinationHighlight(!gameBoard_State.getDestinationHighlight());
+                  anyButtonPressed = true;
+            }));
+
+            } else { // cache les options a gauche
+              showOptions = false;
+              buttons.removeIf(button -> button.getString().equals("Hide Preview") || button.getString().equals("Show Preview") ||
+                  button.getString().equals("Hide Walls Colors") || button.getString().equals("Show Walls Colors") ||
+                  button.getString().equals("Hide Destination") || button.getString().equals("Show Destination"));
+            }
+          }
+      ));
 
       buttons.add(new MyButton(positionButtonX,
           currentCaseSize / 2 + currentCaseSize * 10,

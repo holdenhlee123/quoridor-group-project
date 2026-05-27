@@ -12,9 +12,11 @@ public class Keyboard extends KeyAdapter{
     Game game;
     QuoridorModele model;
     GameBoard_State gameBoard_State;
+	private ControllerMediator mediator;
 
     public Keyboard(Game mod){
         this.game = mod;
+    	this.mediator = game.getMediator();
     }
 
     public void setModel(QuoridorModele model){
@@ -34,8 +36,7 @@ public class Keyboard extends KeyAdapter{
                     return;
                 }
                 if (e.isControlDown()){
-                    model.undo();
-                    model.clear_lastTurn();
+                    mediator.undo();
                 }
                 break;
             case KeyEvent.VK_Y:
@@ -43,8 +44,7 @@ public class Keyboard extends KeyAdapter{
                     return;
                 }
                 if (e.isControlDown()){
-                    model.redo();
-                    model.clear_lastTurn();
+                    mediator.redo();
                 }
                 break;
             case KeyEvent.VK_S:
@@ -84,7 +84,11 @@ public class Keyboard extends KeyAdapter{
                     return;
                 }
                 if(currentState == State.GAME_OPTIONS) {
-                    game.setState(State.BOARDGAME);
+                    if(game.getGameFile().modele.getWinningPlayer() == 0){
+                        game.setState(State.BOARDGAME);
+                        return;
+                    }
+                    game.setState(State.BOARDGAME_VIEW);
                     return;
                 }
                 game.setState(State.GAME_OPTIONS);

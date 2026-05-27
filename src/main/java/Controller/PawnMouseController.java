@@ -95,16 +95,15 @@ public class PawnMouseController extends MouseAdapter {
 						dragPixelX = e.getX();
 						dragPixelY = e.getY();
 						if (cell != null) {
-								hoveredLine = cell[0];
-								hoveredCol  = cell[1];
+							hoveredLine = cell[0];
+							hoveredCol  = cell[1];
 						}
 						game.repaint();
 				}
-				if (m != null && modele.validTurn(m)){
+				if (m != null && modele.validTurn(m) && !modele.isCurrentPlayerAI()){
 					modele.playTurn(m);
-					game.playAITurnIfNeeded();
+					game.doAITurnIfNeeded();
 				}
-
 		}
 
 
@@ -125,7 +124,7 @@ public class PawnMouseController extends MouseAdapter {
 		game.repaint();
 	}
 
-	  @Override
+	@Override
 	public void mouseReleased(MouseEvent e) {
 		if (!isDragging || modele == null) {
 			isDragging = false;
@@ -140,14 +139,15 @@ public class PawnMouseController extends MouseAdapter {
 			int targetCol = cell[1];
 			Move move = new Move(targetLine, targetCol);
 
-			if(modele.validTurn(move)){
-				modele.playTurn(move);
-				game.playAITurnIfNeeded();
-			}
-		}
-		isDragging = false;
-	}
+      if(modele.validTurn(move) && !modele.isCurrentPlayerAI()){
+        modele.playTurn(move);
+        game.doAITurnIfNeeded();
+      }
+    }
 
+    isDragging = false;
+    game.repaint();
+  }
 
 		public boolean isDragging()   { return isDragging; }
 		public int getDragPixelX()    { return dragPixelX; }

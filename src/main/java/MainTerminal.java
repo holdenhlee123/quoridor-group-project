@@ -1,4 +1,6 @@
 import java.util.*;
+
+import AI.Pathfinder;
 import Structures.*;
 import Modele.*;
 
@@ -70,9 +72,9 @@ public class MainTerminal {
           game.modele.playTurn(m);
           System.out.println("played move");
         }
-      } else if (action.equals("validTurns")) {
+      } else if (action.equalsIgnoreCase("validTurns")) {
         long start = System.nanoTime();
-        List<Turn> validturns = game.modele.getValidTurns();
+        Set<Turn> validturns = game.modele.getValidTurnsOnPath();
         for (Turn t : validturns) {
           if (t.isMove()) {
             System.out.println("Move " + t.getLine() + ", " + t.getColumn());
@@ -83,6 +85,7 @@ public class MainTerminal {
             System.out.println("wall placement " + t.getLine() + ", " + t.getColumn());
           }
         }
+        System.out.println("PATH : " + Pathfinder.getPath(game.modele, 1).toString());
 
         long end = System.nanoTime();
         long elapsedNs = end - start;

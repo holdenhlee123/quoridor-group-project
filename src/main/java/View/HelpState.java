@@ -10,11 +10,12 @@ import javax.swing.JEditorPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
+import Global.OurConfiguration;
 import Global.State;
 
 public class HelpState {
 
-  private List<MyButton> buttons;
+  private List<MyButton> buttons, buttonsMenu;
   private Game gameBoard;
   private int lastCaseSize = -1;
   private VoidBoard voidBoard;
@@ -26,6 +27,7 @@ public class HelpState {
   public HelpState(Game game) {
     gameBoard = game;
     this.buttons = new ArrayList<>();
+    this.buttonsMenu = new ArrayList<>();
 
     createHelpPanel();
     gameBoard.add(panelHelp);
@@ -34,31 +36,53 @@ public class HelpState {
 
   private void updateButtonsIfNeeded() {
     int currentCaseSize = gameBoard.getcaseSize();
+    int buttonXSoThatItIsAtTheMiddle = (gameBoard.getWidth() - (currentCaseSize * 6)) / 2;    
+    int buttonYSoThatItIsBelowTheTitle = (gameBoard.getHeight() - currentCaseSize * 6) + currentCaseSize * 2;
+    int fontsize = currentCaseSize*6/10;
     if (currentCaseSize != lastCaseSize) {
       lastCaseSize = currentCaseSize;
       buttons.clear(); // delete old button
 
-      MyButton temp = new MyButton(0, 0, gameBoard.getWidthGame(), gameBoard.getHeightGame(), "  ", 0,
+      MyButton temp = new MyButton(0, 0, gameBoard.getWidthGame(), gameBoard.getHeightGame(), "_", 0,
           () -> gameBoard.setState(State.BOARDGAME));
       temp.setDefaultColor(new Color(255, 255, 255, 0));
       temp.setHoverColor(new Color(255, 255, 255, 0));
       buttons.add(temp);
 
-      buttons.add(new MyButton((gameBoard.getWidth() - (currentCaseSize * 3)),
-          (gameBoard.getHeight() - (currentCaseSize * 3)),
+      buttons.add(new MyButton((gameBoard.getWidth() - (currentCaseSize * 5 / 2)),
+          (gameBoard.getHeight() - (currentCaseSize * 5 / 2)),
           currentCaseSize * 2, currentCaseSize * 2,
-          "?", currentCaseSize, () -> gameBoard.setState(State.BOARDGAME)));
+          "?", currentCaseSize,
+          () -> gameBoard.setState(State.BOARDGAME)
+      ));
+
+      buttonsMenu.add(new MyButton(buttonXSoThatItIsAtTheMiddle,
+          buttonYSoThatItIsBelowTheTitle,
+          currentCaseSize * 6, 
+          currentCaseSize * 2,
+          "Return", fontsize,
+          () -> {
+            gameBoard.setState(State.OPTIONS);
+          }
+      ));
+
       updatePanelBounds();
     }
   }
 
   public void drawHelp(Graphics2D g2d) {
     updateButtonsIfNeeded();
+    
+    if(gameBoard.getGameFile() == null ) {
+      drawHelpMenu(g2d);
+      return;
+    }
 
     this.voidBoard = new VoidBoard(gameBoard);
     String name_P1 = gameBoard.getGameFile().player1Name;
     String name_P2 = gameBoard.getGameFile().player2Name;
     voidBoard.drawVoidBoard(g2d, name_P1, name_P2);
+
     panelHelp.setVisible(true);
 
     for (MyButton button : buttons) {
@@ -70,27 +94,55 @@ public class HelpState {
     }
   }
 
+  public void drawHelpMenu(Graphics2D g2d) {
+    g2d.drawImage(Images.backgroundMainMenu, 0, 0, gameBoard.getWidth(), gameBoard.getHeight(), null);
+    
+    panelHelp.setVisible(true);
+
+    g2d.setColor(OurConfiguration.FontColor());
+    for (MyButton button : buttonsMenu) {
+      if (button.getString().equals("Return")) {
+        button.draw(g2d, false);
+      }
+    }
+  }
+
+
   private void createHelpPanel() {
     panelHelp = new JPanel(null);
     text = new JEditorPane();
     text.setContentType("text/html");
     String helpText = "<html><body>" +
-        "<strong>Quoridor</strong> est un jeu strategie où vous devez atteindre l'autre côté du plateau avant votre adversaire.<br><br>"
+        "<h1>Quoridor Rules</h1>"
         +
-        "<b>Votre objectif</b> : atteindre le côté opposé.<br><br>" +
-        "<b>Déroulement d'un tour :</b><br>" +
-        "À chaque tour, un joueur choisit d'effectuer <b>une des deux</b> actions parmi les suivantes :<br>" +
-        "- <b>Se déplacer</b><br>" +
-        "- <b>Poser un mur</b> sur le terrain pour ralentir son adversaire.<br><br>" +
-        "<b>Raccourcis des commandes :</b><br>" +
-        "- <b>Ctrl + Z</b> : Annuler le dernier coup<br>" +
-        "- <b>Ctrl + Y</b> : Refaire le dernier coup<br>" +
-        "- <b>Ctrl + S</b> : Sauvegarder la partie<br>" +
-        "- <b>Ctrl + O</b> : Charger une partie<br>" +
-        "- <b>M</b> : Afficher les coups précédents<br>" +
-        "- <b>H</b> : Afficher ou cacher l'aide<br>" +
-        "- <b>V</b> : Afficher le jeu une fois la partie terminée<br>" +
-        "- <b>Escape</b> : Ouvrir le menu<br>" +
+        "<p>Each player in turn, chooses to move his pawn or to put up one of his fences.</p>"+
+        "<p>When he has run out of fences, the player must move his pawn.</p>" +
+        
+        "<h2>Pawn moves</h2>"+
+        "<p>The pawns are moved one square at a time, horizontally or vertically, forwards or backwards.</p>"+
+        "<p>The pawns must get around the fences.</p>"+
+
+        "<h2>Positioning of the fences</h2>"+
+        "<p>The fences must be placed between 2 sets of 2 squares.</p>"+
+        "<p>The fences can be used to facilitate the player’s progress or to impede that of the opponent, however, an access to the goal line must always be left open.</p>"+
+
+        "<h2>Face to face</h2>"+
+        "<p>When two pawns face each other on neighbouring squares which are not separated by a fence, the player whose turn it is can jump the opponent’s pawn (and place himself behind him), thus advancing an extra square. If there is a fence behind the said pawn, the player can place his pawn to the left or the right of the other pawn.</p>"+
+
+        "<h2>END OF GAME</h2>"+
+        "<p>The first player who reaches one of the 9 squares opposite his base line is the winner.</p>"+
+
+        "<p class=\"source\">Rules coming from Quoridor sold by Gigamic</p>"+
+
+        "<h3>Raccourcis des commandes :</h3>" +
+        "- <b>Ctrl + Z</b> : Undo the last move<br>" +
+        "- <b>Ctrl + Y</b> : redo the last move<br>" +
+        "- <b>Ctrl + S</b> : Save the game<br>" +
+        "- <b>Ctrl + O</b> : Load the game<br>" +
+        "- <b>M</b> : Show or hide the preview of valid pawn moves<br>" +
+        "- <b>H</b> : Show or hide the hint<br>" +
+        "- <b>V</b> : Display the game after it's finished<br>" +
+        "- <b>Escape</b> : Open the menu<br>" +
         "</body></html>";
     text.setText(helpText);
 
@@ -118,7 +170,10 @@ public class HelpState {
     text.setCaretPosition(0);
   }
 
-  public List<MyButton> getButtons() {
+  public List<MyButton> getButtons(boolean menu) {
+    if(menu){
+      return buttonsMenu;
+    }
     return buttons;
   }
 
