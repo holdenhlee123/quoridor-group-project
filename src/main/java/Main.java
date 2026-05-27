@@ -1,8 +1,12 @@
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+
 import Global.OurConfiguration;
 import View.Game;
-import java.awt.*;
-import javax.swing.*;
 
 public class Main implements Runnable {
     public static void main(String[] args) {

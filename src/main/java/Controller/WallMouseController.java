@@ -1,16 +1,14 @@
 package Controller;
 
-import Modele.QuoridorModele;
-import Structures.*;
-import View.Game;
-import View.GameBoard_State;
-
-import java.awt.PageAttributes.OrientationRequestedType;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import Controller.WallPreview.Orientation;
 import Global.State;
+import Modele.QuoridorModele;
+import Structures.BoardGeometry;
+import Structures.WallPlacement;
+import View.Game;
+import View.TutorialState;
 
 public class WallMouseController extends MouseAdapter {
 
@@ -34,7 +32,7 @@ public class WallMouseController extends MouseAdapter {
 
 	@Override
 	public void mouseMoved(MouseEvent e) {
-		if (game.getCurrentState() != State.BOARDGAME) {
+		if (!(game.getCurrentState() == State.BOARDGAME || (game.getCurrentState() == State.TUTORIAL && TutorialState.wallStage())) ) {
 			wallPreview.hide();
 			return;
 		}
@@ -149,7 +147,16 @@ public class WallMouseController extends MouseAdapter {
 		if (modele != null) {
 			if (wallPreview.getVisible()) {
 				WallPlacement wall = new WallPlacement(wallPreview.getLine(), wallPreview.getCol());
-				if (modele.canPlaceWall(wall.getLine(), wall.getColumn()) && !modele.isCurrentPlayerAI()) {
+				if (game.getCurrentState() == State.TUTORIAL && TutorialState.wallStage()){
+					if ( wallPreview.getCol() ==4 && wallPreview.getLine()==3){
+						modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()));
+						wallPreview.hide();
+						game.repaint();
+						TutorialState.nextStage();
+					}
+				}
+
+				else if (modele.canPlaceWall(wall.getLine(), wall.getColumn()) && !modele.isCurrentPlayerAI()) {
 					modele.playTurn(new WallPlacement(wall.getLine(), wall.getColumn()));
 					wallPreview.hide();
 					game.doAITurnIfNeeded();

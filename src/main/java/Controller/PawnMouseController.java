@@ -1,14 +1,19 @@
 package Controller;
 
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+import Global.State;
 import Modele.QuoridorModele;
-import Structures.Move;
 import Structures.BoardGeometry;
+import Structures.Move;
 import View.Game;
 import View.GameBoard_State;
 import Global.State;
 import AI.AI;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import View.TutorialState;
 
 public class PawnMouseController extends MouseAdapter {
 
@@ -16,10 +21,10 @@ public class PawnMouseController extends MouseAdapter {
 	private QuoridorModele modele;
 	private GameBoard_State gameBoard;
 
-		private boolean isDragging = false;
-		private int dragPixelX, dragPixelY;
-		private int hoveredLine, hoveredCol;
-		private int pawnLine, pawnCol;
+	private boolean isDragging = false;
+	private int dragPixelX, dragPixelY;
+	private int hoveredLine, hoveredCol;
+	private int pawnLine, pawnCol;
 
 	private BoardGeometry geo;
 
@@ -78,7 +83,8 @@ public class PawnMouseController extends MouseAdapter {
 
 		@Override
 		public void mousePressed(MouseEvent e) {
-				if (modele == null || game.getCurrentState() != State.BOARDGAME) return;
+				if (modele == null || !(game.getCurrentState() == State.BOARDGAME || (game.getCurrentState() == State.TUTORIAL && (TutorialState.moveStage()||TutorialState.jumpStage()
+				||TutorialState.jumpStageAfter()))) ) return;
 
 				updateGeometry();
 
@@ -91,17 +97,26 @@ public class PawnMouseController extends MouseAdapter {
 				if(cell!=null) {m = new Move(cell[0], cell[1]);}
 
 				if (isNearPawn(e.getX(), e.getY(), pawnLine, pawnCol)) {
-						isDragging = true;
-						dragPixelX = e.getX();
-						dragPixelY = e.getY();
-						if (cell != null) {
-							hoveredLine = cell[0];
-							hoveredCol  = cell[1];
-						}
-						game.repaint();
+					isDragging = true;
+					dragPixelX = e.getX();
+					dragPixelY = e.getY();
+					if (cell != null) {
+						hoveredLine = cell[0];
+						hoveredCol  = cell[1];
+					}
+					game.repaint();
 				}
 				if (m != null && modele.validTurn(m) && !modele.isCurrentPlayerAI()){
+					if (game.getCurrentState() == State.TUTORIAL && (TutorialState.moveStage()||TutorialState.jumpStage() || TutorialState.jumpStageAfter())){
+						if( (TutorialState.jumpStage() && (m.getColumn()!=4 || m.getLine()!=3)) ||
+						(TutorialState.jumpStageAfter() && (m.getColumn()!=5 || m.getLine()!=2)) ){
+							isDragging = false;
+							return;
+						}
+						TutorialState.nextStage();
+					}
 					modele.playTurn(m);
+					gameBoard.set_ClickPlayerPreview(false);
 					game.doAITurnIfNeeded();
 				}
 		}
@@ -118,8 +133,10 @@ public class PawnMouseController extends MouseAdapter {
 
 		int[] cell = pixelToCell(e.getX(), e.getY());
 		if (cell != null) {
-			hoveredLine = cell[0];
-			hoveredCol = cell[1];
+			if(modele.validMove(cell[0], cell[1])){
+				hoveredLine = cell[0];
+				hoveredCol = cell[1];
+			}
 		}
 		game.repaint();
 	}
@@ -140,7 +157,16 @@ public class PawnMouseController extends MouseAdapter {
 			Move move = new Move(targetLine, targetCol);
 
       if(modele.validTurn(move) && !modele.isCurrentPlayerAI()){
+		if (game.getCurrentState() == State.TUTORIAL && (TutorialState.moveStage()||TutorialState.jumpStage()||TutorialState.jumpStageAfter())){
+				if( (TutorialState.jumpStage() && (move.getColumn()!=4 || move.getLine()!=3)) ||
+				(TutorialState.jumpStageAfter() && (move.getColumn()!=5 || move.getLine()!=2)) )
+				{isDragging = false ; return;}
+			TutorialState.nextStage();
+			}
         modele.playTurn(move);
+				gameBoard.set_ClickPlayerPreview(false);
+			} else {
+				gameBoard.set_ClickPlayerPreview(!gameBoard.get_ClickPlayerPreview());
         game.doAITurnIfNeeded();
       }
     }

@@ -30,6 +30,7 @@ public class GameBoard_State {
   private WallPreview wallPreview;
   private QuoridorModele modele;
   protected BoardGeometry geo;
+  private boolean click_player_preview;
   private boolean show_player_preview;
   private ControllerMediator mediator;
 
@@ -168,8 +169,12 @@ public class GameBoard_State {
     drawValidMoveHighlights(g2d, geo, show_player_preview);
     drawDraggedPawn(g2d, geo);
 
-    // Turn t = new Move(7, 4);
-    // draw_hint(g2d, t);
+    if(click_player_preview && show_player_preview){
+      for(Move m : modele.getValidMoves()){
+        draw_player_preview(g2d, m);
+      }
+    }
+
 
     g2d.setColor(OurConfiguration.FontColor());
     for (MyButton button : buttons) {
@@ -490,6 +495,14 @@ public class GameBoard_State {
         geo.tileSize, geo.tileSize);
   }
 
+  public boolean get_ClickPlayerPreview(){
+    return click_player_preview;
+  }
+
+  public void set_ClickPlayerPreview(boolean b) {
+    this.click_player_preview = b;
+  }
+
   public boolean get_ShowPlayerPreview() {
     return show_player_preview;
   }
@@ -519,7 +532,7 @@ public class GameBoard_State {
   }
 
   public void draw_last_turn_feedback(Graphics2D g2d, BoardGeometry geo) {
-    if (!show_Feedback && modele.get_lastTurn() == null)
+    if (!show_Feedback || modele.get_lastTurn() == null)
       return;
 
     Turn lastTurn = modele.get_lastTurn();

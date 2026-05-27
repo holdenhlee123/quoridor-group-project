@@ -40,6 +40,7 @@ public class Game extends JComponent {
   private HelpState gameHelp;
   private GameOverState gameOver;
   private OptionsState options;
+  private TutorialState tutorial;
   private GameBoardView gameBoardView;
   private Mouse mouseListener;
   private Keyboard keyboardListener;
@@ -105,6 +106,7 @@ public class Game extends JComponent {
     gameBoardView = new GameBoardView(this, gameBoard);
 
     options = new OptionsState(this);
+    
   }
 
   @Override
@@ -129,6 +131,7 @@ public class Game extends JComponent {
         // handle in the setState with handle___State()
         break;
       case GAME_OPTIONS:
+        gameHelp.setVisible(false);
         choiceMenu.setVisible(false);
         mouseListener.setButtons(gameOptions.getButtons());
         gameOptions.drawGameOptions(g2d);
@@ -143,7 +146,7 @@ public class Game extends JComponent {
         credit.drawCredits(g2d);
         break;
       case HELP:
-        if(gameFile==null){
+        if (gameFile == null) {
           mouseListener.setButtons(gameHelp.getButtons(true));
         } else {
           mouseListener.setButtons(gameHelp.getButtons(false));
@@ -181,6 +184,14 @@ public class Game extends JComponent {
         gameHelp.setVisible(false);
         mouseListener.setButtons(gameBoardView.getButtons());
         gameBoardView.DrawViewBoard(g2d);
+        break;
+      case TUTORIAL:
+        
+         wallController.set_modele(gameFile.modele);
+        pawnController.set_modele(gameFile.modele);
+        gameHelp.setVisible(false);
+        mouseListener.setButtons(tutorial.getButtons());
+        tutorial.drawGameBoard(g2d);
         break;
       case QUIT:
         System.exit(1);
@@ -230,7 +241,11 @@ public class Game extends JComponent {
       handleLoadingState();
     } else if (newState == State.SAVE) {
       handleSavingState();
-    } else {
+      
+    }else if (newState == State.TUTORIAL){
+         tutorial = new TutorialState(this,gameBoard);
+         this.currentState = newState;
+      } else {
       this.currentState = newState;
       if(newState == State.GAME_OPTIONS && aiControl != null) {
     	aiControl.pauseTurnTimer();

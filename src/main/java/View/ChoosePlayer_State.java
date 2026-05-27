@@ -1,5 +1,6 @@
 package View;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
@@ -30,9 +31,10 @@ public class ChoosePlayer_State {
   private JPanel mainPanel;
   private JTextField player1, player2;
   private JComboBox<String> choicePlayer1, choicePlayer2;
-  private String[] playerList = { "Humain", "IA random", "IA facile", "IA moyenne", "IA difficile" };
+  private String[] playerList = { "Human", "IA random", "IA easy", "IA medium", "IA hard" };
   private JButton doneButton;
-  private JPanel panelName, panelNameChoice, panelDone;
+  private JButton tutoButton;
+  private JPanel panelName, panelNameChoice, tutoPanel;
 
   public ChoosePlayer_State(Game game) {
     this.gameMenuPrincipal = game;
@@ -144,6 +146,39 @@ public class ChoosePlayer_State {
       }
     });
 
+    String tutoText = " I don't know how to play";
+    tutoButton = new JButton(tutoText);
+    tutoButton.addActionListener(new ActionListener() {
+      @Override
+      public void actionPerformed(ActionEvent e) {
+        if (player1.getText().isEmpty()) {
+          player1Name = "Player 1";
+        } else {
+          player1Name = player1.getText();
+        }
+        if (player2.getText().isEmpty()) {
+          player2Name = "Player 2";
+        } else {
+          player2Name = player2.getText();
+        }
+
+        System.out.println(
+            "Le Joueur 1 de nom : " + player1Name + ". Et est de type : " + choicePlayer1.getSelectedItem().toString());
+        System.out.println(
+            "Le Joueur 2 de nom : " + player2Name + ". Et est de type : " + choicePlayer2.getSelectedItem().toString());
+
+        gameMenuPrincipal.setGame(new Gamefile(player1Name, player2Name,
+            getNumTypePlayer(choicePlayer1.getSelectedItem().toString()),
+            getNumTypePlayer(choicePlayer2.getSelectedItem().toString()),
+            true));
+
+        mainPanel.setVisible(false);
+        gameMenuPrincipal.setState(State.TUTORIAL);
+      }
+    });
+
+    mainPanel.setLayout(new GridLayout(0, 1));
+
     panelName = new JPanel();
     panelName.setLayout(new GridLayout(1, 2));
     panelName.add(player1);
@@ -156,9 +191,12 @@ public class ChoosePlayer_State {
     panelNameChoice.add(choicePlayer2);
     mainPanel.add(panelNameChoice);
 
-    panelDone = new JPanel();
-    panelDone.add(doneButton);
-    mainPanel.add(panelDone);
+    tutoPanel = new JPanel();
+    tutoPanel.add(tutoButton, BorderLayout.SOUTH);
+    mainPanel.add(tutoPanel);
+    JPanel donePanel = new JPanel();
+    donePanel.add(doneButton);
+    mainPanel.add(donePanel);
   }
 
   public void setVisible(boolean visible) {
@@ -171,15 +209,15 @@ public class ChoosePlayer_State {
 
   private int getNumTypePlayer(String Type) {
     switch (Type) {
-      case "Humain":
+      case "Human":
         return -1;
       case "IA random":
         return 0;
-      case "IA facile":
+      case "IA easy":
         return 1;
-      case "IA moyenne":
+      case "IA medium":
         return 2;
-      case "IA difficile":
+      case "IA hard":
         return 3;
       default:
         break;

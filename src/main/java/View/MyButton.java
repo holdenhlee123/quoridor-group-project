@@ -36,8 +36,8 @@ public class MyButton {
   }
 
 
-  public void draw(Graphics2D g2d, boolean isInvis ) {
-    if (Images.ButtonON == null || Images.ButtonOFF == null || isInvis){
+  public void draw(Graphics2D g2d, boolean useSkin ) {
+    if (Images.ButtonON == null || Images.ButtonOFF == null || useSkin){
     g2d.setColor(isHovered ? hoverColor : defaultColor);
     g2d.fillRect(x, y, width, height);
 
@@ -53,6 +53,8 @@ public class MyButton {
     int textY = y + (height - fm.getHeight()) / 2 + fm.getAscent();
     g2d.drawString(text, textX, textY);
   }
+
+  
 
   public void draw_circle(Graphics2D g2d) {
     g2d.setColor(isHovered ? hoverColor : defaultColor);
