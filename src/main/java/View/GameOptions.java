@@ -91,6 +91,9 @@ public class GameOptions {
             "Options", fontsize, () -> {
               showOptions = !showOptions;
               if(showOptions) { // montre les options a gauche
+                buttons.removeIf(button -> button.getString().equals("  "));
+
+
                 buttons.add(new MyButton(positionButtonX - currentCaseSize * 6,
                   currentCaseSize / 2 + currentCaseSize * 8,
                   currentCaseSize * 6,
@@ -120,6 +123,12 @@ public class GameOptions {
                   gameBoard_State.setDestinationHighlight(!gameBoard_State.getDestinationHighlight());
                   anyButtonPressed = true;
             }));
+
+            MyButton temp = new MyButton(0, 0, boardGame.getWidthGame(), boardGame.getHeightGame(), "  ", 0,
+                () -> boardGame.setState(State.BOARDGAME));
+            temp.setDefaultColor(new Color(255, 255, 255, 0));
+            temp.setHoverColor(new Color(255, 255, 255, 0));
+            buttons.add(temp);
 
             } else { // cache les options a gauche
               showOptions = false;
