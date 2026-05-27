@@ -1,13 +1,15 @@
 package Controller;
 
-import Modele.QuoridorModele;
-import Structures.Move;
-import Structures.BoardGeometry;
-import View.Game;
-import View.GameBoard_State;
-import Global.State;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+
+import Global.State;
+import Modele.QuoridorModele;
+import Structures.BoardGeometry;
+import Structures.Move;
+import View.Game;
+import View.GameBoard_State;
+import View.TutorialState;
 
 public class PawnMouseController extends MouseAdapter {
 
@@ -77,7 +79,8 @@ public class PawnMouseController extends MouseAdapter {
 
 		@Override
 		public void mousePressed(MouseEvent e) {
-				if (modele == null || game.getCurrentState() != State.BOARDGAME) return;
+				if (modele == null || !(game.getCurrentState() == State.BOARDGAME || (game.getCurrentState() == State.TUTORIAL && (TutorialState.moveStage()||TutorialState.jumpStage()
+				||TutorialState.jumpStageAfter()))) ) return;
 
 				updateGeometry();
 
@@ -100,7 +103,15 @@ public class PawnMouseController extends MouseAdapter {
 						game.repaint();
 				}
 				if (m != null && modele.validTurn(m)){
+					if (game.getCurrentState() == State.TUTORIAL && (TutorialState.moveStage()||TutorialState.jumpStage() || TutorialState.jumpStageAfter())){
+						if( (TutorialState.jumpStage() && (m.getColumn()!=4 || m.getLine()!=3)) || 
+						(TutorialState.jumpStageAfter() && (m.getColumn()!=5 || m.getLine()!=2)) )
+						{isDragging = false ; return;}
+						TutorialState.nextStage();
+						
+					}
 					modele.playTurn(m);
+					
 				}
 
 		}
@@ -139,7 +150,14 @@ public class PawnMouseController extends MouseAdapter {
 			Move move = new Move(targetLine, targetCol);
 
 			if(modele.validTurn(move)){
-				modele.playTurn(move);
+				
+				if (game.getCurrentState() == State.TUTORIAL && (TutorialState.moveStage()||TutorialState.jumpStage()||TutorialState.jumpStageAfter())){
+						if( (TutorialState.jumpStage() && (move.getColumn()!=4 || move.getLine()!=3)) || 
+						(TutorialState.jumpStageAfter() && (move.getColumn()!=5 || move.getLine()!=2)) )
+						{isDragging = false ; return;}
+						TutorialState.nextStage();
+					}
+					modele.playTurn(move);
 			}
 		}
 		isDragging = false;

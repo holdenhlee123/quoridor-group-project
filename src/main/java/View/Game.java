@@ -96,8 +96,7 @@ public class Game extends JComponent {
     gameBoardView = new GameBoardView(this, gameBoard);
 
     options = new OptionsState(this);
-
-    tutorial = new TutorialState(this);
+    
   }
 
   @Override
@@ -167,9 +166,12 @@ public class Game extends JComponent {
         gameBoardView.DrawViewBoard(g2d);
         break;
       case TUTORIAL:
+        
+         wallController.set_modele(gameFile.modele);
+        pawnController.set_modele(gameFile.modele);
         gameHelp.setVisible(false);
         mouseListener.setButtons(tutorial.getButtons());
-        // tutorial.drawGameBoard(g2d);
+        tutorial.drawGameBoard(g2d);
         break;
       case QUIT:
         System.exit(1);
@@ -219,7 +221,11 @@ public class Game extends JComponent {
       handleLoadingState();
     } else if (newState == State.SAVE) {
       handleSavingState();
-    } else {
+      
+    }else if (newState == State.TUTORIAL){
+         tutorial = new TutorialState(this,gameBoard);
+         this.currentState = newState;
+      } else {
       this.currentState = newState;
       if ((newState == State.BOARDGAME) && wallController != null) {
       }

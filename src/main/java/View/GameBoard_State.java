@@ -522,7 +522,7 @@ public class GameBoard_State {
   }
 
   public void draw_last_turn_feedback(Graphics2D g2d, BoardGeometry geo) {
-    if (!show_Feedback && modele.get_lastTurn() == null)
+    if (!show_Feedback || modele.get_lastTurn() == null)
       return;
 
     Turn lastTurn = modele.get_lastTurn();
