@@ -119,6 +119,8 @@ public class HelpState {
     panelHelp = new JPanel(null);
     text = new JEditorPane();
     text.setContentType("text/html");
+    // -------  Regles fournis dans le livret Quoridor de Gigamic.  ------
+    // https://www.gigamic.com/jeux-a-deux/75-quoridor-3421273322915.html
     String helpText = "<html><body>" +
         "<h1>Quoridor Rules</h1>"+
 
