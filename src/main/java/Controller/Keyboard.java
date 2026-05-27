@@ -29,20 +29,28 @@ public class Keyboard extends KeyAdapter{
     public void keyPressed(KeyEvent e){
         State currentState = game.getCurrentState();
         switch(e.getKeyCode()){
+            case KeyEvent.VK_LEFT:
             case KeyEvent.VK_Z:
                 if(currentState != State.BOARDGAME && currentState != State.BOARDGAME_VIEW) {
                     return;
                 }
-                if (e.isControlDown()){
+                if ( e.isControlDown() && e.getKeyCode() == KeyEvent.VK_Z){
+                    model.undo();
+                    model.clear_lastTurn();
+                } else {
                     model.undo();
                     model.clear_lastTurn();
                 }
                 break;
+            case KeyEvent.VK_RIGHT:
             case KeyEvent.VK_Y:
                 if(currentState != State.BOARDGAME && currentState != State.BOARDGAME_VIEW) {
                     return;
                 }
-                if (e.isControlDown()){
+                if (e.isControlDown() && e.getKeyCode() == KeyEvent.VK_Y){
+                    model.redo();
+                    model.clear_lastTurn();
+                } else {
                     model.redo();
                     model.clear_lastTurn();
                 }
@@ -80,7 +88,7 @@ public class Keyboard extends KeyAdapter{
                 gameBoard_State.set_ShowPlayerPreview(!gameBoard_State.get_ShowPlayerPreview());
                 break;
             case KeyEvent.VK_ESCAPE:
-                if(currentState != State.BOARDGAME && currentState != State.BOARDGAME_VIEW && currentState != State.GAME_OPTIONS) {
+                if(currentState != State.BOARDGAME && currentState != State.BOARDGAME_VIEW && currentState != State.GAME_OPTIONS && currentState != State.HELP) {
                     return;
                 }
                 if(currentState == State.GAME_OPTIONS) {
@@ -89,6 +97,13 @@ public class Keyboard extends KeyAdapter{
                         return;
                     }
                     game.setState(State.BOARDGAME_VIEW);
+                    return;
+                } else if (currentState == State.HELP){
+                    if (game.getGameFile() != null){
+                        game.setState(State.BOARDGAME);
+                        return;
+                    }
+                    game.setState(State.OPTIONS);
                     return;
                 }
                 game.setState(State.GAME_OPTIONS);

@@ -45,51 +45,61 @@ public class GameOptions {
             } else {
               boardGame.setState(State.BOARDGAME);
             }
-          }));
+          }
+        ));
 
-      buttons.add(new MyButton(positionButtonX,
-          currentCaseSize / 2,
-          currentCaseSize * 6,
-          currentCaseSize * 2,
-          "Resume Game", fontsize, () -> {
-            if(boardGame.getGameFile().modele.getWinningPlayer() != 0 ){
-              boardGame.setState(State.BOARDGAME_VIEW);
-            } else {
-              boardGame.setState(State.BOARDGAME);
+        buttons.add(new MyButton((boardGame.getWidth() - (currentCaseSize * 5 / 2)),
+          (boardGame.getHeight() - (currentCaseSize * 5 / 2)),
+          currentCaseSize * 2, currentCaseSize * 2,
+          "?", currentCaseSize,
+          () -> boardGame.setState(State.HELP)
+        ));
+
+        buttons.add(new MyButton(positionButtonX,
+            currentCaseSize / 2,
+            currentCaseSize * 6,
+            currentCaseSize * 2,
+            "Resume Game", fontsize, () -> {
+              if(boardGame.getGameFile().modele.getWinningPlayer() != 0 ){
+                boardGame.setState(State.BOARDGAME_VIEW);
+              } else {
+                boardGame.setState(State.BOARDGAME);
+              }
             }
-          }));
-      buttons.add(new MyButton(positionButtonX,
-          currentCaseSize / 2 + currentCaseSize * 2,
-          currentCaseSize * 6,
-          currentCaseSize * 2,
-          "New Game", fontsize, () -> boardGame.setState(State.PLAYER_SELECTION)));
-      buttons.add(new MyButton(positionButtonX,
-          currentCaseSize / 2 + currentCaseSize * 4,
-          currentCaseSize * 6,
-          currentCaseSize * 2,
-          "Save", fontsize, () -> boardGame.setState(State.SAVE)));
-      buttons.add(new MyButton(positionButtonX,
-          currentCaseSize / 2 + currentCaseSize * 6,
-          currentCaseSize * 6,
-          currentCaseSize * 2,
-          "Load", fontsize, () -> boardGame.setState(State.LOADING)));
+        ));
 
-      buttons.add(new MyButton( positionButtonX,
-          currentCaseSize / 2 + currentCaseSize * 8,
-          currentCaseSize * 6,
-          currentCaseSize * 2,
-          "Options", fontsize, () -> {
-            showOptions = !showOptions;
-            if(showOptions) { // montre les options a gauche
-              buttons.add(new MyButton(positionButtonX - currentCaseSize * 6,
-                currentCaseSize / 2 + currentCaseSize * 8,
-                currentCaseSize * 6,
-                currentCaseSize * 2,
-                gameBoard_State.get_ShowPlayerPreview() ? "Hide Preview" : "Show Preview",
-                fontsize, () -> {
-                  gameBoard_State.set_ShowPlayerPreview(!gameBoard_State.get_ShowPlayerPreview());
-                  anyButtonPressed = true;
-            }));
+        buttons.add(new MyButton(positionButtonX,
+            currentCaseSize / 2 + currentCaseSize * 2,
+            currentCaseSize * 6,
+            currentCaseSize * 2,
+            "New Game", fontsize, () -> boardGame.setState(State.PLAYER_SELECTION)));
+        buttons.add(new MyButton(positionButtonX,
+            currentCaseSize / 2 + currentCaseSize * 4,
+            currentCaseSize * 6,
+            currentCaseSize * 2,
+            "Save", fontsize, () -> boardGame.setState(State.SAVE)));
+        buttons.add(new MyButton(positionButtonX,
+            currentCaseSize / 2 + currentCaseSize * 6,
+            currentCaseSize * 6,
+            currentCaseSize * 2,
+            "Load", fontsize, () -> boardGame.setState(State.LOADING)));
+
+        buttons.add(new MyButton( positionButtonX,
+            currentCaseSize / 2 + currentCaseSize * 8,
+            currentCaseSize * 6,
+            currentCaseSize * 2,
+            "Options", fontsize, () -> {
+              showOptions = !showOptions;
+              if(showOptions) { // montre les options a gauche
+                buttons.add(new MyButton(positionButtonX - currentCaseSize * 6,
+                  currentCaseSize / 2 + currentCaseSize * 8,
+                  currentCaseSize * 6,
+                  currentCaseSize * 2,
+                  gameBoard_State.get_ShowPlayerPreview() ? "Hide Preview" : "Show Preview",
+                  fontsize, () -> {
+                    gameBoard_State.set_ShowPlayerPreview(!gameBoard_State.get_ShowPlayerPreview());
+                    anyButtonPressed = true;
+              }));
 
             buttons.add(new MyButton(positionButtonX - currentCaseSize * 6,
                 currentCaseSize / 2 + currentCaseSize * 10,
@@ -143,7 +153,7 @@ public class GameOptions {
     voidBoard.drawVoidBoard(g2d, name_P1, name_P2);
 
     for (MyButton button : buttons) {
-      if (button.getString().equals("≡")) {
+      if (button.getString().equals("≡") || button.getString().equals("?")) {
         button.draw_circle(g2d);
       } else {
         button.draw(g2d,true);

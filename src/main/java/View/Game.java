@@ -121,6 +121,7 @@ public class Game extends JComponent {
         // handle in the setState with handle___State()
         break;
       case GAME_OPTIONS:
+        gameHelp.setVisible(false);
         choiceMenu.setVisible(false);
         mouseListener.setButtons(gameOptions.getButtons());
         gameOptions.drawGameOptions(g2d);

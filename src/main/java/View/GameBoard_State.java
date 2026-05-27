@@ -29,6 +29,7 @@ public class GameBoard_State {
   private WallPreview wallPreview;
   private QuoridorModele modele;
   protected BoardGeometry geo;
+  private boolean click_player_preview;
   private boolean show_player_preview;
   private boolean show_Feedback = false;
   private boolean differentiatePlayersWalls = false;
@@ -171,8 +172,12 @@ public class GameBoard_State {
     drawValidMoveHighlights(g2d, geo, show_player_preview);
     drawDraggedPawn(g2d, geo);
 
-    // Turn t = new Move(7, 4);
-    // draw_hint(g2d, t);
+    if(click_player_preview && show_player_preview){
+      for(Move m : modele.getValidMoves()){
+        draw_player_preview(g2d, m);
+      }
+    }
+
 
     g2d.setColor(OurConfiguration.FontColor());
     for (MyButton button : buttons) {
@@ -493,6 +498,14 @@ public class GameBoard_State {
         geo.tileSize, geo.tileSize);
   }
 
+  public boolean get_ClickPlayerPreview(){
+    return click_player_preview;
+  }
+
+  public void set_ClickPlayerPreview(boolean b) {
+    this.click_player_preview = b;
+  }
+
   public boolean get_ShowPlayerPreview() {
     return show_player_preview;
   }
@@ -582,11 +595,6 @@ public class GameBoard_State {
   }
 
   private void draw_hint(Graphics2D g2d, Turn turn){
-    // if(!modele.validTurn(turn)){
-    //   System.err.println("JAAJ ?!");
-    //   return;
-    // }
-
     if (turn.isMove()) {
       QuoridorModele modele = gameBoard.getGameFile().modele;
       int preview_onPlayer = (modele.getActivePlayer() == 1 ? 2 : 1);
