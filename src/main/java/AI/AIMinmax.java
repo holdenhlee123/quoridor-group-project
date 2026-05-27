@@ -8,7 +8,7 @@ import Modele.QuoridorModele;
 import Structures.Turn;
 
 public abstract class AIMinmax extends AI{
-	int MAX_DEPTH = 4; // profondeur maximale de recherche
+	int MAX_DEPTH = 3; // profondeur maximale de recherche
 	int forgetDepth = 1;
 
 	protected int minmax(QuoridorModele state, int depth, int alpha, int beta, boolean adversary) {
@@ -18,6 +18,7 @@ public abstract class AIMinmax extends AI{
 		}
 		if(adversary) {
 			List<Turn> validTurns = getChoices(state, 3 - playerNum);
+			//List<Turn> validTurns = state.getValidTurns();
 			int score = Integer.MIN_VALUE;
 			for (Turn turn : validTurns) {
 				/*if(turn.isWallPlacement()&&forget(depth)) {
@@ -34,11 +35,13 @@ public abstract class AIMinmax extends AI{
 			return score;
 		}else{
 			List<Turn> validTurns = getChoices(state, playerNum);
+			//List<Turn> validTurns = state.getValidTurns();
 			int score = Integer.MAX_VALUE;
 			for (Turn turn : validTurns) {
 				state.playTurn(turn);
 				score = Math.min(score, minmax(state, depth-1, alpha, beta, true));
 				state.undoSingular();
+				beta = Math.min(beta, score);
 				if (score <= alpha || prune(state, depth)) {
 					break; // coupure alpha-beta
 				}
@@ -78,9 +81,6 @@ public abstract class AIMinmax extends AI{
 	@Override
 	public Turn getTurn() {
 		List<Turn> validTurns = currentState.getValidTurns();
-		if(validTurns.size()<=4){
-			setDepth(MAX_DEPTH+1);
-		}
 		List<Turn> bestTurns = new ArrayList<>();
 		int bestScore = Integer.MAX_VALUE;// le score est le nombre de coups pour gagner, on veut le minimiser
 		for (Turn turn : validTurns) {
