@@ -31,7 +31,7 @@ public class ChoosePlayer_State {
   private JPanel mainPanel;
   private JTextField player1, player2;
   private JComboBox<String> choicePlayer1, choicePlayer2;
-  private String[] playerList = { "Humain", "IA random", "IA facile", "IA moyenne", "IA difficile" };
+  private String[] playerList = { "Human", "IA random", "IA easy", "IA medium", "IA hard" };
   private JButton doneButton;
   private JButton tutoButton;
   private JPanel panelName, panelNameChoice, tutoPanel;
@@ -208,15 +208,15 @@ public class ChoosePlayer_State {
 
   private int getNumTypePlayer(String Type) {
     switch (Type) {
-      case "Humain":
+      case "Human":
         return -1;
       case "IA random":
         return 0;
-      case "IA facile":
+      case "IA easy":
         return 1;
-      case "IA moyenne":
+      case "IA medium":
         return 2;
-      case "IA difficile":
+      case "IA hard":
         return 3;
       default:
         break;
