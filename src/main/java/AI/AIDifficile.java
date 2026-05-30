@@ -20,7 +20,7 @@ public class AIDifficile extends AI{
 	HashMap<Integer, Integer> memo = new HashMap<>();
 	// Associe le code (unique) d'un état à le meilleur évaluation trouvé à partir de cet état
 
-	Random rand = new Random();
+	//Random rand = new Random();
 	
 	@Override
 	public Turn getTurn() throws InterruptedException {	
